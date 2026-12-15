@@ -1,0 +1,74 @@
+name: Lean build and axiom audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean 4 and axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: goldbach-cm-hecke
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain
+        run: |
+          version=$(sed 's/^leanprover\/lean4:v//' lean-toolchain)
+          archive="lean-${version}-linux.tar.zst"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$RUNNER_TEMP/$archive" \
+            "https://github.com/leanprover/lean4/releases/download/v$version/$archive"
+          printf '%s  %s\n' \
+            '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb' \
+            "$RUNNER_TEMP/$archive" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/lean-${version}-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Build the proof modules and audit their axioms
+        run: bash ci/verify-lean.sh
+
+  certificates:
+    name: Exact certificates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: goldbach-cm-hecke
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Verify the degree-104 transfer recurrence
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic certificats/transfert.cpp -o "$RUNNER_TEMP/transfer"
+          "$RUNNER_TEMP/transfer"
+
+      - name: Verify the Sturm certificates
+        run: |
+          g++ -O3 -std=c++17 dossier/goldbach_sturm_certificate.cpp -o "$RUNNER_TEMP/sturm-3-7"
+          "$RUNNER_TEMP/sturm-3-7" | tee "$RUNNER_TEMP/sturm-3-7.txt"
+          diff -u --strip-trailing-cr dossier/goldbach_sturm_certificate_verified.txt "$RUNNER_TEMP/sturm-3-7.txt"
+
+          g++ -O3 -std=c++17 dossier/goldbach_filter_3_5_certificate.cpp -o "$RUNNER_TEMP/sturm-3-5"
+          status=0
+          "$RUNNER_TEMP/sturm-3-5" > "$RUNNER_TEMP/sturm-3-5.txt" || status=$?
+          test "$status" -eq 1
+          diff -u --strip-trailing-cr dossier/goldbach_filter_3_5_certificate.txt "$RUNNER_TEMP/sturm-3-5.txt"
+          tail -n 1 "$RUNNER_TEMP/sturm-3-5.txt"
+
+      - name: Verify the prime-pair certificates
+        run: python3 certificats/verifier.py

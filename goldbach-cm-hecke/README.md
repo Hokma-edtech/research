@@ -20,9 +20,9 @@ g++ -O3 -std=c++17 dossier/goldbach_sturm_certificate.cpp -o /tmp/goldbach-sturm
 /tmp/goldbach-sturm-3-7
 g++ -O3 -std=c++17 dossier/goldbach_filter_3_5_certificate.cpp -o /tmp/goldbach-sturm-3-5
 /tmp/goldbach-sturm-3-5
-lean lean/QuadraticTree.lean
-lean lean/Periodicity.lean
-lean lean/Conductor.lean
+bash ci/verify-lean.sh
 ```
 
 Le nouveau certificat de transfert utilise environ 470 Mo de mémoire. Il doit afficher zéro composante non nulle sur 148 176 000 états et zéro écart sur les 104 égalités initiales. Le calcul de Sturm pour $\{3,7\}$ utilise environ 1,3 Go et doit afficher zéro écart. Le calcul $\{3,5\}$ cherche des écarts à une autre identité et doit en afficher 4 639, avec un code de sortie 1. Les deux sorties de référence de Sturm sont conservées dans le dossier d'origine. Les énoncés Lean et leurs hypothèses sont précisés dans l'audit.
+
+L'audit Lean vérifie les dépendances transitives des déclarations compilées. Il accepte les axiomes standards `propext`, `Classical.choice` et `Quot.sound`. Lean et les certificats sont vérifiés sur chaque mise à jour de `main`. [GitHub Actions](https://github.com/Hokma-edtech/research/actions/workflows/lean.yml)
