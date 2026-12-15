@@ -1,5 +1,7 @@
 # Audit du dossier Goldbach–CM–Hecke
 
+**Suite de l'audit.** La [note sur Rédei](REDEI.md) relie la condition de conducteur à celle de rang nul. Le [calcul des deux sommes](PARITE.md) isole l'estimation encore ouverte. Les [certificats centraux supplémentaires](certificats/centraux.json) portent la couverture continue des niveaux à $2\le r\le11$.
+
 Le dossier obtient une non-annulation pour un détecteur de décompositions pondérées dans la famille $N_r=2^{2^{r-1}+2}$. La propriété à démontrer pour conclure dans cette famille est
 $$
 \forall r\ge 2,\quad \exists p,q\text{ premiers},\qquad

@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{15334B}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\textcolor{navy}{Goldbach--CM--Hecke}}\rhead{\small Note complémentaire}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{thm}{Théorème}[section]\newtheorem{lem}[thm]{Lemme}\newtheorem{cor}[thm]{Corollaire}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F_2}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\Cl}{\operatorname{Cl}}\newcommand{\ord}{\operatorname{ord}}\newcommand{\rk}{\operatorname{rang}}\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\im}{\operatorname{im}}
+\begin{document}
+{\color{navy}\small\textbf{NOTE DE RECHERCHE 02 / SUPPORT DE FORMALISATION LEAN}}\par\vspace{8pt}
+{\LARGE\bfseries\color{navy} Corps de classes résiduels et matrices de Rédei dans la famille de Goldbach}\par\vspace{6pt}
+{\large Ordre de Frobenius prescrit, genre et calcul du 4-rang}\par
+15 décembre 2026 \quad -- \quad Complément au dossier Goldbach--CM--Hecke\par
+\smallskip\hrule\smallskip
+\textbf{Résumé.} Nous isolons les résultats utiles obtenus après le premier audit Lean. Pour $N=2^{2^{r-1}+2}$, nous construisons une famille abondante de discriminants fondamentaux $D=-p(N-p)$ dans laquelle le Frobenius de $2$ est d'ordre exactement $2^r$. Nous décrivons l'extension abélienne non ramifiée résiduelle où $2$ se décompose totalement. Une réduction matricielle donne une formule exacte pour son 4-rang, à partir des seuls facteurs premiers de $N-p$ et de symboles quadratiques. Les lemmes de groupes finis et d'algèbre linéaire sont isolés pour une formalisation Lean indépendante de la théorie du corps de classes. L'existence d'un résidu trivial à chaque niveau reste ouverte.
+
+\textbf{Dépôt de référence.} \href{https://github.com/Hokma-edtech/research/tree/main/goldbach-cm-hecke}{dossier Goldbach--CM--Hecke sur GitHub}, notamment \texttt{AUDIT.md} et les trois fichiers du sous-dossier \texttt{lean/}. Cette note ne remplace pas le certificat de transfert déjà présent dans le dépôt.
+
+\tableofcontents
+\section{Cadre et objectif exact}
+Fixons $r\ge2$, $m=2^r$, $k=m/2$ et $N=2^{k+2}$. Soient $p$ un premier congru à $3$ modulo $8$ et $b=N-p>1$ sans facteur carré. Alors $b\equiv5\pmod8$, $\gcd(p,b)=1$. On écrit
+\[
+ b=q_1\cdots q_j,\qquad D=-pb,\quad K=\Q(\sqrt D),\quad j\ge1.
+\]
+Le discriminant $D$ est fondamental, $D\equiv1\pmod8$ et $D<-4$. Le premier $2$ se scinde en $\mathfrak p\overline{\mathfrak p}$. On note $C=\Cl(K)_{(2)}$ la partie 2-primaire du groupe des classes, en notation additive. Nous démontrons ci-dessous que $g=[\mathfrak p]$ appartient à $C$ et a ordre $m$. Posons $B=C/\langle g\rangle$. Pour un 2-groupe abélien fini $A$, définissons
+\[
+ d_2(A)=\dim_{\F}(A/2A),\qquad d_4(A)=\dim_{\F}(2A/4A).
+\]
+L'objectif de Goldbach dans ce secteur est d'obtenir, pour chaque $r$, un $p$ tel que $B=0$. La condition centrale $N/3<p<2N/3$ sera utilisée uniquement pour les résultats statistiques; elle n'est pas nécessaire aux identités algébriques.
+
+\section{Rigidité idéale et quotient résiduel}
+\begin{thm}[Ordre exact et classe ramifiée]\label{th:order}
+Sous les hypothèses de la section 1, on a $\ord(g)=m$. Si $\mathfrak q_p$ désigne l'idéal ramifié au-dessus de $p$, alors
+\[
+ [\mathfrak q_p]=\tfrac m2 g.
+\]
+\end{thm}
+\begin{proof}
+Posons $t=N/2-p$ et $\pi=(t+\sqrt D)/2$. L'identité $t^2-D=(N/2)^2=4\cdot2^m$ donne $\mathrm N(\pi)=2^m$. La trace $t$ est impaire, donc $\pi$ et $\bar\pi$ ne partagent aucun idéal au-dessus de $2$. Quitte à conjuguer, $(\pi)=\mathfrak p^m$. Si l'ordre de $g$ était strictement inférieur à $m$, alors $\mathfrak p^{m/2}=(\beta)$ pour un entier algébrique $\beta$. Comme les unités de $K$ sont $\{\pm1\}$, on aurait $\pi=\pm\beta^2$. La norme de $\beta$ vaut $2^k$ et sa trace est impaire (sinon les deux idéaux au-dessus de $2$ diviseraient $(\beta)$). Par conséquent
+\[
+ t=\pm\big(\mathrm{Tr}(\beta)^2-2^{k+1}\big)\equiv\pm1\pmod8.
+\]
+Mais $t\equiv5\pmod8$, contradiction. Pour la seconde identité, considérons $\alpha=(p+\sqrt D)/2$. Sa norme est $p2^k$, sa trace impaire. La valuation en $\mathfrak q_p$ vaut exactement un et les valuations au-dessus de $2$ sont $k,0$ dans un ordre ou l'autre. Ainsi $[\mathfrak q_p]=\pm kg=kg$ car $2kg=0$.
+\end{proof}
+
+\begin{thm}[Primitivité de Frobenius et rang résiduel]\label{th:res}
+On a $g\notin2C$, $d_2(C)=j$ et $d_2(B)=j-1$. En outre,
+\[
+ B[2]\simeq C[2]/\langle kg\rangle,
+ \qquad B=0\ \Longleftrightarrow\ b\text{ est premier}.
+\]
+En particulier $v_2(h(D))\ge r+j-1$, avec $v_2(h(D))=r$ si et seulement si $b$ est premier.
+\end{thm}
+\begin{proof}
+Le discriminant premier $-p$ définit un caractère de genre $\chi_{-p}$ et $\chi_{-p}(g)=(-p/2)=-1$ puisque $-p\equiv5\pmod8$. Tout double a caractère $+1$, d'où la primitivité. La théorie du genre donne $d_2(C)=\omega(|D|)-1=j$. Le quotient modulo $2$ de $B$ est $C/(2C+\langle g\rangle)$, de dimension $j-1$. La restriction $C[2]\to B[2]$ a noyau $\langle kg\rangle$ (unique involution du sous-groupe cyclique $\langle g\rangle$). Son image a dimension $j-1$, qui est celle de $B[2]$ par la structure des groupes abéliens finis. Elle est donc surjective. Enfin $B=0$ équivaut à $d_2(B)=0$. La formule $|C|=m|B|$ donne les assertions sur le nombre de classes.
+\end{proof}
+
+La présentation de $C[2]$ par les $j+1$ idéaux ramifiés et leur relation unique (produit principal) donne alors
+\[
+ B[2]\simeq \F^j/\langle(1,\ldots,1)\rangle.
+\]
+Attention : ces assertions ne prouvent pas que $\langle g\rangle$ est un facteur direct de $C$. Par exemple $C=\Z/2\Z\oplus\Z/8\Z$, $g=(1,2)$ est primitif et d'ordre $4$, mais le quotient est cyclique d'ordre $4$ et $C$ n'est pas isomorphe à $(\Z/4\Z)^2$. La distinction est essentielle pour les rangs supérieurs.
+
+\section{Description explicite du premier étage galoisien}
+Soit $H^{(2)}$ le corps de classes de Hilbert 2-primaire de $K$ et $L=(H^{(2)})^{\langle g\rangle}$ via la réciprocité d'Artin. Alors $\Gal(L/K)\simeq B$, $[L:K]=2^{v_2(h(D))-r}$ et les premiers au-dessus de $2$ se décomposent totalement dans $L$.
+
+Écrivons les discriminants premiers
+\[
+ d_0=-p,\qquad d_i=(-1)^{(q_i-1)/2}q_i\ (1\le i\le j),\qquad \prod_{i=0}^j d_i=D.
+\]
+Posons $e_i\in\F$ par $(-1)^{e_i}=(d_i/2)$, donc $e_0=1$ et $\sum e_i=0$. Dans les exposants ci-dessous, les éléments de $\F$ sont représentés par $0,1$.
+\begin{thm}[Corps de genre avec décomposition de 2]\label{th:genus}
+La sous-extension élémentaire abélienne maximale de $L/K$ est
+\[
+ L^{2B}=K\left(\sqrt{d_i d_0^{e_i}}:1\le i\le j\right).
+\]
+Elle a degré $2^{j-1}$ sur $K$. On peut omettre n'importe lequel des $j$ radicaux.
+\end{thm}
+\begin{proof}
+Le corps de genre de $K$ est $K(\sqrt{d_0},\ldots,\sqrt{d_j})$ (théorie du genre). Les classes des discriminants premiers sont indépendantes dans $\Q^\times/\Q^{\times2}$; sur $K$, la seule relation est celle de leur produit $D$. Frobenius en $2$ agit sur $\sqrt{d_i}$ par le signe $(-1)^{e_i}$. Les radicaux proposés sont fixés par cette action. Dans $\F^{j+1}$, les vecteurs $v_i=\mathbf e_i+e_i\mathbf e_0$ (où $\mathbf e_i$ est le vecteur de base) forment une base du noyau de la forme linéaire $x\mapsto\sum e_i x_i$. Leur somme est $(1,\ldots,1)$ puisque $\sum_{i\ge1}e_i=1$. Modulo cette relation, ils engendrent un espace de dimension $j-1$ avec une seule relation, et n'importe quel sous-ensemble de $j-1$ vecteurs est une base. Par la correspondance de Kummer, ces radicaux engendrent exactement le corps fixe recherché.
+\end{proof}
+
+\begin{cor}[Extension pro-2]
+Si $G$ est le groupe de Galois de l'extension pro-2 maximale de $K$, non ramifiée et totalement décomposée au-dessus de $2$, alors $\dim_{\F}H^1(G,\F)=j-1$. On a $G=1$ si et seulement si $b$ est premier.
+\end{cor}
+\begin{proof}
+Les caractères continus $G\to\F$ correspondent aux extensions quadratiques du corps de genre décrites au théorème~\ref{th:genus}. Un groupe pro-2 non trivial possède un quotient fini non trivial, donc un quotient d'ordre deux. Ainsi l'annulation de $H^1$ équivaut à la trivialité de $G$.
+\end{proof}
+
+\section{Nouveau résultat : une matrice de Rédei augmentée}
+C'est la partie prioritaire pour la prochaine formalisation. Elle fournit une formule de rang, pas seulement une reformulation de l'ordre du Frobenius.
+
+\subsection{Un lemme général sur les groupes finis}
+\begin{lem}[Quotient par une classe primitive]\label{lem:aug}
+Soit $C$ un 2-groupe abélien fini, $g\notin 2C$ et $B=C/\langle g\rangle$. Soit $V=C/2C$, $E=\im(C[2]\to V)$ et $e=g+2C\in V$. Alors
+\[
+ d_4(B)=d_4(C)-1+\mathbf 1_{e\in E}.
+\]
+De façon équivalente, $d_4(B)=\dim V-\dim(E+\F e)$.
+\end{lem}
+\begin{proof}
+La classe de $g$ dans $C/4C$ a ordre 2 ou 4. Elle a ordre 2 exactement lorsque $2g\in4C$, c'est-à-dire lorsqu'il existe $a\in C$ tel que $2(g-2a)=0$. Cela équivaut à $e\in E$. Notons $h$ le logarithme en base 2 de cet ordre; $h=1$ si $e\in E$, $h=2$ sinon. La suite exacte de réduction modulo 4 donne
+\[
+ |B/4B|=\frac{|C/4C|}{2^h}.
+\]
+Or $|A/4A|=2^{d_2(A)+d_4(A)}$ pour tout 2-groupe abélien fini $A$ et $d_2(B)=d_2(C)-1$. Il s'ensuit $d_4(B)=d_4(C)+1-h$. Enfin, la multiplication par 2 induit $V\to 2C/4C$, dont le noyau est $E$ (même argument). Donc $d_4(C)=\dim V-\dim E$, ce qui donne la seconde formule.
+\end{proof}
+
+\subsection{Bloc de Rédei associé à \texorpdfstring{$b$}{b}}
+Pour $i\ne h$ entre $0$ et $j$, définissons $R_{ih}\in\F$ par
+\[
+ (-1)^{R_{ih}}=\left(\frac{d_i}{\ell_h}\right),\quad \ell_0=p,\quad \ell_h=q_h\ (h\ge1).
+\]
+Les termes diagonaux sont définis par la somme nulle des colonnes. Pour $D<0$, les lignes ont aussi somme nulle, puisque le produit des classes ramifiées est principal. La théorie du genre identifie $V$ à l'hyperplan de somme nulle de $\F^{j+1}$, et $E$ à l'image de $R$: les colonnes sont les vecteurs des caractères de genre des idéaux ramifiés. Ainsi $d_4(C)=j-\rk R$.
+
+\begin{prop}[Réduction de la matrice]\label{prop:block}
+La première colonne de $R$ est nulle. Si $M$ désigne le bloc inférieur droit de taille $j\times j$, alors
+\[
+ R=\begin{pmatrix}0&\mathbf 1^\mathsf{T} M\\0&M\end{pmatrix},\qquad
+ M_{ih}=\left[\frac{d_i}{q_h}\right]\ (i\ne h),\quad
+ M_{ii}=\sum_{h\ne i} M_{ih},
+\]
+où $[a/q]$ vaut $0$ ou $1$ selon que le symbole vaut $+1$ ou $-1$. En particulier, $M\mathbf 1=0$ et $\rk R=\rk M$.
+\end{prop}
+\begin{proof}
+L'exposant $k+2$ est pair, donc $N$ est un carré entier. Pour $i\ge1$, $p\equiv N\pmod{q_i}$ implique $(p/q_i)=1$. La réciprocité quadratique donne $(d_i/p)=(p/q_i)=1$. La somme nulle de la colonne fixe $R_{00}=0$. Les lignes inférieures ont alors somme nulle dans $M$. La somme nulle des colonnes exprime la première ligne comme somme des lignes inférieures, d'où le bloc annoncé.
+\end{proof}
+
+\begin{thm}[Formule exacte du 4-rang résiduel]\label{th:matrix}
+Soit $e'=(e_1,\ldots,e_j)^\mathsf{T}$. Alors
+\[
+ \boxed{\quad d_4(B)=j-\rk_{\F}\big[\,M\mid e'\,\big].\quad}
+\]
+On a aussi $d_4(C)=j-\rk M$. Les rangs sont calculables sans construction du corps de classes ni composition de formes quadratiques.
+\end{thm}
+\begin{proof}
+La projection supprimant la coordonnée 0 identifie l'hyperplan de somme nulle à $\F^j$. Elle envoie $E$ sur $\im M$ et le vecteur de genre de $g$ sur $e'$. Le lemme~\ref{lem:aug} donne exactement la formule.
+\end{proof}
+
+\textbf{Précision importante sur le corps réel.} Pour $b\equiv5\pmod8$ sans facteur carré, le discriminant de $\Q(\sqrt b)$ est $b$. Sa matrice de Rédei étroite, dans la convention à somme nulle des colonnes, a les mêmes coefficients hors diagonale que $M$, mais sa diagonale diffère en général. Plus précisément, si $R_b^+$ désigne cette matrice et $\delta_i=\mathbf 1_{q_i\equiv3\ (4)}$, alors
+\[
+ M=R_b^++\operatorname{diag}(\delta_1,\ldots,\delta_j).
+\]
+En effet $(-p/q_i)=(-1/q_i)$ car $(p/q_i)=1$; c'est exactement le terme supprimé de la colonne $i$ de $R$. Si tous les $q_i\equiv1\pmod4$, la correction disparaît et $d_4(C)=1+d_4(\Cl^+(\Q(\sqrt b))_{(2)})$. Sans cette hypothèse, il ne faut pas affirmer l'égalité des matrices ou des rangs étroits. La convention de Rédei employée ici est celle des caractères de genre en lignes et des classes ramifiées en colonnes (voir \cite{stevenhagen}).
+
+\begin{cor}[Cas de rang maximal de la matrice augmentée]
+$B$ est élémentaire abélien si et seulement si $\rk[M\mid e']=j$. Dans ce cas $|B|=2^{j-1}$ et $v_2(h(D))=r+j-1$.
+\end{cor}
+\begin{proof}
+Un 2-groupe abélien fini est élémentaire abélien si et seulement si $d_4=0$. Appliquer les théorèmes~\ref{th:res} et \ref{th:matrix}.
+\end{proof}
+
+\section{Exemples exacts et contrôles numériques}
+Pour $N=1024$, prenons $p=443$, $b=581=7\cdot83$. Les symboles quadratiques donnent
+\[
+ M=\begin{pmatrix}1&1\\0&0\end{pmatrix},\qquad e'=\binom{0}{1}.
+\]
+La matrice augmentée a rang 2. Par conséquent $d_2(B)=1$, $d_4(B)=0$, $B\simeq\Z/2\Z$ et $v_2(h(-443\cdot581))=5$. C'est un contre-exemple à toute tentative de déduire Goldbach du seul 4-rang nul. En revanche, pour $p=347$, $b=677$ premier, $j=1$, $M=(0)$ et $e'=(1)$, d'où $B=0$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$d_2(B)$ & $d_4(B)=0$ & $d_4(B)=1$ & $d_4(B)=2$ & Total\\\midrule
+0 & 206 & 0 & 0 & 206\\
+1 & 290 & 281 & 0 & 571\\
+2 & 186 & 253 & 13 & 452\\
+3 & 64 & 83 & 8 & 155\\
+4 & 3 & 9 & 0 & 12\\\midrule
+Total & 749 & 626 & 21 & 1396\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Tableau 1.} Distribution pour $N=2^{18}$, $N/3<p<2N/3$, $p\equiv3\pmod8$, $b$ sans facteur carré. Les 206 cas de rang 2 nul sont des couples premiers; 543 cas ont 4-rang nul sans avoir de quotient trivial. Calcul refait par factorisation et élimination de Gauss binaire. Il vérifie les valeurs de la formule, pas indépendamment la théorie du genre.}
+
+\section{Abondance et rareté : le verrou quantitatif}
+Soit $\mathcal H_r$ la famille centrale des corps satisfaisant les hypothèses de la section 1. Chaque corps est compté une seule fois : $pb$ et $N$ déterminent les deux racines de $X^2-NX+pb$ et la congruence modulo 8 distingue $p$.
+\begin{thm}[Abondance des discriminants fondamentaux]
+Lorsque $r\to\infty$, on a
+\[
+ |\mathcal H_r|\sim\frac{N}{12\log N}\prod_{\ell>2}\left(1-\frac1{\ell(\ell-1)}\right),
+ \qquad \frac{2N^2}{9}<|D|\le\frac{N^2}{4}.
+\]
+Le produit porte sur les premiers impairs.
+\end{thm}
+\begin{proof}
+La borne de discriminant découle de $|D|=p(N-p)$. Pour un seuil $Y$ fixé, le théorème des nombres premiers en progressions arithmétiques et le théorème chinois comptent les premiers de la classe $3$ modulo 8 en excluant, pour chaque premier impair $\ell\le Y$, la classe inversible $N$ modulo $\ell^2$. Cela donne l'équivalent avec le produit fini : la longueur de l'intervalle est $N/3$, et la densité modulo 8 vaut $1/4$. Uniformité suffisante en $N\bmod \prod\ell^2$ : il n'y a qu'un nombre fini de classes pour $Y$ fixé. Pour $Y<\ell\le N^{1/4}$, Brun--Titchmarsh majore la contribution par $O(N/(\ell(\ell-1)\log N))$. Pour $N^{1/4}<\ell\le\sqrt N$, le comptage direct des entiers d'une progression donne au plus $N/\ell^2+1$, soit au total $O(N^{3/4}+\sqrt N)$. Ainsi l'erreur de queue est $O(N/(Y\log N)+N^{3/4})$. On prend d'abord la limite en $r$, puis en $Y$. Le produit converge vers une constante positive.
+\end{proof}
+
+\begin{thm}[Rareté des petits rangs]
+Pour tout $J\ge0$ fixé, la proportion des $K\in\mathcal H_r$ tels que $d_2(B)\le J$ tend vers zéro.
+\end{thm}
+\begin{proof}
+Pour chaque ensemble fini de premiers impairs, le même argument de progressions et de queue montre que les événements $\ell\mid b$, sous la condition $b$ sans facteur carré, sont asymptotiquement indépendants, avec probabilités
+\[
+ \theta_\ell=\frac{\ell-1}{\ell(\ell-1)-1}.
+\]
+En effet il existe $\ell-1$ classes inversibles modulo $\ell^2$ telles que $p\equiv N\pmod\ell$ mais $p\not\equiv N\pmod{\ell^2}$. Pour un ensemble fini $S$, le nombre de ces événements a pour limite en loi une somme de Bernoulli indépendantes de moyenne $\mu_S=\sum_{\ell\in S}\theta_\ell$ et variance au plus $\mu_S$. Comme $\sum\theta_\ell$ diverge, l'inégalité de Bienaymé--Tchebychev rend la probabilité d'au plus $J+1$ succès arbitrairement petite en agrandissant $S$. Puis $\omega(b)\ge\sum_{\ell\in S}\mathbf1_{\ell\mid b}$ et $d_2(B)=\omega(b)-1$.
+\end{proof}
+
+Ces deux théorèmes montrent que les grands discriminants et l'ordre prescrit sont abondants, mais que le rang nul est un événement rare. Ils ne fournissent aucune minoration positive du nombre de tels événements. Ils expliquent pourquoi une loi statistique typique sur les groupes de classes ne suffit pas à clore Goldbach.
+
+\section{Plan de formalisation Lean et cible suivante}
+\textbf{Priorité 1 : noyau algébrique autonome.} Définir les groupes abéliens finis en notation additive; $2C$, $4C$, $C[2]$, $B=C/\langle g\rangle$. Formaliser le lemme~\ref{lem:aug} via les applications $C/2C\to2C/4C$ et $C/4C\to B/4B$. Aucune théorie des nombres n'est nécessaire. Le point à établir est l'égalité
+\[
+ 2g\in4C\quad\Longleftrightarrow\quad g\in C[2]+2C.
+\]
+Formaliser également la surjectivité $C[2]\to B[2]$ sous l'hypothèse $g\notin2C$ (théorème~\ref{th:res}).
+
+\textbf{Priorité 2 : algèbre linéaire sur $\F$.} Définir l'hyperplan $W$ de somme nulle dans $\F^{j+1}$, et prouver que la projection supprimant la première coordonnée est un isomorphisme $W\simeq\F^j$. Pour une matrice $R$ dont les sommes des lignes et des colonnes sont nulles et dont la colonne 0 est nulle, obtenir la proposition~\ref{prop:block}. Pour $e\in W$ avec $e_0=1$, formaliser l'identité de dimensions
+\[
+ \dim W-\dim(\im R+\F e)=j-\rk[M\mid e'].
+\]
+La version abstraite du théorème~\ref{th:matrix} est alors immédiate. Les calculs de matrices de la section 5 peuvent être certifiés par calcul décidable ou élimination de Gauss vérifiée.
+
+\textbf{Priorité 3 : pont arithmétique.} Prouver séparément les identités de norme et de congruence du théorème~\ref{th:order}; puis la nullité de la colonne 0 via $p\equiv N\pmod{q_i}$ et la réciprocité quadratique. Les résultats externes de théorie du genre et de corps de classes doivent être soit formalisés, soit apparaître comme hypothèses explicites dans un théorème d'interface. Ne pas les introduire comme axiomes tacites. Le lemme de conjugaison de \texttt{Conductor.lean} reste compatible avec ces nouvelles définitions.
+
+\textbf{Priorité 4 : extensions de genre.} Formaliser d'abord le lemme de base linéaire du théorème~\ref{th:genus}, puis le passage aux classes de carrés et à la correspondance de Kummer. Les théorèmes analytiques de la section 6 sont secondaires pour le moment; leur formalisation nécessite une infrastructure distincte (PNT en progressions et Brun--Titchmarsh).
+
+\subsection*{Ce qui manque pour conclure}
+Le résultat certifié dans le dépôt concerne $N=pu^2+qv^2$ avec $\gcd(uv,21)=1$. Ici nous avons construit une autre famille où le conducteur vaut 1 mais où le second terme est seulement sans facteur carré. Les deux familles ne sont pas automatiquement identiques. Il faut démontrer que la famille à conducteur 1 contient, à chaque niveau, un quotient $B$ trivial, ou que le filtre certifié possède un témoin de conducteur 1. Le 4-rang ne remplace pas le 2-rang. Une borne inférieure uniforme de l'ordre de $N/(\log N)^2$ pour les témoins de rang zéro serait suffisante asymptotiquement; les cas finis restants devraient être certifiés. Aucune de ces minorations n'est démontrée ici.
+
+\textbf{Statut.} Les démonstrations ci-dessus sont mathématiques, non encore compilées dans Lean. Les résultats numériques ont été recalculés dans cette session. La formule matricielle est une conséquence des théorèmes classiques et des lemmes explicites de cette note; son originalité bibliographique n'est pas établie. La conjecture de Goldbach n'est pas résolue.
+
+\begin{thebibliography}{9}
+\bibitem{cox} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$}, 2e éd., Wiley, 2013, chap. 2 (corps de classes, genre et ordres). \href{https://doi.org/10.1002/9781118400722}{DOI}.
+\bibitem{stevenhagen} P. Stevenhagen, \emph{Rédei reciprocity, governing fields and negative Pell}, Math. Proc. Cambridge Philos. Soc. 172 (2022), 627--654, notamment la définition de $R_4$. \href{https://doi.org/10.1017/S0305004121000335}{DOI}.
+\bibitem{mv} H. L. Montgomery et R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge University Press, 2007 (théorème des nombres premiers en progressions, Brun--Titchmarsh).
+\bibitem{repo} \emph{Goldbach--CM--Hecke}, dossier de recherche, \href{https://github.com/Hokma-edtech/research/blob/main/goldbach-cm-hecke/AUDIT.md}{audit et certificats}.
+\end{thebibliography}
+\end{document}

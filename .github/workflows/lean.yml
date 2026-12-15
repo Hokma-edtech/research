@@ -72,3 +72,8 @@ jobs:
 
       - name: Verify the prime-pair certificates
         run: python3 certificats/verifier.py
+
+      - name: Verify the Rédei ranks and the intersection with the Hecke filter
+        run: |
+          python3 -B certificats/redei.py
+          python3 -B certificats/selection.py

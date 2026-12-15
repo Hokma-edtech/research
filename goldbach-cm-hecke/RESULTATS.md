@@ -1,5 +1,39 @@
 # Résultats des certificats Goldbach–CM–Hecke
 
+## Rédei et Hecke
+
+**4 359 discriminants admissibles, zéro écart** entre les 2-rangs et 4-rangs de $C$ et de $B$ prédits par la note et les calculs par classes ambiguës et coniques. Au total, 12 928 témoins entiers et 44 108 obstructions locales ont été contrôlés. Pour les trois premiers niveaux, les rangs ont aussi été recalculés par énumération de 7 136 formes réduites et duplication des classes.
+
+| Niveau | $N$ | Filtre Hecke $\{3,7\}$ | Rédei, secteur entier | Intersection = couples premiers | Dont au centre |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 16 | 2 | 2 | 2 | 0 |
+| 3 | 64 | 3 | 4 | 3 | 0 |
+| 4 | 1 024 | 15 | 36 | 11 | 3 |
+| 5 | 262 144 | 919 | 4 317 | 645 | 206 |
+
+Les identités portent sur les **ensembles** de couples, contrôlés terme à terme par le [sélecteur rationnel](certificats/selection.py). Il vérifie aussi le poids de rang en fractions exactes. Le [calcul des rangs](certificats/redei.py) compare la matrice aux classes ramifiées et vérifie pour chaque discriminant l'ordre exact de la classe au-dessus de 2 et sa puissance à mi-ordre.
+
+Pour $N=2^{18}$, en limitant cette fois $p$ par $N/3<p<2N/3$, on reproduit le tableau de la note.
+
+| $d_2(B)$ | $d_4(B)=0$ | $d_4(B)=1$ | $d_4(B)=2$ | Total |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 206 | 0 | 0 | 206 |
+| 1 | 290 | 281 | 0 | 571 |
+| 2 | 186 | 253 | 13 | 452 |
+| 3 | 64 | 83 | 8 | 155 |
+| 4 | 3 | 9 | 0 | 12 |
+| Total | 749 | 626 | 21 | 1 396 |
+
+Parmi les 749 quotients de 4-rang nul, 543 sont non triviaux. Pour $N=1024$, le calcul direct donne $h(-347\cdot677)=336$ et $h(-443\cdot581)=160$.
+
+## Certificats centraux supplémentaires
+
+**Huit couples centraux pour $4\le r\le11$**, avec $N/3<p<2N/3$, $p\equiv3$ et $q\equiv5\pmod8$. Les nouveaux niveaux 9, 10 et 11 correspondent à $2^{258}$, $2^{514}$ et $2^{1026}$. Avec les cas 2 et 3 du certificat initial, tous les niveaux de 2 à 11 sont donc couverts.
+
+Les [valeurs complètes et arbres de primalité](certificats/centraux.json) sont contrôlés par le [vérificateur de Pocklington](certificats/verifier.py). La [recherche reproductible](certificats/recherche_centrale.py) impose, à partir du niveau 7, des puissances de 5 dans $p-1$ et de 13 dans $q-1$ par le théorème chinois. Les tests de Fermat accélèrent la recherche. Chaque preuve est ensuite vérifiée sans recourir à ces tests de présélection.
+
+Ces vérifications sont finies. [La minoration uniforme (4)](PARITE.md) reste ouverte.
+
 ## Certificat de transfert pour le filtre {3,7}
 
 **Réussi, code de sortie 0.** La récurrence de degré 104 est vérifiée sur **148 176 000 états projectifs**. Les 104 comparaisons initiales de période concordent. [Code du certificat](certificats/transfert.cpp)

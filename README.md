@@ -9,3 +9,5 @@ Dossiers de recherche et vérifications reproductibles.
 
 - [Goldbach — multiplication complexe et opérateurs de Hecke](goldbach-cm-hecke/README.md)
   - **Certificat de transfert vérifié** sur 148 176 000 états, avec zéro écart. [Résultats et sortie exacte](goldbach-cm-hecke/RESULTATS.md)
+  - [Rédei et sélection du rang zéro](goldbach-cm-hecke/REDEI.md) · 4 359 discriminants contrôlés et couples premiers certifiés pour chaque niveau de 2 à 11.
+  - [Estimation signée encore ouverte](goldbach-cm-hecke/PARITE.md) · La preuve pour la famille infinie reste à établir.

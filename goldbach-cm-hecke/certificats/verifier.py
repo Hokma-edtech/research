@@ -53,6 +53,18 @@ def main():
             raise ValueError(f"Le couple ne vérifie pas la décomposition pour r={r}")
         print(f"r={r}, 2^{exponent} = {p} + {q}")
 
+    central = json.loads(Path(__file__).with_name("centraux.json").read_text(encoding="utf-8"))
+    if [row["r"] for row in central] != list(range(4, 12)):
+        raise ValueError("Couverture centrale attendue de r=4 à r=11")
+    for row in central:
+        r = row["r"]
+        exponent = 2 ** (r - 1) + 2
+        n = 1 << exponent
+        p, q = verified_prime(row["p"]), verified_prime(row["q"])
+        if (p % 8, q % 8, p + q) != (3, 5, n) or not n < 3*p < 2*n:
+            raise ValueError(f"Couple central invalide pour r={r}")
+        print(f"Centre r={r}, 2^{exponent} = {p} + {q}")
+
     # Un témoin composé qui survit au filtre et approche le seuil de discriminant.
     p, q, f, n = 5099, 134669, 5, 2**18
     a, b = p * f**2, q
