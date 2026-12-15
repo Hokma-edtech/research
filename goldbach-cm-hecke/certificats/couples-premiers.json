@@ -1,0 +1,227 @@
+[
+  {
+    "r": 2,
+    "p": {
+      "n": "3",
+      "factors": []
+    },
+    "q": {
+      "n": "13",
+      "factors": []
+    }
+  },
+  {
+    "r": 3,
+    "p": {
+      "n": "3",
+      "factors": []
+    },
+    "q": {
+      "n": "61",
+      "factors": []
+    }
+  },
+  {
+    "r": 4,
+    "p": {
+      "n": "3",
+      "factors": []
+    },
+    "q": {
+      "n": "1021",
+      "factors": []
+    }
+  },
+  {
+    "r": 5,
+    "p": {
+      "n": "11",
+      "factors": []
+    },
+    "q": {
+      "n": "262133",
+      "factors": [
+        {
+          "exponent": 2,
+          "base": 2,
+          "prime": {
+            "n": "71",
+            "factors": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "r": 6,
+    "p": {
+      "n": "131",
+      "factors": []
+    },
+    "q": {
+      "n": "17179869053",
+      "factors": [
+        {
+          "exponent": 1,
+          "base": 2,
+          "prime": {
+            "n": "64103989",
+            "factors": [
+              {
+                "exponent": 1,
+                "base": 2,
+                "prime": {
+                  "n": "2521",
+                  "factors": []
+                }
+              },
+              {
+                "exponent": 1,
+                "base": 2,
+                "prime": {
+                  "n": "163",
+                  "factors": []
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "r": 7,
+    "p": {
+      "n": "563",
+      "factors": []
+    },
+    "q": {
+      "n": "73786976294838205901",
+      "factors": [
+        {
+          "exponent": 1,
+          "base": 2,
+          "prime": {
+            "n": "2012611764533",
+            "factors": [
+              {
+                "exponent": 1,
+                "base": 2,
+                "prime": {
+                  "n": "84467",
+                  "factors": [
+                    {
+                      "exponent": 1,
+                      "base": 2,
+                      "prime": {
+                        "n": "269",
+                        "factors": []
+                      }
+                    },
+                    {
+                      "exponent": 1,
+                      "base": 2,
+                      "prime": {
+                        "n": "157",
+                        "factors": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "exponent": 1,
+                "base": 2,
+                "prime": {
+                  "n": "383",
+                  "factors": []
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "r": 8,
+    "p": {
+      "n": "247547",
+      "factors": [
+        {
+          "exponent": 1,
+          "base": 2,
+          "prime": {
+            "n": "9521",
+            "factors": []
+          }
+        }
+      ]
+    },
+    "q": {
+      "n": "1361129467683753853853498429727072598277",
+      "factors": [
+        {
+          "exponent": 1,
+          "base": 2,
+          "prime": {
+            "n": "556769305779114037209390152103853",
+            "factors": [
+              {
+                "exponent": 1,
+                "base": 2,
+                "prime": {
+                  "n": "104223813129778897142101",
+                  "factors": [
+                    {
+                      "exponent": 1,
+                      "base": 2,
+                      "prime": {
+                        "n": "96262873491991223",
+                        "factors": [
+                          {
+                            "exponent": 1,
+                            "base": 2,
+                            "prime": {
+                              "n": "72604667",
+                              "factors": [
+                                {
+                                  "exponent": 1,
+                                  "base": 2,
+                                  "prime": {
+                                    "n": "1777",
+                                    "factors": []
+                                  }
+                                },
+                                {
+                                  "exponent": 1,
+                                  "base": 2,
+                                  "prime": {
+                                    "n": "659",
+                                    "factors": []
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "exponent": 1,
+                            "base": 2,
+                            "prime": {
+                              "n": "8069",
+                              "factors": []
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+]

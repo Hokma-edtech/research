@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{173C55}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Multiplication complexe et detecteurs modulaires de Goldbach}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\textsc{Note de recherche | CM et Goldbach}}\rhead{\small Décembre 2026}\cfoot{\thepage}
+\newtheorem{theoreme}{Théorème}[section]
+\newtheorem{lemme}[theoreme]{Lemme}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{corollaire}[theoreme]{Corollaire}
+\theoremstyle{remark}\newtheorem{remarque}[theoreme]{Remarque}
+\newcommand{\F}{\mathbb F}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\Cl}{\operatorname{Cl}}\newcommand{\Pic}{\operatorname{Pic}}\newcommand{\ord}{\operatorname{ord}}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Norm}{\operatorname{N}}\newcommand{\eps}{\varepsilon}\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\small\textsc{Dossier de recherche mathématique -- version consolidée}}\\[12pt]
+{\LARGE\bfseries Multiplication complexe, détecteurs modulaires et opérateurs de transfert quadratiques}\\[7pt]
+{\large Une approche du problème de Goldbach sur une famille de puissances de deux}\\[10pt]
+{\small 15 décembre 2026 \quad | \quad Version de travail 1.0}
+\end{center}
+\begin{abstract}
+Nous réunissons les résultats d'un programme explorant la conjecture de Goldbach par les groupes de classes quadratiques, les sommes de Kloosterman en caractéristique deux et les formes modulaires modulo deux. Pour $N_r=2^{2^{r-1}+2}$, nous établissons une équivalence entre les décompositions $N_r=pu^2+qv^2$ dans le secteur $(p,q)\equiv(3,5)\pmod 8$ et l'ordre exact de la classe d'un idéal au-dessus de $2$ dans un corps CM. La parité des nombres de classes de Hurwitz s'identifie à une corrélation de deux séries thêta. Un arbre binaire des représentations quadratiques permet de certifier, par le théorème de Sturm, une non-annulation uniforme après exclusion des facteurs carrés $3^2$ et $7^2$. Nous donnons aussi un théorème de descente quantitative, une obstruction au relèvement modulaire modulo quatre et des congruences de Witt. Enfin, une formule de relèvement des ordres de Frobenius dans les corps de classes d'anneau identifie exactement le conducteur résiduel. La conjecture de Goldbach elle-même demeure ouverte : aucun résultat de ce document ne démontre que le conducteur minimal vaut toujours un.
+\end{abstract}
+\setcounter{tocdepth}{1}\begingroup\small\tableofcontents\endgroup\clearpage
+\section{Cadre et portée}
+Pour $r\geq2$, posons
+\[
+m=2^r,\quad Q=2^m,\quad R=2^{m/2+1},\quad N_r=2R=2^{m/2+2}.
+\]
+Pour $|t|<R$ et $t\equiv5\pmod8$, définissons $a=R-t$, $b=R+t$ et $\Delta_t=t^2-4Q=-ab$. Alors $a\equiv3\pmod8$, $b\equiv5\pmod8$, $\gcd(a,b)=1$ et $a,b>1$. Écrivons $\Delta_t=f^2D$, avec $D$ fondamental. Notons $h(D)$ le nombre de classes et $H(n)$ le nombre de Hurwitz (avec la convention classique $H(0)=-1/12$). Dans notre secteur, $D\equiv1\pmod8$ et les groupes d'unités sont $\{\pm1\}$.
+
+Nous cherchons une représentation de $N_r$ par deux premiers dans les classes $3$ et $5$ modulo $8$. C'est une condition suffisante pour Goldbach, non une équivalence avec toutes les représentations de Goldbach. Les puissances de deux hors de la sous-famille $N_r$ ne sont pas couvertes par le théorème CM principal.
+
+Les résultats sont inconditionnels, sauf mention explicite. Les calculs informatiques certifiés s'appuient sur des algorithmes exacts, mais ne constituent pas une formalisation Lean. Les identités classiques sont référencées; l'originalité des combinaisons proposées n'a pas fait l'objet d'une revue exhaustive.
+\section{Rigidité arithmétique des corps CM}
+\begin{theoreme}[Ordre exact du premier au-dessus de deux]\label{th:ordre}
+Soient $p\equiv3\pmod8$, $q\equiv5\pmod8$ deux premiers. Pour $K=\Q(\sqrt{-pq})$ et $(2)=\mathfrak p\overline{\mathfrak p}$, les conditions suivantes sont équivalentes :
+\begin{align*}
+&N_r=pu^2+qv^2\quad(u,v>0\text{ impairs}),\\
+&\ord_{\Cl(K)}([\mathfrak p])=m.
+\end{align*}
+Lorsque ces conditions sont satisfaites, $(u,v)$ est unique et $\Cl(K)_{(2)}\simeq\Z/m\Z$.
+\end{theoreme}
+\begin{proof}
+Si la représentation existe, $t=(qv^2-pu^2)/2\equiv5\pmod8$ et $\pi=(t+uv\sqrt{-pq})/2$ est entier de norme $Q$. Sa trace impaire impose que $(\pi)$ soit une puissance pure de l'un des premiers au-dessus de $2$. En échangeant les deux premiers si nécessaire, $(\pi)=\mathfrak p^m$. Si l'ordre était un diviseur propre de $m$, on aurait $\mathfrak p^{m/2}=(\beta)$ et $\pi=\pm\beta^2$. La trace de $\beta$ est impaire et $\Norm(\beta)=2^{m/2}$, donc
+\[t=\pm(\Tr(\beta)^2-2^{m/2+1})\equiv\pm1\pmod8,\]
+contradiction.
+
+Réciproquement, un générateur de $\mathfrak p^m$ s'écrit $(t+f\sqrt{-pq})/2$, avec $t,f$ impairs (la trace est impaire et $D$ est impair). La factorisation $(R-t)(R+t)=pqf^2$ est en deux entiers positifs premiers entre eux. Leurs parties sans carré sont donc soit $p,q$, soit $1,pq$. Dans le second cas, $R-t$ ou $R+t$ est un carré $u^2$ et l'autre vaut $pqv^2$. L'entier $(u+v\sqrt{-pq})/2$ de norme $2^{m/2}$ engendrerait une puissance pure d'un premier au-dessus de $2$, ce qui contredit l'ordre exact $m$. Le premier cas donne la représentation requise, après choix du signe de $t$. L'unicité vient des seules unités $\pm1$ et de la conjugaison.
+
+Le rang du quotient de genre est un. Le caractère de genre de discriminant premier $-p$ prend sur $[\mathfrak p]$ la valeur $(-p/2)=-1$. La classe n'est donc pas un carré. La partie $2$-primaire, cyclique par la théorie du genre, est engendrée par cette classe d'ordre $m$.
+\end{proof}
+\begin{corollaire}
+Deux niveaux distincts $r$ ne peuvent contenir le même couple $(p,q)$, même avec des carrés différents. Pour chaque corps associé, $v_2(h(-pq))=r$.
+\end{corollaire}
+La réciproque de la dernière égalité n'est pas automatique : la classe de $\mathfrak p$ pourrait avoir une composante d'ordre impair.
+\section{Parité des nombres de classes et détecteurs CM}
+\begin{theoreme}[Classification de la parité de Hurwitz]\label{th:hurwitz}
+Pour les traces du secteur fixé, $m\mid h(D)$ et $m\mid H(ab)$. De plus,
+\[
+\frac{H(ab)}m\equiv1\pmod2
+\quad\Longleftrightarrow\quad
+\begin{cases}a=p^{4i+1}u^2,\ b=q^{4j+1}v^2,\ (p,u)=(q,v)=1,\ i,j\geq0.
+\end{cases}
+\]
+Ici $p,q$ sont premiers distincts, respectivement $3$ et $5$ modulo $8$.
+\end{theoreme}
+\begin{proof}
+L'argument de norme et de trace du théorème \ref{th:ordre} s'applique à $\pi=(t+f\sqrt D)/2$ même lorsque $D$ possède plus de deux facteurs premiers. Il donne $\ord([\mathfrak p])=m$. Les parties sans carré de $a$ et de $b$ sont chacune non triviales, car $a,b\equiv3,5\pmod8$. Le rang de genre vaut $\omega(|D|)-1$. Si ce rang dépasse un, le groupe $2$-primaire possède au moins $m2^{\omega(|D|)-2}$ éléments. S'il vaut un, les deux parties sans carré sont deux premiers $p,q$ et le caractère précédent donne $v_2(h(D))=r$. Ainsi $h(D)/m$ est impair exactement lorsque $\omega(|D|)=2$.
+
+La formule des nombres de classes des ordres \cite{cox} donne
+\[h(c^2D)=h(D)\prod_{\ell^e\parallel c}\ell^{e-1}\bigl(\ell-(D/\ell)\bigr).\]
+Comme $H(ab)=\sum_{c\mid f}h(c^2D)$ et que $m\mid h(D)$,
+\[\frac{H(ab)}m\equiv\frac{h(D)}m\prod_{\ell\mid f,\,\ell\mid D}(1+v_\ell(f))\pmod2.\]
+Les facteurs aux premiers non ramifiés se réduisent à $1$. Ceux aux premiers ramifiés sont impairs exactement lorsque leur valuation dans $f$ est paire, ce qui donne les exposants annoncés.
+\end{proof}
+\begin{corollaire}
+Lorsque $ab$ est sans carré, $H(ab)/m$ est impair si et seulement si $a$ et $b$ sont premiers.
+\end{corollaire}
+\subsection{Réalisation elliptique}
+Sur $\F_Q$, considérons $E_{x_0}:y^2+xy=x^3+x_0$ avec paramètre $x_0\ne0$ (on note désormais $E_a$ lorsque cela ne prête pas à confusion). Son invariant $j$ vaut $1/x_0$ et sa trace est $t_{x_0}=-K_Q(x_0)$, où $K_Q(x_0)=\sum_{z\ne0}(-1)^{\Tr(z+x_0/z)}$. La congruence classique de Kloosterman modulo $8$ \cite{gmm} identifie $t_{x_0}\equiv5\pmod8$ à $\Tr(x_0)=1$. Chaque paramètre de trace absolue $1$ a degré exact $m$ sur $\F_2$, car $m$ est une puissance de deux. La formule de Deuring pour les classes ordinaires donne $H(4Q-t^2)$ paramètres de trace $t$ dans ce secteur (un seul twist par invariant $j$ a la trace fixée). Chaque ordre de conducteur $c\mid f$ contribue $h(c^2D)$ paramètres. Ainsi les quotients ci-dessus comptent les orbites de Frobenius.
+
+Pour un ensemble stable de tels paramètres, la somme des racines est la parité du nombre d'orbites, puisque la somme d'une orbite vaut la trace absolue, égale à un. En particulier, la somme des paramètres des courbes d'anneau d'endomorphismes maximal vaut $h(D)/m\pmod2$.
+\section{Séries thêta, opérateurs de Hecke et filtres}
+Écrivons $\delta(q)=\sum_{j\geq0}q^{(2j+1)^2}$ dans $\F_2[[q]]$, soit la réduction de la forme discriminant $\Delta$. Pour $b=3,5$ notons $a_b(n)=[q^n]\delta^b$.
+\begin{proposition}
+Les séries $\delta^3$ et $\delta^5$ sont supportées respectivement dans $3$ et $5$ modulo $8$. Dans ces classes,
+\[a_b(n)=\frac{\tau(n)}2\pmod2.\]
+En particulier, leur support est formé des $n=p^{4j+1}u^2$ avec $(p,u)=1$.
+\end{proposition}
+\begin{proof}
+Par Frobenius, $\delta^3=\sum q^{x^2+2y^2}$ et $\delta^5=\sum q^{x^2+4y^2}$, avec $x,y$ positifs impairs. Les formules de représentation des formes de discriminants $-8$ et $-4$ (de nombre de classes un) donnent, dans la classe correspondante, le nombre de représentations positives $\tfrac12\sum_{d\mid n}\chi(d)$, avec $\chi=\chi_{-8}$ ou $\chi_{-4}$. Comme $\chi(n)=1$ et $n$ n'est pas un carré, chaque paire de diviseurs complémentaires contribue $\pm1$, donc $1$ modulo deux. La dernière assertion résulte de $\tau(n)=\prod_p(v_p(n)+1)$.
+\end{proof}
+Ainsi $H(ab)/m\equiv a_3(a)a_5(b)$ dans notre famille. La loi de conservation non filtrée est simplement $\delta^3\delta^5=\delta(q^8)$ : pour toute puissance de deux $N>8$, $[q^N]\delta^3\delta^5=0$.
+
+Pour un premier impair $\ell$, notons $U_\ell$ l'extraction des coefficients d'indices multiples de $\ell$, $V_\ell f(q)=f(q^\ell)$, et $\mathcal D_\ell=1+V_{\ell^2}U_{\ell^2}$. Le dernier opérateur annule exactement les coefficients d'indices multiples de $\ell^2$.
+\begin{theoreme}[Filtrage modulaire explicite]\label{th:filter}
+Pour un ensemble fini $\mathcal L$ de premiers impairs et $P=\prod_{\ell\in\mathcal L}\ell$, posons $F_{b,\mathcal L}=\prod_{\ell\in\mathcal L}\mathcal D_\ell\delta^b$. Alors
+\[F_{b,\mathcal L}=\sum_{d\mid P}\delta(q^{d^2})^b+
+\sum_{d\mid P}\ \sum_{\substack{\ell\mid d\\\ell\equiv b\ (8)}}\delta(q^{\ell d^2}).\]
+\end{theoreme}
+\begin{proof}
+Les identités de Nicolas--Serre \cite{ns1,ns2} donnent $T_\ell\delta^b=\ind_{\ell\equiv b\ (8)}\delta$ et $T_\ell\delta=0$. Comme $T_\ell=U_\ell+V_\ell$ et $U_\ell V_\ell=1$, on a $U_\ell^2=T_\ell^2+V_\ell T_\ell+1$. Sur $\delta^b$, ceci donne le filtre à une place. Les opérateurs des places distinctes commutent, et $\mathcal D_\ell\delta=\delta+\delta(q^{\ell^2})$. En développant le produit, seuls les termes avec au plus un passage de $\delta^b$ à $\delta$ survivent, ce qui fournit la formule.
+\end{proof}
+Notons $A_N(\mathcal L)$ le nombre d'indices $n$ tels que les deux coefficients filtrés aux indices $n,N-n$ valent $1$. Alors
+\[A_N(\mathcal L)\equiv[q^N]G_{\mathcal L},\qquad G_{\mathcal L}=F_{3,\mathcal L}F_{5,\mathcal L}.\]
+En homogénéisant les poids par $E_4\equiv1\pmod2$, $G_{\mathcal L}$ appartient à un espace de formes cuspidales modulo deux, de poids $96$ et de niveau impair fini (divisant $\prod_{\ell\in\mathcal L}\ell^3$). L'action de $U_2=T_2\pmod2$ y est donc une dynamique linéaire finie : la suite des coefficients aux puissances de deux est ultimement périodique pour tout filtre fixé.
+\section{Arbre quadratique et certificat de non-annulation}
+\begin{theoreme}[Doublement bijectif]\label{th:tree}
+Soit $\mathcal X(M)$ l'ensemble des quadruplets positifs impairs $(x,y,z,w)$ tels que $x^2+2y^2+z^2+4w^2=M$. Pour tout $M$ multiple positif de $8$, les transformations
+\begin{align*}B_0(x,y,z,w)&=(x+2w,z,|x-2w|,y),\\B_1(x,y,z,w)&=(|x-2w|,z,x+2w,y)\end{align*}
+induisent une bijection $\mathcal X(M)\times\{0,1\}\simeq\mathcal X(2M)$. En particulier $|\mathcal X(2^s)|=2^{s-3}$ pour $s\geq3$.
+\end{theoreme}
+\begin{proof}
+L'identité $(x+2w)^2+(x-2w)^2=2x^2+8w^2$ donne le doublement. Inversement, pour $(X,Y,Z,W)\in\mathcal X(2M)$, $X\ne Z$ car sinon $X^2+Y^2+2W^2=M$ contredirait la congruence modulo $8$. Parmi $(X+Z)/2$ et $|X-Z|/2$, un entier $a$ est impair, l'autre $b$ est pair. L'égalité $a^2+b^2+Y^2+2W^2=M$ donne $b^2\equiv4\pmod8$. Le parent unique est $(a,W,Y,b/2)$, et l'ordre de $X,Z$ détermine la branche. Enfin $\mathcal X(8)=\{(1,1,1,1)\}$.
+\end{proof}
+Si $R_b(n)$ désigne le nombre entier de représentations positives de $n$ par la forme thêta correspondante, on a donc exactement $\sum_n R_3(n)R_5(2^s-n)=2^{s-3}$.
+
+\subsection{Automate fini et vérification de Sturm}
+Modulo $M_0=\prod_{\ell\in\mathcal L}\ell^2$, les branches sont linéaires en omettant les valeurs absolues, car les changements de signes ne font que permuter les branches ou modifier les signes des descendants. La fonction $\varphi$ vaut $1$ si les deux normes partielles sont non divisibles par chaque $\ell^2$, et zéro sinon. Posons $f_0=\varphi$, $f_{j+1}=f_j\circ B_0+f_j\circ B_1$ sur le quotient par les signes. Pour $s\geq3$,
+\[A_{2^s}(\mathcal L)\equiv f_{s-3}(1,1,1,1)\pmod2.\]
+On peut aussi quotienter les états par les unités scalaires de chaque anneau local : les branches sont linéaires et le filtre est invariant. Pour le calcul sur plusieurs places, le changement de signes doit rester simultané entre les composantes locales.
+\begin{theoreme}[Non-annulation uniforme du filtre mixte, avec certificat]\label{th:cert}
+Pour $\mathcal L=\{3,7\}$,
+\[U_2^{36}G_{\mathcal L}=U_2^8G_{\mathcal L}\quad\text{dans }\F_2[[q]].\]
+En conséquence $A_{N_r}(\{3,7\})$ est impair pour tout $r\geq3$.
+\end{theoreme}
+\begin{proof}[Démonstration avec calcul exact]
+Par le théorème \ref{th:filter}, le niveau $1323=3^3\cdot7^2$ convient, et la borne de Sturm \cite{sturm} en poids 96 est $8\times1323(1+1/3)(1+1/7)=16128$. Soit $H=(U_2^{36}+U_2^8)G_{\mathcal L}$. Pour $1\leq n\leq16128$, le théorème \ref{th:tree} montre que
+\[[q^n]H=\sum_{v\in\mathcal X(8n)}(f_{33}(v)+f_5(v)).\]
+Les états non primitifs à une place donnent zéro, car toutes leurs coordonnées restent divisibles par cette place sous les branches. Le fichier C++ joint implémente cette formule sur les états projectifs primitifs modulo $9$ et $49$, puis somme sur les quadruplets de norme au plus $8\times16128$. Recompilé et exécuté le 15 décembre 2026, il donne exactement 112015106 quadruplets examinés et zéro coefficient non nul. Le terme constant est nul. Sturm donne $H=0$.
+
+La période 28 à partir de $s=8$ est donc certifiée. Le bloc calculé est
+\begin{center}\texttt{0111001000100110001101110110}\end{center}
+Pour $r\geq4$, $s=2^{r-1}+2$ parcourt les classes $10,18,6$ modulo $28$; leurs représentants $10,18,34$ dans le bloc sont tous impairs au sens du coefficient, c'est-à-dire de valeur $1$. Le cas $r=3$ ($s=6$) est vérifié directement par le même programme.
+\end{proof}
+\begin{corollaire}
+Pour tout $r\geq3$, il existe une décomposition $N_r=pu^2+qv^2$ dans le secteur fixé, avec $\gcd(uv,21)=1$. Plus précisément les exposants de $p$ dans $pu^2$ et de $q$ dans $qv^2$ sont congrus à $1$ modulo $4$.
+\end{corollaire}
+Ce théorème est une non-annulation de configurations filtrées, pas une preuve de primalité des deux termes. En particulier un facteur $5$, $11$, $13$ ou tout autre premier admissible peut encore diviser un carré résiduel.
+\subsection{Contrôle expérimental indépendant}
+Le tableau suivant a été recalculé par génération de $p u^2$ avec $v_p(u)$ pair, puis test du complément et des facteurs carrés. La dernière colonne compte les vrais couples de premiers dans notre secteur.
+\begin{center}\small
+\begin{tabular}{r r r r r r}
+\toprule
+$N$ & Aucun & $\{3\}$ & $\{3,7\}$ & $\{3,5,7\}$ & Premiers\\\midrule
+16&2&2&2&2&2\\
+64&4&3&3&3&3\\
+1024&28&16&15&15&11\\
+65536&540&332&310&265&216\\
+262144&1612&994&919&783&645\\
+1048576&4904&3002&2788&2424&2090\\\bottomrule
+\end{tabular}
+\end{center}
+Les valeurs de $N$ hors de la sous-famille $N_r$ ne servent ici qu'à tester les détecteurs modulaires. Une autre tentative, pour $\mathcal L=\{3,5\}$, a donné 4639 coefficients non nuls dans la différence candidate $U_2^{38}G-U_2^8G$ (sortie de calcul antérieure jointe). Cette identité est réfutée; aucune période 30 de la forme entière n'est affirmée. Le certificat négatif n'est pas une preuve de l'annulation asymptotique du filtre.
+\section{Descente quantitative vers les couples premiers}
+Pour $N=2^s$, soit $A_N(L)$ le nombre de configurations détectées après suppression des carrés de tous les premiers impairs $\ell\leq L$. Soit $g(N)$ le nombre de couples premiers du secteur.
+\begin{theoreme}[Contrôle des fausses détections]\label{th:descent}
+Uniformément pour $L\geq3$,
+\[0\leq A_N(L)-g(N)\ll\frac{N}{L\log L(\log N)^2}+N^{15/16}.\]
+\end{theoreme}
+\begin{proof}
+Chaque configuration non première est $pu^2+qv^2=N$, avec $uv>1$, $u,v$ impairs premiers entre eux. Les facteurs premiers de $uv$ dépassent $L$. Pour $\max(u,v)>N^{1/16}$, le nombre de multiples de carrés est $\ll N\sum_{u>N^{1/16}}u^{-2}\ll N^{15/16}$.
+
+Pour $u,v\leq N^{1/16}$, paramétrons $p=p_0+v^2h$, $q=q_0-u^2h$ sur un intervalle de longueur $X\ll N/(u^2v^2)$, avec $X$ de cet ordre à un terme constant près. Pour chaque premier impair $\ell$, il y a une racine interdite si $\ell\mid uv$ et deux sinon (aucune racine commune, puisque $\ell\nmid N$). Le crible supérieur de Selberg pour deux formes linéaires \cite{ik} donne une borne uniforme $\ll Xw(uv)/(\log N)^2$, avec $w(d)=\prod_{\ell\mid d,\,\ell>2}(\ell-1)/(\ell-2)$. On peut prendre un seuil de crible $X^{1/10}$; les exceptions où l'une des formes est égale à un premier sous ce seuil sont $O(X^{1/10})$ pour chaque paire $(u,v)$, absorbées par la même borne puisque $X\gg N^{3/4}$. La place $2$ ne fournit qu'un facteur constant.
+
+La série $\sum_{u\text{ impair}}w(u)/u^2$ converge par produit eulérien. La somme restreinte à $\ell\mid u$ est $O(\ell^{-2})$ uniformément. En sommant sur les premiers $\ell>L$ divisant $uv$, et en utilisant $\sum_{\ell>L}\ell^{-2}\ll 1/(L\log L)$, on obtient le résultat.
+\end{proof}
+\begin{corollaire}[Critère suffisant à niveau fixé]
+Si une constante absolue $c>0$ vérifie $A_N(L)\geq cN/(\log N)^2$ pour chaque $L$ fixé assez grand et tout $N=N_r$ suffisamment grand (le seuil en $N$ pouvant dépendre de $L$), alors $g(N_r)\gg N_r/(\log N_r)^2$.
+\end{corollaire}
+\begin{proof}Choisir $L$ une fois pour toutes afin que la constante implicite du théorème \ref{th:descent} divisée par $L\log L$ soit inférieure à $c/2$.\end{proof}
+Ce critère est conditionnel : une seule parité impaire ne fournit pas cette minoration quantitative. En l'état, la minoration uniforme est essentiellement aussi difficile que le problème de Goldbach restreint.
+\section{Relèvements de Witt, obstruction et reconstruction}
+Pour un filtre fini, soit $\eps_{b,L}(n)\in\{0,1\}$ le représentant entier du coefficient filtré, et $\Theta_{b,L}=\sum_n\eps_{b,L}(n)q^n$.
+\begin{theoreme}[Obstruction modulo quatre]
+Il n'existe pas de forme modulaire classique de poids entier et niveau fini, à caractère de Dirichlet, à coefficients entiers $2$-adiques, congrue coefficient par coefficient à $\Theta_{b,L}$ modulo $4$.
+\end{theoreme}
+\begin{proof}
+Supposons qu'une telle forme $f$ existe. Pour des premiers distincts $p,p',\lambda\equiv b\pmod8$, hors du niveau et du filtre, écrivons $c_p=\chi(p)p^{k-1}$. Le coefficient d'indice $p\lambda$ de $T_pf$ vaut $1+c_p\pmod4$ et celui de $T_{p'}f$ vaut zéro. Leur égalité imposerait $c_p=-1\pmod4$. Au coefficient d'indice $p^2$, les valeurs sont respectivement $c_p$ et $1$, imposant $c_p=1\pmod4$, contradiction. Ainsi les $T_pf$ sont deux à deux distinctes modulo $4$, alors que le réseau des formes entières de poids et niveau fixés, réduit modulo $4$, est fini. On peut travailler dans une extension finie de $\Q_2$ contenant les valeurs du caractère; la même contradiction vaut dans son anneau d'entiers.
+\end{proof}
+En particulier, un relèvement uniforme au sens de Serre par de telles formes classiques échoue déjà modulo quatre.
+\begin{proposition}[Reconstruction de Hadamard]
+Pour $h\geq1$, soit $R_{b,L}$ le nombre entier de représentations quadratiques après le filtre. Alors
+\[A_N(L)\equiv\sum_{n=1}^{N-1}(R_{3,L}(n)R_{5,L}(N-n))^{2^{h-1}}\pmod{2^h}.\]
+\end{proposition}
+\begin{proof}Pour tout entier $x$, $x^{2^{h-1}}$ vaut $0$ ou $1$ modulo $2^h$ selon que $x$ est pair ou impair (théorème d'Euler et $2^{h-1}\geq h$). Appliquer coefficient par coefficient, puis convoluer.\end{proof}
+Cela permet de reconstruire exactement $A_N(L)$ si $2^h>N/8$. Géométriquement, le membre de droite compte des systèmes de $2^h-1$ équations quadratiques à $2^{h+1}$ variables entières. Il ne faut pas confondre ce comptage entier avec un comptage sur un corps fini. La méthode ne produit pas encore de minoration.
+\section{Moments de Witt et traces cohomologiques}
+Ces résultats auxiliaires précisent le rôle du Frobenius, indépendamment de la certification modulaire précédente.
+\subsection{Divisibilité des moments binomiaux}
+Soit $T=\{a\in\F_Q:\Tr(a)=1\}$, $[a]\in W(\F_Q)$ le représentant de Teichmüller, et $w(a)=(Q-1+t_a)/2$. Posons $W_j=\sum_{a\in T}[a]\binom{w(a)}j$. Par invariance sous Frobenius, $W_j\in\Z_2$.
+\begin{proposition}
+On a $v_2(W_0)=m-2$ et, pour $j\geq1$, $v_2(W_j)\geq\max(0,m-1-j)$.
+En particulier, pour $\mathcal F(Z)=\sum_{a\in T}[a]Z^{w(a)}$,
+\[\mathcal F(1+2u)\equiv2^{m-2}\pmod{2^{m-1}}\quad(u\in\Z_2).\]
+\end{proposition}
+\begin{proof}
+Notons $\psi(a)=(-1)^{\Tr(a)}$, $G_\pm=\sum_{a\ne0}[a]^{\pm1}\psi(a)$. Le polynôme $1+\sum_{i=0}^{m-1}X^{2^i}$ des éléments de trace un donne $\sum_{a\in T}a^{-1}=1$. Par suite $G_-=-2\sum_{a\in T}[a]^{-1}$ a valuation un. L'identité des sommes de Gauss $G_+G_-=Q$ donne $v_2(G_+)=m-1$ et $W_0=-G_+/2$.
+
+Pour $j\geq1$, développons les produits des indicatrices $(1-\psi(x+a/x))/2$ sur les ensembles $J\subseteq\F_Q^\times$ de cardinal $j$. Avec $u(b)=[b]^{-1}$ pour $b\ne0$ et $u(0)=0$, on obtient $W_j=G_+C_j/2^{j+1}$, où
+\[C_j=\sum_{|J|=j}\sum_{I\subseteq J}(-1)^{|I|}\psi\left(\sum_{x\in I}x\right)
+\left(u\left(\sum_{x\in I}x^{-1}\right)-u\left(1+\sum_{x\in I}x^{-1}\right)\right).\]
+Pour réduire $C_j$ modulo deux, posons $h(b)=b^{-1}+(1+b)^{-1}$ avec $0^{-1}=0$. On a $h(0)=1$ et $\sum_bh(b)=0$. Pour chaque cardinal $i$, la multiplicité d'une somme de $i$ inverses distincts est constante sur les valeurs non nulles (action multiplicative). Ainsi la somme des $h$ sur les ensembles de cardinal $i$ est congrue à $\binom{Q-1}i=1\pmod2$. D'où, pour $1\leq j<Q$,
+\[C_j\equiv\sum_{i=0}^j\binom{Q-1-i}{j-i}=\binom Qj=0\pmod2.\]
+Le résultat sur $W_j$ en découle; les moments d'ordre $j\geq Q$ sont nuls. Enfin $\mathcal F(1+2u)=\sum_j W_j(2u)^j$ et seuls les termes constants subsistent modulo $2^{m-1}$.
+\end{proof}
+Cette non-annulation aux unités ne garantit pas l'existence d'un coefficient impair, encore moins après restriction au lieu des discriminants fondamentaux.
+\subsection{Projecteurs de torsion et limites à niveau fini}
+Soient $u$ et $v$ les nombres de sous-groupes cycliques invariants de Frobenius d'ordres $\ell$ et $\ell^2$, pour $\ell$ impair. La condition de discriminant carré est donnée exactement par
+\[\ind_{\ell^2\mid\Delta_t}=\frac{u(u-1)(u-2)}{\ell(\ell^2-1)}+\frac{(2-u)v}{\ell}+\frac{(u-1)(u-2)v}{\ell^2}.\]
+En effet, pour un Frobenius scalaire modulo $\ell$, $u=\ell+1$ et les deux derniers termes se compensent. Pour une racine double non scalaire, $u=1$; dans une base adaptée $F=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ avec $A\equiv D$, $C\equiv0$ et $B$ inversible modulo $\ell$. Les $\ell$ relèvements de la droite propre sont invariants si et seulement si $C\equiv0\pmod{\ell^2}$, équivalent à $(A-D)^2+4BC\equiv0\pmod{\ell^2}$. Les cas distincts scindé et non scindé donnent respectivement $(u,v)=(2,2)$ et $(0,0)$. Cela prouve la formule.
+
+Pour un niveau impair fixé $M$, la torsion $E_a[M]$ et le revêtement d'Artin--Schreier $z^2+z=a$ définissent une représentation de monodromie finie. Pour une fonction centrale entière $\Phi$ nulle sur les paramètres de trace absolue zéro, le nombre pondéré $C_r(\Phi)$ de points sur $\F_{2^{2^r}}$ est divisible par $2^r$. Par la formule des traces étales, il s'écrit comme somme finie $\sum_i c_i\alpha_i^{2^r}$ d'entiers algébriques de Frobenius, avec coefficients algébriques fixes. Après plongement dans une extension de $\Q_2$, les pentes positives disparaissent après division par $2^r$. Pour les unités $\alpha_i=\omega_i\langle\alpha_i\rangle$ (partie de Teichmüller d'ordre impair), les $\omega_i^{2^r}$ sont périodiques. Sur chaque classe périodique, la divisibilité par $2^r$ force $\sum c_i\omega_i^{2^r}=0$ sur la partie unitaire. Le développement exponentiel donne donc la limite
+\[\lim_r\frac{C_r(\Phi)}{2^r}=\sum_{v_2(\alpha_i)=0}c_i\omega_i^{2^r}\log_2\langle\alpha_i\rangle.\]
+La classe périodique est fixée dans le membre de droite. Cette limite ne fournit aucun passage uniforme aux niveaux croissants. Par extraction diagonale, les mesures normalisées sur les congruences aux places impaires admettent des sous-limites sur les ensembles cylindriques; une intersection infinie de conditions n'est pas justifiée par cette convergence.
+\subsection{Mesure de Hurwitz à la place deux}
+La formule d'Eichler--Selberg \cite{dmo} implique la convergence faible $2$-adique des mesures non normalisées
+\[\nu_k=\sum_{|t|\leq2\sqrt{2^{2k}}}H(4\cdot2^{2k}-t^2)\delta_{t^2}\longrightarrow-2\delta_0-2\sum_{j\geq0}2^j\delta_{4^j}.\]
+En effet, le moment d'ordre $i\geq1$ converge vers $-2/(1-2^{2i+1})$. Le polynôme de trace diffère de $t^{2i}$ par un multiple de $2^{2k}$; les dénominateurs de $H$ sont bornés. La trace de $T_{2^{2k}}$ en poids fixé tend vers zéro car $T_2$ est nilpotent modulo deux en niveau un : sur les puissances de $\delta$, $U_2$ annule les puissances impaires et divise par deux les exposants pairs. La récurrence de Hecke et la nilpotence donnent la convergence. Le terme des diviseurs converge vers $2/(1-2^{2i+1})$. Le moment d'ordre zéro est donné par Kronecker--Hurwitz et converge vers zéro. La densité des polynômes via Mahler et la bornitude uniforme des dénominateurs justifient le passage aux fonctions continues. En particulier, les classes $t^2\equiv9\pmod{16}$ ont masse limite nulle. On ne déduit pas de ce fait seul une convergence après division par $m$.
+\section{Continuation : ordre de Frobenius dans les corps de classes d'anneau}\label{sec:new}
+Nous poursuivons ici la piste des corps de classes avec un résultat exact, qui ne dépend pas du certificat numérique. Fixons un corps du théorème \ref{th:ordre}, $D=-pq$, et le générateur $\pi=(t+f\sqrt D)/2$ de $\mathfrak p^m$, où $f=uv$. Pour tout entier impair $c\geq1$, posons $\mathcal O_c=\Z+c\mathcal O_K$. Soit $\mathfrak p_c$ l'idéal de $\mathcal O_c$ au-dessus de $2$ correspondant à $\mathfrak p$. Définissons
+\[\rho=\frac{\pi}{\overline\pi}\in K^\times.\]
+Comme $\Norm(\pi)=2^m$, ce rapport est une unité à toutes les places impaires.
+\begin{theoreme}[Loi exacte de relèvement de l'ordre]\label{th:ring}
+Pour tout $c$ impair,
+\[\boxed{\ord_{\Pic(\mathcal O_c)}([\mathfrak p_c])=m\,\ord_{(\mathcal O_K/c\mathcal O_K)^\times}(\rho\bmod c).}\]
+En particulier,
+\[\ord_{\Pic(\mathcal O_c)}([\mathfrak p_c])=m\quad\Longleftrightarrow\quad c\mid f.\]
+Pour $c=1$, on convient que l'ordre du rapport dans le groupe trivial est un.
+\end{theoreme}
+\begin{proof}
+L'extension des idéaux de $\mathcal O_c$ à $\mathcal O_K$ induit la surjection classique des groupes de classes. Si $\mathfrak p_c^n$ est principal, $m\mid n$. Écrivons $n=mj$. Le générateur de l'idéal étendu est nécessairement $\pm\pi^j$. Comme les idéaux sont premiers au conducteur, la contraction est principale exactement lorsque $\pi^j$ appartient à $\mathcal O_c$ et est une unité modulo $c$. La seconde condition est automatique par la norme. La première signifie que $\pi^j$ est scalaire modulo $c\mathcal O_K$ (voir la suite exacte des groupes de classes d'ordres \cite{cox}).
+
+Pour $c$ impair, l'invariance par conjugaison modulo $c\mathcal O_K$ équivaut à être scalaire : dans la base intégrale $(1,(1+\sqrt D)/2)$, la différence avec le conjugué est le coefficient non scalaire multiplié par $\sqrt D$, dont la coordonnée dans cette base est $2$, inversible modulo $c$. Ainsi $\pi^j\equiv\overline\pi^j\pmod{c\mathcal O_K}$ si et seulement si $\rho^j=1\pmod{c\mathcal O_K}$. Le plus petit $j$ est exactement l'ordre annoncé. Pour $j=1$, $\pi-\overline\pi=f\sqrt D$ est divisible par $c$ dans $\mathcal O_K$ si et seulement si $c\mid f$.
+\end{proof}
+\begin{corollaire}[Lecture locale du conducteur]
+Pour un premier impair $\ell$, posons $e_\ell=\ord(\rho\bmod\ell)$ et $a_\ell=\max\{a\geq1:\rho^{e_\ell}-1\in\ell^a(\mathcal O_K\otimes\Z_\ell)\}$. Alors
+\[\ord_{\Pic(\mathcal O_{\ell^j})}([\mathfrak p_{\ell^j}])=m e_\ell\ell^{\max(0,j-a_\ell)}\quad(j\geq1).\]
+Si $\ell\mid f$, cette formule devient $m\ell^{\max(0,j-v_\ell(f))}$.
+\end{corollaire}
+\begin{proof}
+$\rho$ n'est pas une racine de l'unité, comme le montrent ses valuations opposées aux deux premiers au-dessus de deux; $a_\ell$ est donc fini. Dans l'anneau libre de rang deux sur $\Z_\ell$, le binôme montre que si $x=1+\ell^a y$ avec $a\geq1$, $y\notin\ell\mathcal O_{K,\ell}$, alors $x^\ell-1\equiv\ell^{a+1}y\pmod{\ell^{a+2}}$. Une puissance première à $\ell$ ne change pas la valuation. D'où la loi de l'ordre. Si $\ell\mid f$, $e_\ell=1$ et la différence $\rho-1=f\sqrt D/\overline\pi$ a exactement la valuation de $f$ au sens de la divisibilité par $\ell$ dans l'anneau libre, même à une place ramifiée.
+\end{proof}
+\subsection{Interprétation galoisienne}
+Notons $H_c$ le corps de classes d'anneau de conducteur $c$ et $H_1$ le corps de classes de Hilbert. Les groupes $\Pic(\mathcal O_c)$ et $\Cl(K)$ sont identifiés aux groupes de Galois correspondants par la réciprocité d'Artin. Le Frobenius de $\mathfrak p$ a ordre $m$ dans $H_1/K$. Son $m$-ième pouvoir est le Frobenius relatif d'un premier de $H_1$ au-dessus de $\mathfrak p$ dans $H_c/H_1$. Le théorème \ref{th:ring} implique donc :
+\[\boxed{\mathfrak P\mid\mathfrak p\text{ se décompose complètement dans }H_c/H_1\iff c\mid f.}\]
+Le conducteur $f$ est exactement le plus grand entier impair $c$ pour lequel cette décomposition complète se produit. Goldbach dans notre secteur équivaut à trouver un corps CM à Frobenius d'ordre $m$ dans lequel aucun conducteur premier impair n'a cette propriété.
+\subsection{Exemples et critère discriminant}
+Pour $N=1024$ et le filtre $\{3,7\}$, les quatre fausses détections sont les suivantes. Les nombres de classes ont été recalculés par dénombrement de formes quadratiques réduites primitives.
+\begin{center}\small
+\begin{tabular}{l r r r}\toprule
+Décomposition &$D$&$f$&$h(D)$\\\midrule
+$179+5\cdot13^2$&$-895$&13&16\\
+$3\cdot11^2+661$&$-1983$&11&16\\
+$419+5\cdot11^2$&$-2095$&11&16\\
+$3\cdot17^2+157$&$-471$&17&16\\\bottomrule\end{tabular}
+\end{center}
+Par exemple, pour $D=-895$, $\pi=(333+13\sqrt{-895})/2$. L'ordre du Frobenius est 16 dans $H_1/K$ et dans $H_{13}/K$, puis $16\cdot13$ dans $H_{169}/K$. Le conducteur est ainsi visible directement dans la tour des corps de classes.
+
+Puisque $|D|f^2=ab\leq N_r^2/4$, une configuration survivant au filtre $\{3,7\}$ avec $|D|>N_r^2/100$ est nécessairement une véritable décomposition en premiers : sinon $f\geq5$. Plus généralement, si tous les facteurs carrés des premiers $\ell\leq L$ sont exclus, et $P_L$ désigne le plus petit premier impair supérieur à $L$, il suffit de trouver un corps survivant avec $|D|>N_r^2/(4P_L^2)$. Ce critère ne fournit pas encore l'existence d'un tel corps.
+\section{Programme ouvert et statut des étapes exploratoires}
+Le résultat central est la non-annulation filtrée du théorème \ref{th:cert}. La loi de relèvement du théorème \ref{th:ring} donne une description locale exacte du conducteur. Il reste à prouver l'existence d'au moins un corps dont le conducteur est un, ou d'un corps dont le discriminant dépasse le seuil de la section précédente. Une autre voie est de minorer quantitativement les supports filtrés comme dans le corollaire du théorème \ref{th:descent}. Le contrôle d'une parité ne suffit pas à cela.
+
+Pour ne pas perdre les pistes antérieures, nous les conservons comme axes à auditer :
+\begin{itemize}
+\item Les relations de Hecke entre moments des ordres CM sont motivées par les volcans d'isogénies. Au premier étage, $M_{\ell c}(P)=M_c((T_\ell+1+(D/\ell))P)$, quand $\ell\nmid c$ et $\ell c\mid f$, en caractéristique deux. Le transport général et ses relèvements par la dualité de Nicolas--Serre doivent être vérifiés séparément avant d'être utilisés dans une démonstration.
+\item Les calculs exploratoires aux niveaux $3$ et $9$ suggèrent une contribution de pente zéro dans un revêtement d'Artin--Schreier au niveau $9$. La courbe proposée est $v^3=u^3+u^2+u$, $z^2+z=u^9+u^3$. Le lien exact de ses comptages avec le filtre de discriminant, les facteurs zêta et les valuations asymptotiques précédemment annoncés ne sont pas retenus comme théorèmes dans ce dossier, faute de vérification indépendante complète.
+\item L'ancienne piste analytique utilisant une troncature de Möbius et GRH reste bloquée sur la corrélation bilinéaire résiduelle; aucune preuve de Goldbach sous GRH n'en découle. Ni GRH ni la conjecture de Goldbach ne sont supposées résolues.
+\item Les constructions perfectoïdes et prismatiques sont des pistes de comparaison cohomologique, pas des résultats utilisés ici. Les vecteurs de Witt ordinaires suffisent aux identités établies.
+\end{itemize}
+Les résultats devraient être soumis à une relecture mathématique indépendante et à une recherche bibliographique plus approfondie avant toute soumission à une revue. Ce document a été préparé avec l'assistance de ChatGPT pour la rédaction, le développement et le contrôle des arguments et des calculs; il s'agit d'une version de travail destinée à la vérification de l'auteur.
+\begin{thebibliography}{9}
+\bibitem{cox} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$: Fermat, Class Field Theory, and Complex Multiplication}, 2e éd., Wiley, 2013. \href{https://doi.org/10.1002/9781118400722}{DOI}.
+\bibitem{ns1} J.-L. Nicolas et J.-P. Serre, Formes modulaires modulo 2 : l'ordre de nilpotence des opérateurs de Hecke, C. R. Math. 350 (2012), 343--348. \href{https://doi.org/10.1016/j.crma.2012.03.013}{DOI}.
+\bibitem{ns2} J.-L. Nicolas et J.-P. Serre, Formes modulaires modulo 2 : structure de l'algèbre de Hecke, C. R. Math. 350 (2012), 449--454. \href{https://doi.org/10.1016/j.crma.2012.03.019}{DOI}.
+\bibitem{sturm} J. Sturm, On the congruence of modular forms, dans \emph{Number Theory (New York, 1984--1985)}, Lecture Notes in Mathematics 1240, Springer, 1987, 275--280.
+\bibitem{gmm} F. Göloğlu, G. McGuire et R. Moloney, Binary Kloosterman sums using Stickelberger's theorem and the Gross--Koblitz formula, \href{https://arxiv.org/abs/1005.4548}{arXiv:1005.4548}.
+\bibitem{dmo} Y. Deng, T. Matsusaka et K. Ono, Eichler--Selberg relations for singular moduli, Forum of Mathematics, Sigma (2024), \href{https://arxiv.org/abs/2406.14280}{arXiv:2406.14280}.
+\bibitem{ik} H. Iwaniec et E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004 (crible supérieur).
+\end{thebibliography}
+\end{document}
