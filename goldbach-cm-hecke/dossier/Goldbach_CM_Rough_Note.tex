@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{15334B}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textcolor{navy}{Goldbach--CM--Hecke--Rédei}}
+\rhead{\small Note de recherche 03}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\rough}{\href{https://github.com/Hokma-edtech/research/blob/main/goldbach-cm-hecke/ROUGH.md}{preuve de la troncature et du préfiltrage}}
+\newcommand{\bilin}{\href{https://github.com/Hokma-edtech/research/blob/main/goldbach-cm-hecke/BILINEAR.md}{détails de la somme bilinéaire}}
+\begin{document}
+
+{\color{navy}\small\textbf{NOTE DE RECHERCHE 03}}\par\vspace{7pt}
+{\LARGE\bfseries\color{navy} Préfiltrage et troncature de la somme signée}\par\vspace{6pt}
+{\large Application au sélecteur de Rédei dans la famille de Goldbach}\par
+15 décembre 2026\par
+\smallskip\hrule\smallskip
+
+\textbf{Résumé.} Nous contrôlons la troncature du poids de Möbius autour de la racine carrée. Un préfiltrage jusqu'à un seuil supérieur aux puissances fixes du logarithme conserve le terme principal et le total pondéré des couples premiers. Sur les candidats filtrés, un crible supérieur permet d'écarter les petits diviseurs non triviaux et une bande élargie autour de la racine. La condition d'existence pour les indices suffisamment grands se réduit alors à une majoration de deux contributions signées.
+
+\section{Cadre}
+Pour \(N=2^{2^{r-1}+2}\), posons \(I=(N/3,2N/3)\), \(L=\log N\) et \(l=\log L\).
+On considère les premiers \(p\in I\) de classe \(3\bmod8\) dont le complément \(b=N-p\) est sans carré. Le signe du quotient résiduel de Rédei vaut \((-1)^{\omega(b)-1}=-\mu(b)\). Le sélecteur utilise
+\[
+ W(b)=\sum_{d\mid b}\mu(d)\bigl[\log(\sqrt b/d)\bigr]_+,
+ \qquad
+ (1-\mu(b))W(b)=\log b\,\mathbf 1_{b\ {\rm premier}}.
+\]
+La seconde identité suit du changement de variable \(d\leftrightarrow b/d\) et de \([x]_+-[-x]_+=x\). Dans la somme linéaire en \(\log d\), le coefficient de \(\log q\), pour \(q\mid b\) premier, s'annule sauf si \(b=q\). La partie algébrique est formalisée dans \texttt{RankSelector.lean}.
+
+\section{Troncature et densité locale}
+Soient \(\delta=1-(1+\log\log2)/\log2\), \(0<\varepsilon<\delta/5\) et \(D=\sqrt N\exp(-L^\varepsilon)\). Écrivons \(W_D\) pour le poids tronqué à \(d\le D\), avec le même centrage. On obtient
+\[
+ \sum_{p}\log p\,|W(b)-W_D(b)|
+ \ll NL^{-\delta/2+5\varepsilon/2+o(1)}.
+\]
+Dans la bande \(D<d\le X\le\sqrt N\), le support a cardinal \(O(NL^{-1-\delta+\varepsilon+o(1)})\) et le second moment de la somme de Möbius est \(O(NL^{-1+2\varepsilon+o(1)})\). La première estimation résulte du moment binomial pour un grand nombre de petits facteurs et du crible sur les paires \(de=b\) pour un petit nombre. Le second moment applique la distribution de Möbius en progressions au diviseur libre long, puis compte un cofacteur libre dans les autres plages. Cauchy--Schwarz et l'intégration de longueur logarithmique \(L^\varepsilon\) donnent la borne annoncée.
+
+Pour \(z\le\exp(L^\varepsilon/(1000l))\), imposons l'absence de facteur premier impair \(\le z\) dans \(b\). Avec \(U_z=\sum_p\log p\,W_D(b)\) sur ces candidats, on a
+\[
+ U_z=\frac{\mathfrak S N}{12}+o(N),\qquad
+ \mathfrak S=2\prod_{q>2}\bigl(1-(q-1)^{-2}\bigr).
+\]
+Pour le vérifier, on développe le caractère sans carré jusqu'à \(h\le L^{30}\). Les produits auxiliaires de Bonferroni ont \(\le 2\lfloor50l\rfloor+1\) facteurs \(\le z\). Ainsi les modules \(8k[h^2,d]\) gardent une marge sous \(\sqrt N\) pour Bombieri--Vinogradov, et le reste s'estime en valeur absolue. Les facteurs locaux de la convolution donnent \(K_zJ_z(0)=\mathfrak S\). Le filtre conserve chaque complément premier central, ce qui conserve aussi à \(o(N)\) près la somme tordue par \(-\mu(b)\). Voir la \rough.
+
+\section{Deux contributions signées}
+Fixons \(z=\exp(L^\varepsilon/(1000l))\), \(Q=\log z\), et posons
+\[
+ Y=\exp(Q^2/l),\qquad D_*=\sqrt N\exp(-\sqrt L\,Q/l).
+\]
+En ouvrant la somme sur \(d\mid b\), on a \(b=de\). Le poids devient
+\[
+ \mu^2(d)\mu(e)\Lambda(N-de)\log(e/d)
+\]
+sur \(de\in I\), \(de\equiv5\bmod8\) avec \(d,e\) premiers entre eux et sans facteur premier \(\le z\). Les puissances premières ajoutées coûtent \(O_\xi(N^{1/2+\xi}L^3)\) pour tout \(\xi>0\).
+
+Le crible supérieur donne, pour \(d\) fixé, \(O(N/(dLQ))\) choix de \(e\) à une erreur de dénombrement près. Il écarte les deux classes \(0,N/d\bmod q\) pour \(2<q\le z\), puis la seule classe \(N/d\bmod q\) pour des premiers plus grands qui ne divisent pas \(d\). La somme harmonique des \(d\) admissibles coûte \(O(1/Q)\) par boîte dyadique. La contribution pour \(1<d\le Y\) est \(O(N/l)\), et celle pour \(D_*<d\le D\) est \(O(N/l^2)\) car \(\log(e/d)\) y est plus petit.
+
+Soient \(T_1\) la corrélation de \(\mu(b)\) et \(\Lambda(N-b)\) sur \(b\in I\) dans le secteur préfiltré, et \(T_2\) la somme sur \(Y<d\le D_*\). Alors
+\[
+ \sum_{\substack{p+q=N,\ p,q\in I\\p,q\ {\rm premiers},\ p\equiv3\bmod8}}
+ \log p\,\log q
+ =\frac{\mathfrak S N}{12}-\frac{LT_1+T_2}{2}+o(N).
+\]
+Pour conclure asymptotiquement, il reste à obtenir la majoration uniforme \(LT_1+T_2\le(1-\eta)\mathfrak S N/6\) avec \(\eta>0\). La borne supérieure établie pour \(|T_1|\) vaut \(O(N/Q)\). Les estimations en moyenne sur les décalages ne garantissent pas la borne requise à chaque \(N_r\). Pour la portée des identités de Vaughan et Heath--Brown et de la dispersion dans ce cadre, voir les \bilin.
+
+\smallskip
+\textbf{Vérifications.} Le dépôt contient les preuves algébriques Lean et les certificats de primalité jusqu'à \(r=11\). Le programme \texttt{bilineaire.py} reproduit les calculs logarithmiques. La majoration de la somme signée reste ouverte sur la famille infinie.
+
+\end{document}

@@ -1,5 +1,7 @@
 # Audit du dossier Goldbach–CM–Hecke
 
+**Préfiltrage et somme signée.** La [preuve de la troncature renforcée](ROUGH.md) conserve le terme principal après exclusion de facteurs premiers impairs jusqu'à un seuil supérieur à toute puissance fixe de $\log N$. Sur les candidats filtrés, [le crible supérieur](BILINEAR.md) borne en valeur absolue les petits diviseurs non triviaux et une bande près de la racine. La borne uniforme reste à établir pour le terme $d=1$ et les diviseurs intermédiaires. Lean vérifie les identités algébriques, les changements de facteurs et le calcul d'erreur sous les hypothèses analytiques explicites.
+
 **Suite de l'audit.** La [note sur Rédei](REDEI.md) relie la condition de conducteur à celle de rang nul. Le [calcul des deux sommes](PARITE.md) isole l'estimation encore ouverte. Les [certificats centraux supplémentaires](certificats/centraux.json) portent la couverture continue des niveaux à $2\le r\le11$.
 
 Le dossier obtient une non-annulation pour un détecteur de décompositions pondérées dans la famille $N_r=2^{2^{r-1}+2}$. La propriété à démontrer pour conclure dans cette famille est

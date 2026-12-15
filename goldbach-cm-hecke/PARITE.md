@@ -1,5 +1,7 @@
 # Parité du 2-rang et diviseurs proches de la racine
 
+La [suite de cet audit](ROUGH.md) traite la troncature renforcée et le préfiltrage. La [réduction bilinéaire](BILINEAR.md) démontre en plus que deux plages de diviseurs contribuent pour $o(N)$.
+
 **Note de travail à relire.** On développe ici une réduction analytique du [sélecteur de rang](REDEI.md). L'argument est donné sur papier et n'est pas certifié par Lean. Il reste une estimation signée, explicitée en (4). Aucune hypothèse d'Elliott–Halberstam n'est utilisée pour calculer le terme sans signe de rang.
 
 ## 1. Énoncé et portée

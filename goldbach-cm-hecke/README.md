@@ -5,6 +5,8 @@ Le dossier étudie les nombres $N_r=2^{2^{r-1}+2}$ dans le secteur $p\equiv3$ et
 - [Note 02 sur les matrices de Rédei](dossier/Goldbach_CM_Redei_Note.pdf) et [source LaTeX](dossier/Goldbach_CM_Redei_Note.tex)
 - [Intersection des deux familles et sélection du rang zéro](REDEI.md)
 - [Réduction analytique et minoration signée restant à démontrer](PARITE.md)
+- [Troncature renforcée et préfiltrage](ROUGH.md) · [Somme bilinéaire et plages écartées](BILINEAR.md)
+- [Note de recherche 03 en PDF](dossier/Goldbach_CM_Rough_Note.pdf) et [source LaTeX](dossier/Goldbach_CM_Rough_Note.tex)
 - [Résultats et sorties des certificats](RESULTATS.md)
 - [Audit mathématique et énoncé restant](AUDIT.md)
 - [Manuscrit d'origine en PDF](dossier/Goldbach_CM_Hecke.pdf) et [source LaTeX](dossier/Goldbach_CM_Hecke.tex)
@@ -19,6 +21,7 @@ python3 dossier/verify_counts.py
 python3 certificats/verifier.py
 python3 -B certificats/redei.py
 python3 -B certificats/selection.py
+python3 -B certificats/bilineaire.py
 g++ -O3 -std=c++17 certificats/transfert.cpp -o /tmp/goldbach-transfert
 /tmp/goldbach-transfert
 g++ -O3 -std=c++17 dossier/goldbach_sturm_certificate.cpp -o /tmp/goldbach-sturm-3-7

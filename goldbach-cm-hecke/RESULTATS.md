@@ -1,5 +1,21 @@
 # Résultats des certificats Goldbach–CM–Hecke
 
+## Calcul des poids préfiltrés
+
+Le [programme de calcul](certificats/bilineaire.py) effectue la factorisation, les tests de primalité, le crible en facteurs et les comptes en arithmétique entière. Il évalue le seuil de troncature en décimal à deux précisions et les poids logarithmiques en flottants. Les contrôles numériques comparent le sélecteur exact, l'identité bilinéaire après déduction de la contribution des puissances premières, et la borne absolue de troncature. Les valeurs par intervalle dyadique figurent dans la sortie.
+
+Pour $N=2^{18}$, avec $\varepsilon=0{,}01$ et $\lfloor D\rfloor=183$, les 206 couples centraux survivent à tous les seuils ci-dessous.
+
+| Seuil $z$ | Candidats | $U_z/N$ | $V_z/N$ | $\mathcal B_z/N$ | Terme $d=1$ divisé par $N$ | Erreur absolue de troncature / $N$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 1 396 | 0,112977589 | −0,004205613 | 0,008480035 | 0,029613519 | 0,005165617 |
+| 3 | 838 | 0,110432308 | −0,001547938 | 0,003164686 | 0,014839086 | 0,002638010 |
+| 7 | 564 | 0,104526862 | 0,004252840 | −0,008436870 | 0,000073415 | 0,001527209 |
+| 13 | 470 | 0,099561166 | 0,009546305 | −0,019023802 | −0,002017039 | 0,000961417 |
+| 31 | 377 | 0,090241676 | 0,018495677 | −0,036922544 | −0,022618898 | 0,000776358 |
+
+La constante $\mathfrak S/12$ vaut environ 0,110027 avec le produit arrêté à 100 000. La variation de $V_z/N$, et en particulier le changement de signe du terme $d=1$, concernent cet exemple fini. Les [estimations analytiques](ROUGH.md) portent sur $N\to\infty$.
+
 ## Rédei et Hecke
 
 **4 359 discriminants admissibles, zéro écart** entre les 2-rangs et 4-rangs de $C$ et de $B$ prédits par la note et les calculs par classes ambiguës et coniques. Au total, 12 928 témoins entiers et 44 108 obstructions locales ont été contrôlés. Pour les trois premiers niveaux, les rangs ont aussi été recalculés par énumération de 7 136 formes réduites et duplication des classes.

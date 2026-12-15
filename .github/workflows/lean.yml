@@ -77,3 +77,6 @@ jobs:
         run: |
           python3 -B certificats/redei.py
           python3 -B certificats/selection.py
+
+      - name: Check the truncated and bilinear weights
+        run: python3 -B certificats/bilineaire.py
