@@ -2,6 +2,7 @@
 
 Le dossier étudie les nombres $N_r=2^{2^{r-1}+2}$ dans le secteur $p\equiv3$ et $q\equiv5\pmod 8$. Le filtre $\{3,7\}$ établit la présence de configurations $p u^2+q v^2=N_r$ pour tout $r\ge3$. Une récurrence vérifiée sur l'espace de transfert donne une seconde preuve de cette non-annulation, indépendante de Sturm. L'existence d'un représentant de conducteur $f=uv=1$ pour tout $r$ reste ouverte dans cette approche.
 
+- [Résultats et sorties des certificats](RESULTATS.md)
 - [Audit mathématique et énoncé restant](AUDIT.md)
 - [Manuscrit d'origine en PDF](dossier/Goldbach_CM_Hecke.pdf) et [source LaTeX](dossier/Goldbach_CM_Hecke.tex)
 - [Preuves Lean](lean/) et [certificats de primalité pour $2\le r\le8$](certificats/couples-premiers.json)

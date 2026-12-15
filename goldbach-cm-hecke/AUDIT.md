@@ -5,7 +5,7 @@ $$
 \forall r\ge 2,\quad \exists p,q\text{ premiers},\qquad
 p\equiv3\pmod 8,\quad q\equiv5\pmod 8,\quad N_r=p+q .
 $$
-Les résultats ci-dessous valident une partie de l'argument, bornent la portée de ses filtres et certifient des cas supplémentaires.
+Les résultats ci-dessous valident une partie de l'argument, bornent la portée de ses filtres et certifient des cas supplémentaires. [Sorties des certificats](RESULTATS.md)
 
 ## Certificats de Sturm et portée du transfert
 
