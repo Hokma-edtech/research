@@ -1,0 +1,472 @@
+[
+  {
+    "seed": 479,
+    "model_seed": 17,
+    "streams": 500,
+    "horizon": 200,
+    "change_after": 50,
+    "proxy_upper": 0.05640199760569784,
+    "proxy_cal_errors": 1028,
+    "cases": {
+      "stable": {
+        "route_error": 0.03750666666666667,
+        "value_error": 0.018893333333333335,
+        "methods": {
+          "checked_proxy": {
+            "early": 2,
+            "alarms": 8,
+            "detected": 6,
+            "eligible": 498,
+            "median_detected_delay": 109.5,
+            "restricted_mean_delay": 149.41967871485943,
+            "mean_value_errors_through_stop": 2.8273092369477912,
+            "mean_audit_calls_through_stop": 0.0
+          },
+          "one_bit": {
+            "early": 0,
+            "alarms": 0,
+            "detected": 0,
+            "eligible": 500,
+            "median_detected_delay": null,
+            "restricted_mean_delay": 150.0,
+            "mean_value_errors_through_stop": 2.834,
+            "mean_audit_calls_through_stop": 150.0
+          },
+          "quarter_full": {
+            "early": 3,
+            "alarms": 9,
+            "detected": 6,
+            "eligible": 497,
+            "median_detected_delay": 31.5,
+            "restricted_mean_delay": 148.58350100603622,
+            "mean_value_errors_through_stop": 2.8249496981891347,
+            "mean_audit_calls_through_stop": 147.83098591549296
+          },
+          "mixed": {
+            "early": 0,
+            "alarms": 0,
+            "detected": 0,
+            "eligible": 500,
+            "median_detected_delay": null,
+            "restricted_mean_delay": 150.0,
+            "mean_value_errors_through_stop": 2.834,
+            "mean_audit_calls_through_stop": 149.65
+          },
+          "full": {
+            "early": 2,
+            "alarms": 5,
+            "detected": 3,
+            "eligible": 498,
+            "median_detected_delay": 97.0,
+            "restricted_mean_delay": 149.5562248995984,
+            "mean_value_errors_through_stop": 2.825301204819277,
+            "mean_audit_calls_through_stop": 598.2248995983936
+          }
+        }
+      },
+      "global": {
+        "route_error": 0.7883333333333333,
+        "value_error": 0.39714666666666665,
+        "methods": {
+          "checked_proxy": {
+            "early": 2,
+            "alarms": 500,
+            "detected": 498,
+            "eligible": 498,
+            "median_detected_delay": 11.0,
+            "restricted_mean_delay": 13.108433734939759,
+            "mean_value_errors_through_stop": 5.050200803212851,
+            "mean_audit_calls_through_stop": 0.0
+          },
+          "one_bit": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 17.0,
+            "restricted_mean_delay": 18.744,
+            "mean_value_errors_through_stop": 7.256,
+            "mean_audit_calls_through_stop": 18.744
+          },
+          "quarter_full": {
+            "early": 3,
+            "alarms": 500,
+            "detected": 497,
+            "eligible": 497,
+            "median_detected_delay": 15.0,
+            "restricted_mean_delay": 17.93963782696177,
+            "mean_value_errors_through_stop": 6.873239436619718,
+            "mean_audit_calls_through_stop": 17.75452716297787
+          },
+          "mixed": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 17.0,
+            "restricted_mean_delay": 19.124,
+            "mean_value_errors_through_stop": 7.386,
+            "mean_audit_calls_through_stop": 19.138
+          },
+          "full": {
+            "early": 2,
+            "alarms": 500,
+            "detected": 498,
+            "eligible": 498,
+            "median_detected_delay": 4.0,
+            "restricted_mean_delay": 4.485943775100401,
+            "mean_value_errors_through_stop": 1.7108433734939759,
+            "mean_audit_calls_through_stop": 17.943775100401606
+          }
+        }
+      },
+      "single_hidden": {
+        "route_error": 0.9988133333333333,
+        "value_error": 0.5031866666666667,
+        "methods": {
+          "checked_proxy": {
+            "early": 2,
+            "alarms": 8,
+            "detected": 6,
+            "eligible": 498,
+            "median_detected_delay": 109.5,
+            "restricted_mean_delay": 149.41967871485943,
+            "mean_value_errors_through_stop": 75.1706827309237,
+            "mean_audit_calls_through_stop": 0.0
+          },
+          "one_bit": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 24.0,
+            "restricted_mean_delay": 26.776,
+            "mean_value_errors_through_stop": 13.368,
+            "mean_audit_calls_through_stop": 26.776
+          },
+          "quarter_full": {
+            "early": 3,
+            "alarms": 500,
+            "detected": 497,
+            "eligible": 497,
+            "median_detected_delay": 10.0,
+            "restricted_mean_delay": 12.758551307847082,
+            "mean_value_errors_through_stop": 6.275653923541247,
+            "mean_audit_calls_through_stop": 12.69215291750503
+          },
+          "mixed": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 17.0,
+            "restricted_mean_delay": 20.1,
+            "mean_value_errors_through_stop": 10.042,
+            "mean_audit_calls_through_stop": 20.148
+          },
+          "full": {
+            "early": 2,
+            "alarms": 500,
+            "detected": 498,
+            "eligible": 498,
+            "median_detected_delay": 3.0,
+            "restricted_mean_delay": 3.002008032128514,
+            "mean_value_errors_through_stop": 1.4236947791164658,
+            "mean_audit_calls_through_stop": 12.008032128514056
+          }
+        }
+      },
+      "all_hidden": {
+        "route_error": 1.0,
+        "value_error": 0.5037733333333333,
+        "methods": {
+          "checked_proxy": {
+            "early": 2,
+            "alarms": 8,
+            "detected": 6,
+            "eligible": 498,
+            "median_detected_delay": 109.5,
+            "restricted_mean_delay": 149.41967871485943,
+            "mean_value_errors_through_stop": 75.25903614457832,
+            "mean_audit_calls_through_stop": 0.0
+          },
+          "one_bit": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 3.0,
+            "restricted_mean_delay": 3.052,
+            "mean_value_errors_through_stop": 1.458,
+            "mean_audit_calls_through_stop": 3.052
+          },
+          "quarter_full": {
+            "early": 3,
+            "alarms": 500,
+            "detected": 497,
+            "eligible": 497,
+            "median_detected_delay": 10.0,
+            "restricted_mean_delay": 12.73440643863179,
+            "mean_value_errors_through_stop": 6.2716297786720325,
+            "mean_audit_calls_through_stop": 12.668008048289739
+          },
+          "mixed": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 4.0,
+            "restricted_mean_delay": 5.326,
+            "mean_value_errors_through_stop": 2.592,
+            "mean_audit_calls_through_stop": 5.322
+          },
+          "full": {
+            "early": 2,
+            "alarms": 500,
+            "detected": 498,
+            "eligible": 498,
+            "median_detected_delay": 3.0,
+            "restricted_mean_delay": 2.9939759036144578,
+            "mean_value_errors_through_stop": 1.4216867469879517,
+            "mean_audit_calls_through_stop": 11.975903614457831
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 10479,
+    "model_seed": 10017,
+    "streams": 500,
+    "horizon": 200,
+    "change_after": 50,
+    "proxy_upper": 0.060105184700011464,
+    "proxy_cal_errors": 1099,
+    "cases": {
+      "stable": {
+        "route_error": 0.03992,
+        "value_error": 0.019826666666666666,
+        "methods": {
+          "checked_proxy": {
+            "early": 2,
+            "alarms": 8,
+            "detected": 6,
+            "eligible": 498,
+            "median_detected_delay": 74.0,
+            "restricted_mean_delay": 149.05020080321285,
+            "mean_value_errors_through_stop": 2.9497991967871484,
+            "mean_audit_calls_through_stop": 0.0
+          },
+          "one_bit": {
+            "early": 0,
+            "alarms": 0,
+            "detected": 0,
+            "eligible": 500,
+            "median_detected_delay": null,
+            "restricted_mean_delay": 150.0,
+            "mean_value_errors_through_stop": 2.974,
+            "mean_audit_calls_through_stop": 150.0
+          },
+          "quarter_full": {
+            "early": 0,
+            "alarms": 3,
+            "detected": 3,
+            "eligible": 500,
+            "median_detected_delay": 107.0,
+            "restricted_mean_delay": 149.72,
+            "mean_value_errors_through_stop": 2.966,
+            "mean_audit_calls_through_stop": 148.056
+          },
+          "mixed": {
+            "early": 0,
+            "alarms": 0,
+            "detected": 0,
+            "eligible": 500,
+            "median_detected_delay": null,
+            "restricted_mean_delay": 150.0,
+            "mean_value_errors_through_stop": 2.974,
+            "mean_audit_calls_through_stop": 149.26
+          },
+          "full": {
+            "early": 3,
+            "alarms": 6,
+            "detected": 3,
+            "eligible": 497,
+            "median_detected_delay": 63.0,
+            "restricted_mean_delay": 149.51307847082495,
+            "mean_value_errors_through_stop": 2.9597585513078473,
+            "mean_audit_calls_through_stop": 598.0523138832998
+          }
+        }
+      },
+      "global": {
+        "route_error": 0.79232,
+        "value_error": 0.39888,
+        "methods": {
+          "checked_proxy": {
+            "early": 2,
+            "alarms": 500,
+            "detected": 498,
+            "eligible": 498,
+            "median_detected_delay": 12.0,
+            "restricted_mean_delay": 12.891566265060241,
+            "mean_value_errors_through_stop": 5.002008032128514,
+            "mean_audit_calls_through_stop": 0.0
+          },
+          "one_bit": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 17.0,
+            "restricted_mean_delay": 18.46,
+            "mean_value_errors_through_stop": 7.35,
+            "mean_audit_calls_through_stop": 18.46
+          },
+          "quarter_full": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 15.0,
+            "restricted_mean_delay": 17.714,
+            "mean_value_errors_through_stop": 6.948,
+            "mean_audit_calls_through_stop": 17.432
+          },
+          "mixed": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 17.0,
+            "restricted_mean_delay": 18.63,
+            "mean_value_errors_through_stop": 7.442,
+            "mean_audit_calls_through_stop": 18.738
+          },
+          "full": {
+            "early": 3,
+            "alarms": 500,
+            "detected": 497,
+            "eligible": 497,
+            "median_detected_delay": 4.0,
+            "restricted_mean_delay": 4.501006036217304,
+            "mean_value_errors_through_stop": 1.79476861167002,
+            "mean_audit_calls_through_stop": 18.004024144869216
+          }
+        }
+      },
+      "single_hidden": {
+        "route_error": 0.9987466666666667,
+        "value_error": 0.50152,
+        "methods": {
+          "checked_proxy": {
+            "early": 2,
+            "alarms": 8,
+            "detected": 6,
+            "eligible": 498,
+            "median_detected_delay": 74.0,
+            "restricted_mean_delay": 149.05020080321285,
+            "mean_value_errors_through_stop": 74.78915662650603,
+            "mean_audit_calls_through_stop": 0.0
+          },
+          "one_bit": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 24.0,
+            "restricted_mean_delay": 26.998,
+            "mean_value_errors_through_stop": 13.546,
+            "mean_audit_calls_through_stop": 26.998
+          },
+          "quarter_full": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 11.0,
+            "restricted_mean_delay": 12.766,
+            "mean_value_errors_through_stop": 6.314,
+            "mean_audit_calls_through_stop": 12.6
+          },
+          "mixed": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 18.0,
+            "restricted_mean_delay": 19.686,
+            "mean_value_errors_through_stop": 9.904,
+            "mean_audit_calls_through_stop": 19.624
+          },
+          "full": {
+            "early": 3,
+            "alarms": 500,
+            "detected": 497,
+            "eligible": 497,
+            "median_detected_delay": 3.0,
+            "restricted_mean_delay": 2.993963782696177,
+            "mean_value_errors_through_stop": 1.5191146881287727,
+            "mean_audit_calls_through_stop": 11.975855130784709
+          }
+        }
+      },
+      "all_hidden": {
+        "route_error": 1.0,
+        "value_error": 0.5021066666666667,
+        "methods": {
+          "checked_proxy": {
+            "early": 2,
+            "alarms": 8,
+            "detected": 6,
+            "eligible": 498,
+            "median_detected_delay": 74.0,
+            "restricted_mean_delay": 149.05020080321285,
+            "mean_value_errors_through_stop": 74.87751004016064,
+            "mean_audit_calls_through_stop": 0.0
+          },
+          "one_bit": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 3.0,
+            "restricted_mean_delay": 3.056,
+            "mean_value_errors_through_stop": 1.552,
+            "mean_audit_calls_through_stop": 3.056
+          },
+          "quarter_full": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 11.0,
+            "restricted_mean_delay": 12.738,
+            "mean_value_errors_through_stop": 6.31,
+            "mean_audit_calls_through_stop": 12.576
+          },
+          "mixed": {
+            "early": 0,
+            "alarms": 500,
+            "detected": 500,
+            "eligible": 500,
+            "median_detected_delay": 4.0,
+            "restricted_mean_delay": 5.274,
+            "mean_value_errors_through_stop": 2.608,
+            "mean_audit_calls_through_stop": 5.338
+          },
+          "full": {
+            "early": 3,
+            "alarms": 500,
+            "detected": 497,
+            "eligible": 497,
+            "median_detected_delay": 3.0,
+            "restricted_mean_delay": 2.993963782696177,
+            "mean_value_errors_through_stop": 1.5191146881287727,
+            "mean_audit_calls_through_stop": 11.975855130784709
+          }
+        }
+      }
+    }
+  }
+]
