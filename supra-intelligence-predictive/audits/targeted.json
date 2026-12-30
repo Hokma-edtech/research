@@ -1,0 +1,730 @@
+{
+  "reverse": {
+    "traces": {
+      "claude-4-5-haiku-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 42,
+          "failure": 13,
+          "last": 55
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 70,
+          "failure": 26,
+          "last": 96
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 95,
+          "failure": 38,
+          "last": 133
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 100,
+          "failure": 51,
+          "last": 151
+        }
+      ],
+      "claude-4-5-opus-high": [
+        {
+          "n": 125,
+          "passes": true,
+          "success": 113,
+          "failure": 9,
+          "last": 122
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 207,
+          "failure": 26,
+          "last": 233
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 233,
+          "failure": 38,
+          "last": 271
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 234,
+          "failure": 51,
+          "last": 285
+        }
+      ],
+      "claude-4-5-sonnet-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 43,
+          "failure": 13,
+          "last": 56
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 85,
+          "failure": 26,
+          "last": 111
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 105,
+          "failure": 38,
+          "last": 143
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 111,
+          "failure": 51,
+          "last": 162
+        }
+      ],
+      "claude-4-6-opus": [
+        {
+          "n": 125,
+          "passes": true,
+          "success": 113,
+          "failure": 11,
+          "last": 124
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 170,
+          "failure": 26,
+          "last": 196
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 202,
+          "failure": 38,
+          "last": 240
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 209,
+          "failure": 51,
+          "last": 260
+        }
+      ],
+      "deepseek-3-2-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 76,
+          "failure": 13,
+          "last": 89
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 116,
+          "failure": 26,
+          "last": 142
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 128,
+          "failure": 38,
+          "last": 166
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 133,
+          "failure": 51,
+          "last": 184
+        }
+      ],
+      "gemini-3-flash-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 69,
+          "failure": 13,
+          "last": 82
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 91,
+          "failure": 26,
+          "last": 117
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 129,
+          "failure": 38,
+          "last": 167
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 140,
+          "failure": 51,
+          "last": 191
+        }
+      ],
+      "glm-5-high": [
+        {
+          "n": 125,
+          "passes": true,
+          "success": 113,
+          "failure": 12,
+          "last": 125
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 135,
+          "failure": 26,
+          "last": 161
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 180,
+          "failure": 38,
+          "last": 218
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 186,
+          "failure": 51,
+          "last": 237
+        }
+      ],
+      "gpt-5-2-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 50,
+          "failure": 13,
+          "last": 63
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 86,
+          "failure": 26,
+          "last": 112
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 103,
+          "failure": 38,
+          "last": 141
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 105,
+          "failure": 51,
+          "last": 156
+        }
+      ],
+      "gpt-5-mini": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 36,
+          "failure": 13,
+          "last": 49
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 51,
+          "failure": 26,
+          "last": 77
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 66,
+          "failure": 38,
+          "last": 104
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 67,
+          "failure": 51,
+          "last": 118
+        }
+      ],
+      "kimi-k2-5-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 68,
+          "failure": 13,
+          "last": 81
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 110,
+          "failure": 26,
+          "last": 136
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 128,
+          "failure": 38,
+          "last": 166
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 138,
+          "failure": 51,
+          "last": 189
+        }
+      ],
+      "minimax-2-5-high": [
+        {
+          "n": 125,
+          "passes": true,
+          "success": 113,
+          "failure": 9,
+          "last": 122
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 189,
+          "failure": 26,
+          "last": 215
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 213,
+          "failure": 38,
+          "last": 251
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 220,
+          "failure": 51,
+          "last": 271
+        }
+      ]
+    },
+    "totals": [
+      {
+        "n": 125,
+        "passes": 4,
+        "ids": 300,
+        "grades": 968,
+        "minimum": 543
+      },
+      {
+        "n": 250,
+        "passes": 0,
+        "ids": 409,
+        "grades": 1596,
+        "minimum": 738
+      },
+      {
+        "n": 375,
+        "passes": 0,
+        "ids": 473,
+        "grades": 2000,
+        "minimum": 870
+      },
+      {
+        "n": 500,
+        "passes": 0,
+        "ids": 497,
+        "grades": 2204,
+        "minimum": 1013
+      }
+    ]
+  },
+  "forward": {
+    "traces": {
+      "claude-4-5-haiku-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 82,
+          "failure": 13,
+          "last": 95
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 130,
+          "failure": 26,
+          "last": 156
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 183,
+          "failure": 38,
+          "last": 221
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 210,
+          "failure": 51,
+          "last": 261
+        }
+      ],
+      "claude-4-5-opus-high": [
+        {
+          "n": 125,
+          "passes": true,
+          "success": 113,
+          "failure": 8,
+          "last": 121
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 222,
+          "failure": 26,
+          "last": 248
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 269,
+          "failure": 38,
+          "last": 307
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 304,
+          "failure": 51,
+          "last": 355
+        }
+      ],
+      "claude-4-5-sonnet-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 107,
+          "failure": 13,
+          "last": 120
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 145,
+          "failure": 26,
+          "last": 171
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 201,
+          "failure": 38,
+          "last": 239
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 235,
+          "failure": 51,
+          "last": 286
+        }
+      ],
+      "claude-4-6-opus": [
+        {
+          "n": 125,
+          "passes": true,
+          "success": 113,
+          "failure": 11,
+          "last": 124
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 178,
+          "failure": 26,
+          "last": 204
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 218,
+          "failure": 38,
+          "last": 256
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 253,
+          "failure": 51,
+          "last": 304
+        }
+      ],
+      "deepseek-3-2-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 64,
+          "failure": 13,
+          "last": 77
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 154,
+          "failure": 26,
+          "last": 180
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 193,
+          "failure": 38,
+          "last": 231
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 226,
+          "failure": 51,
+          "last": 277
+        }
+      ],
+      "gemini-3-flash-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 58,
+          "failure": 13,
+          "last": 71
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 134,
+          "failure": 26,
+          "last": 160
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 187,
+          "failure": 38,
+          "last": 225
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 231,
+          "failure": 51,
+          "last": 282
+        }
+      ],
+      "glm-5-high": [
+        {
+          "n": 125,
+          "passes": true,
+          "success": 113,
+          "failure": 12,
+          "last": 125
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 170,
+          "failure": 26,
+          "last": 196
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 191,
+          "failure": 38,
+          "last": 229
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 217,
+          "failure": 51,
+          "last": 268
+        }
+      ],
+      "gpt-5-2-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 87,
+          "failure": 13,
+          "last": 100
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 140,
+          "failure": 26,
+          "last": 166
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 188,
+          "failure": 38,
+          "last": 226
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 225,
+          "failure": 51,
+          "last": 276
+        }
+      ],
+      "gpt-5-mini": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 43,
+          "failure": 13,
+          "last": 56
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 75,
+          "failure": 26,
+          "last": 101
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 118,
+          "failure": 38,
+          "last": 156
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 132,
+          "failure": 51,
+          "last": 183
+        }
+      ],
+      "kimi-k2-5-high": [
+        {
+          "n": 125,
+          "passes": false,
+          "success": 97,
+          "failure": 13,
+          "last": 110
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 135,
+          "failure": 26,
+          "last": 161
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 167,
+          "failure": 38,
+          "last": 205
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 221,
+          "failure": 51,
+          "last": 272
+        }
+      ],
+      "minimax-2-5-high": [
+        {
+          "n": 125,
+          "passes": true,
+          "success": 113,
+          "failure": 8,
+          "last": 121
+        },
+        {
+          "n": 250,
+          "passes": false,
+          "success": 206,
+          "failure": 26,
+          "last": 232
+        },
+        {
+          "n": 375,
+          "passes": false,
+          "success": 245,
+          "failure": 38,
+          "last": 283
+        },
+        {
+          "n": 500,
+          "passes": false,
+          "success": 275,
+          "failure": 51,
+          "last": 326
+        }
+      ]
+    },
+    "totals": [
+      {
+        "n": 125,
+        "passes": 4,
+        "ids": 277,
+        "grades": 1120,
+        "minimum": 543
+      },
+      {
+        "n": 250,
+        "passes": 0,
+        "ids": 376,
+        "grades": 1975,
+        "minimum": 738
+      },
+      {
+        "n": 375,
+        "passes": 0,
+        "ids": 419,
+        "grades": 2578,
+        "minimum": 870
+      },
+      {
+        "n": 500,
+        "passes": 0,
+        "ids": 451,
+        "grades": 3090,
+        "minimum": 1013
+      }
+    ]
+  }
+}

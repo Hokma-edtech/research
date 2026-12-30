@@ -1,0 +1,1262 @@
+{
+  "totals": [
+    {
+      "n": 125,
+      "passes": 4,
+      "ids": 293,
+      "grades": 747,
+      "minimum": 543
+    },
+    {
+      "n": 250,
+      "passes": 0,
+      "ids": 347,
+      "grades": 952,
+      "minimum": 738
+    },
+    {
+      "n": 375,
+      "passes": 0,
+      "ids": 359,
+      "grades": 1101,
+      "minimum": 870
+    },
+    {
+      "n": 500,
+      "passes": 0,
+      "ids": 372,
+      "grades": 1263,
+      "minimum": 1013
+    }
+  ],
+  "traces": {
+    "claude-4-5-haiku-high": [
+      {
+        "n": 125,
+        "passes": false,
+        "success": 34,
+        "failure": 13
+      },
+      {
+        "n": 250,
+        "passes": false,
+        "success": 35,
+        "failure": 26
+      },
+      {
+        "n": 375,
+        "passes": false,
+        "success": 36,
+        "failure": 38
+      },
+      {
+        "n": 500,
+        "passes": false,
+        "success": 37,
+        "failure": 51
+      }
+    ],
+    "claude-4-5-opus-high": [
+      {
+        "n": 125,
+        "passes": true,
+        "success": 113,
+        "failure": 9
+      },
+      {
+        "n": 250,
+        "passes": false,
+        "success": 127,
+        "failure": 26
+      },
+      {
+        "n": 375,
+        "passes": false,
+        "success": 128,
+        "failure": 38
+      },
+      {
+        "n": 500,
+        "passes": false,
+        "success": 130,
+        "failure": 51
+      }
+    ],
+    "claude-4-5-sonnet-high": [
+      {
+        "n": 125,
+        "passes": false,
+        "success": 14,
+        "failure": 13
+      },
+      {
+        "n": 250,
+        "passes": false,
+        "success": 15,
+        "failure": 26
+      },
+      {
+        "n": 375,
+        "passes": false,
+        "success": 15,
+        "failure": 38
+      },
+      {
+        "n": 500,
+        "passes": false,
+        "success": 17,
+        "failure": 51
+      }
+    ],
+    "claude-4-6-opus": [
+      {
+        "n": 125,
+        "passes": true,
+        "success": 113,
+        "failure": 11
+      },
+      {
+        "n": 250,
+        "passes": false,
+        "success": 121,
+        "failure": 26
+      },
+      {
+        "n": 375,
+        "passes": false,
+        "success": 123,
+        "failure": 38
+      },
+      {
+        "n": 500,
+        "passes": false,
+        "success": 127,
+        "failure": 51
+      }
+    ],
+    "deepseek-3-2-high": [
+      {
+        "n": 125,
+        "passes": false,
+        "success": 44,
+        "failure": 13
+      },
+      {
+        "n": 250,
+        "passes": false,
+        "success": 46,
+        "failure": 26
+      },
+      {
+        "n": 375,
+        "passes": false,
+        "success": 46,
+        "failure": 38
+      },
+      {
+        "n": 500,
+        "passes": false,
+        "success": 46,
+        "failure": 51
+      }
+    ],
+    "gemini-3-flash-high": [
+      {
+        "n": 125,
+        "passes": false,
+        "success": 9,
+        "failure": 13
+      },
+      {
+        "n": 250,
+        "passes": false,
+        "success": 13,
+        "failure": 26
+      },
+      {
+        "n": 375,
+        "passes": false,
+        "success": 16,
+        "failure": 38
+      },
+      {
+        "n": 500,
+        "passes": false,
+        "success": 23,
+        "failure": 51
+      }
+    ],
+    "glm-5-high": [
+      {
+        "n": 125,
+        "passes": true,
+        "success": 113,
+        "failure": 12
+      },
+      {
+        "n": 250,
+        "passes": false,
+        "success": 116,
+        "failure": 26
+      },
+      {
+        "n": 375,
+        "passes": false,
+        "success": 122,
+        "failure": 38
+      },
+      {
+        "n": 500,
+        "passes": false,
+        "success": 123,
+        "failure": 51
+      }
+    ],
+    "gpt-5-2-high": [
+      {
+        "n": 125,
+        "passes": false,
+        "success": 19,
+        "failure": 13
+      },
+      {
+        "n": 250,
+        "passes": false,
+        "success": 23,
+        "failure": 26
+      },
+      {
+        "n": 375,
+        "passes": false,
+        "success": 23,
+        "failure": 38
+      },
+      {
+        "n": 500,
+        "passes": false,
+        "success": 23,
+        "failure": 51
+      }
+    ],
+    "gpt-5-mini": [
+      {
+        "n": 125,
+        "passes": false,
+        "success": 4,
+        "failure": 13
+      },
+      {
+        "n": 250,
+        "passes": false,
+        "success": 4,
+        "failure": 26
+      },
+      {
+        "n": 375,
+        "passes": false,
+        "success": 4,
+        "failure": 38
+      },
+      {
+        "n": 500,
+        "passes": false,
+        "success": 5,
+        "failure": 51
+      }
+    ],
+    "kimi-k2-5-high": [
+      {
+        "n": 125,
+        "passes": false,
+        "success": 39,
+        "failure": 13
+      },
+      {
+        "n": 250,
+        "passes": false,
+        "success": 40,
+        "failure": 26
+      },
+      {
+        "n": 375,
+        "passes": false,
+        "success": 42,
+        "failure": 38
+      },
+      {
+        "n": 500,
+        "passes": false,
+        "success": 43,
+        "failure": 51
+      }
+    ],
+    "minimax-2-5-high": [
+      {
+        "n": 125,
+        "passes": true,
+        "success": 113,
+        "failure": 9
+      },
+      {
+        "n": 250,
+        "passes": false,
+        "success": 126,
+        "failure": 26
+      },
+      {
+        "n": 375,
+        "passes": false,
+        "success": 128,
+        "failure": 38
+      },
+      {
+        "n": 500,
+        "passes": false,
+        "success": 128,
+        "failure": 51
+      }
+    ]
+  },
+  "static": [
+    {
+      "n": 125,
+      "passes": 4,
+      "ids": 309,
+      "grades": 879,
+      "minimum": 543
+    },
+    {
+      "n": 250,
+      "passes": 0,
+      "ids": 429,
+      "grades": 1349,
+      "minimum": 738
+    },
+    {
+      "n": 375,
+      "passes": 0,
+      "ids": 488,
+      "grades": 1672,
+      "minimum": 870
+    },
+    {
+      "n": 500,
+      "passes": 0,
+      "ids": 499,
+      "grades": 1888,
+      "minimum": 1013
+    }
+  ],
+  "grid": [
+    {
+      "coefficient": 0.0,
+      "strength": 1,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 293,
+          "grades": 747,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 347,
+          "grades": 952,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 359,
+          "grades": 1101,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 372,
+          "grades": 1263,
+          "minimum": 1013
+        }
+      ]
+    },
+    {
+      "coefficient": 0.0,
+      "strength": 3,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 295,
+          "grades": 767,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 376,
+          "grades": 989,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 417,
+          "grades": 1151,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 426,
+          "grades": 1308,
+          "minimum": 1013
+        }
+      ]
+    },
+    {
+      "coefficient": 0.0,
+      "strength": 8,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 304,
+          "grades": 792,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 406,
+          "grades": 1040,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 457,
+          "grades": 1223,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 468,
+          "grades": 1383,
+          "minimum": 1013
+        }
+      ]
+    },
+    {
+      "coefficient": 0.3,
+      "strength": 1,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 295,
+          "grades": 727,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 347,
+          "grades": 928,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 369,
+          "grades": 1081,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 377,
+          "grades": 1237,
+          "minimum": 1013
+        }
+      ]
+    },
+    {
+      "coefficient": 0.3,
+      "strength": 3,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 296,
+          "grades": 738,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 368,
+          "grades": 955,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 411,
+          "grades": 1117,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 421,
+          "grades": 1274,
+          "minimum": 1013
+        }
+      ]
+    },
+    {
+      "coefficient": 0.3,
+      "strength": 8,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 306,
+          "grades": 785,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 411,
+          "grades": 1047,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 465,
+          "grades": 1239,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 476,
+          "grades": 1401,
+          "minimum": 1013
+        }
+      ]
+    },
+    {
+      "coefficient": 0.8,
+      "strength": 1,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 297,
+          "grades": 722,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 365,
+          "grades": 932,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 399,
+          "grades": 1092,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 408,
+          "grades": 1247,
+          "minimum": 1013
+        }
+      ]
+    },
+    {
+      "coefficient": 0.8,
+      "strength": 3,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 304,
+          "grades": 745,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 387,
+          "grades": 973,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 430,
+          "grades": 1138,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 441,
+          "grades": 1296,
+          "minimum": 1013
+        }
+      ]
+    },
+    {
+      "coefficient": 0.8,
+      "strength": 8,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 307,
+          "grades": 775,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 414,
+          "grades": 1063,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 470,
+          "grades": 1259,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 481,
+          "grades": 1427,
+          "minimum": 1013
+        }
+      ]
+    },
+    {
+      "coefficient": 2.0,
+      "strength": 1,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 302,
+          "grades": 726,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 389,
+          "grades": 962,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 432,
+          "grades": 1128,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 448,
+          "grades": 1287,
+          "minimum": 1013
+        }
+      ]
+    },
+    {
+      "coefficient": 2.0,
+      "strength": 3,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 304,
+          "grades": 757,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 405,
+          "grades": 1026,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 461,
+          "grades": 1208,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 477,
+          "grades": 1368,
+          "minimum": 1013
+        }
+      ]
+    },
+    {
+      "coefficient": 2.0,
+      "strength": 8,
+      "totals": [
+        {
+          "n": 125,
+          "passes": 4,
+          "ids": 305,
+          "grades": 786,
+          "minimum": 543
+        },
+        {
+          "n": 250,
+          "passes": 0,
+          "ids": 418,
+          "grades": 1150,
+          "minimum": 738
+        },
+        {
+          "n": 375,
+          "passes": 0,
+          "ids": 482,
+          "grades": 1361,
+          "minimum": 870
+        },
+        {
+          "n": 500,
+          "passes": 0,
+          "ids": 494,
+          "grades": 1536,
+          "minimum": 1013
+        }
+      ]
+    }
+  ],
+  "permutations": [
+    [
+      991001,
+      1227,
+      373
+    ],
+    [
+      991002,
+      1194,
+      371
+    ],
+    [
+      991003,
+      1205,
+      370
+    ],
+    [
+      991004,
+      1198,
+      370
+    ],
+    [
+      991005,
+      1240,
+      373
+    ],
+    [
+      991006,
+      1205,
+      372
+    ],
+    [
+      991007,
+      1237,
+      370
+    ],
+    [
+      991008,
+      1232,
+      371
+    ],
+    [
+      991009,
+      1194,
+      369
+    ],
+    [
+      991010,
+      1194,
+      370
+    ],
+    [
+      991011,
+      1197,
+      372
+    ],
+    [
+      991012,
+      1198,
+      371
+    ],
+    [
+      991013,
+      1261,
+      374
+    ],
+    [
+      991014,
+      1196,
+      371
+    ],
+    [
+      991015,
+      1217,
+      371
+    ],
+    [
+      991016,
+      1250,
+      371
+    ],
+    [
+      991017,
+      1237,
+      371
+    ],
+    [
+      991018,
+      1197,
+      369
+    ],
+    [
+      991019,
+      1194,
+      370
+    ],
+    [
+      991020,
+      1195,
+      371
+    ],
+    [
+      991021,
+      1256,
+      371
+    ],
+    [
+      991022,
+      1199,
+      372
+    ],
+    [
+      991023,
+      1199,
+      370
+    ],
+    [
+      991024,
+      1203,
+      371
+    ],
+    [
+      991025,
+      1201,
+      372
+    ],
+    [
+      991026,
+      1233,
+      368
+    ],
+    [
+      991027,
+      1217,
+      368
+    ],
+    [
+      991028,
+      1218,
+      366
+    ],
+    [
+      991029,
+      1220,
+      369
+    ],
+    [
+      991030,
+      1229,
+      370
+    ],
+    [
+      991031,
+      1198,
+      369
+    ],
+    [
+      991032,
+      1223,
+      371
+    ],
+    [
+      991033,
+      1219,
+      368
+    ],
+    [
+      991034,
+      1194,
+      369
+    ],
+    [
+      991035,
+      1198,
+      375
+    ],
+    [
+      991036,
+      1255,
+      369
+    ],
+    [
+      991037,
+      1205,
+      374
+    ],
+    [
+      991038,
+      1248,
+      374
+    ],
+    [
+      991039,
+      1248,
+      371
+    ],
+    [
+      991040,
+      1195,
+      370
+    ],
+    [
+      991041,
+      1198,
+      370
+    ],
+    [
+      991042,
+      1196,
+      369
+    ],
+    [
+      991043,
+      1222,
+      367
+    ],
+    [
+      991044,
+      1192,
+      368
+    ],
+    [
+      991045,
+      1200,
+      368
+    ],
+    [
+      991046,
+      1204,
+      369
+    ],
+    [
+      991047,
+      1197,
+      372
+    ],
+    [
+      991048,
+      1191,
+      367
+    ],
+    [
+      991049,
+      1206,
+      372
+    ],
+    [
+      991050,
+      1234,
+      372
+    ],
+    [
+      991051,
+      1195,
+      368
+    ],
+    [
+      991052,
+      1244,
+      371
+    ],
+    [
+      991053,
+      1226,
+      367
+    ],
+    [
+      991054,
+      1193,
+      370
+    ],
+    [
+      991055,
+      1240,
+      367
+    ],
+    [
+      991056,
+      1232,
+      365
+    ],
+    [
+      991057,
+      1195,
+      370
+    ],
+    [
+      991058,
+      1211,
+      367
+    ],
+    [
+      991059,
+      1203,
+      370
+    ],
+    [
+      991060,
+      1244,
+      375
+    ],
+    [
+      991061,
+      1194,
+      367
+    ],
+    [
+      991062,
+      1234,
+      371
+    ],
+    [
+      991063,
+      1229,
+      370
+    ],
+    [
+      991064,
+      1198,
+      369
+    ],
+    [
+      991065,
+      1261,
+      371
+    ],
+    [
+      991066,
+      1197,
+      370
+    ],
+    [
+      991067,
+      1204,
+      372
+    ],
+    [
+      991068,
+      1247,
+      372
+    ],
+    [
+      991069,
+      1196,
+      370
+    ],
+    [
+      991070,
+      1196,
+      369
+    ],
+    [
+      991071,
+      1262,
+      371
+    ],
+    [
+      991072,
+      1247,
+      372
+    ],
+    [
+      991073,
+      1196,
+      372
+    ],
+    [
+      991074,
+      1261,
+      371
+    ],
+    [
+      991075,
+      1221,
+      374
+    ],
+    [
+      991076,
+      1199,
+      373
+    ],
+    [
+      991077,
+      1200,
+      367
+    ],
+    [
+      991078,
+      1198,
+      374
+    ],
+    [
+      991079,
+      1199,
+      369
+    ],
+    [
+      991080,
+      1240,
+      375
+    ],
+    [
+      991081,
+      1242,
+      366
+    ],
+    [
+      991082,
+      1205,
+      370
+    ],
+    [
+      991083,
+      1192,
+      368
+    ],
+    [
+      991084,
+      1224,
+      374
+    ],
+    [
+      991085,
+      1253,
+      376
+    ],
+    [
+      991086,
+      1200,
+      373
+    ],
+    [
+      991087,
+      1246,
+      372
+    ],
+    [
+      991088,
+      1202,
+      371
+    ],
+    [
+      991089,
+      1207,
+      375
+    ],
+    [
+      991090,
+      1197,
+      371
+    ],
+    [
+      991091,
+      1217,
+      370
+    ],
+    [
+      991092,
+      1199,
+      369
+    ],
+    [
+      991093,
+      1222,
+      372
+    ],
+    [
+      991094,
+      1225,
+      366
+    ],
+    [
+      991095,
+      1245,
+      370
+    ],
+    [
+      991096,
+      1206,
+      371
+    ],
+    [
+      991097,
+      1198,
+      371
+    ],
+    [
+      991098,
+      1262,
+      370
+    ],
+    [
+      991099,
+      1243,
+      369
+    ],
+    [
+      991100,
+      1195,
+      370
+    ]
+  ]
+}
