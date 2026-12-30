@@ -1,0 +1,736 @@
+{
+  "coef": [
+    2.9416522612458356,
+    -2.0012085921159404,
+    -0.014805805276492582,
+    0.03974890744575363,
+    1.9456764555060682
+  ],
+  "intercept": 0.005818285973577962,
+  "train_depth": 3,
+  "training_examples": 9000,
+  "alpha": 0.05,
+  "delta": 0.05,
+  "settings": [
+    {
+      "depth": 6,
+      "budget": 2,
+      "policies": {
+        "passive": {
+          "test": {
+            "route_accuracy": 0.4368,
+            "accuracy": 0.735,
+            "brier": 0.17395241034295808,
+            "route_prediction_accuracy": 0.7246,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": null,
+              "calibration_n": 0,
+              "calibration_errors": 0,
+              "upper": null,
+              "accepted": 0,
+              "errors": 0
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.047,
+            "accuracy": 0.5268,
+            "brier": 0.30441236060696136,
+            "route_prediction_accuracy": 0.521,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": null,
+              "calibration_n": 0,
+              "calibration_errors": 0,
+              "upper": null,
+              "accepted": 0,
+              "errors": 0
+            }
+          }
+        },
+        "random": {
+          "test": {
+            "route_accuracy": 0.577,
+            "accuracy": 0.7956,
+            "brier": 0.1390647837856013,
+            "route_prediction_accuracy": 0.7924,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.9,
+              "calibration_n": 1738,
+              "calibration_errors": 52,
+              "upper": 0.04788486430795217,
+              "accepted": 1795,
+              "errors": 69
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.1326,
+            "accuracy": 0.5786,
+            "brier": 0.296510327326203,
+            "route_prediction_accuracy": 0.5722,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.9,
+              "calibration_n": 1738,
+              "calibration_errors": 52,
+              "upper": 0.04788486430795217,
+              "accepted": 1722,
+              "errors": 594
+            }
+          }
+        },
+        "entropy": {
+          "test": {
+            "route_accuracy": 0.795,
+            "accuracy": 0.8992,
+            "brier": 0.07905069730687324,
+            "route_prediction_accuracy": 0.8986,
+            "threshold": 0.94,
+            "calibration_n": 944,
+            "calibration_errors": 19,
+            "upper": 0.04263684350112916,
+            "accepted": 938,
+            "n": 5000,
+            "route_errors": 28,
+            "answer_errors": 8,
+            "answer_rule": {
+              "threshold": 0.9,
+              "calibration_n": 3174,
+              "calibration_errors": 104,
+              "upper": 0.04596243938189629,
+              "accepted": 3192,
+              "errors": 117
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.1616,
+            "accuracy": 0.5756,
+            "brier": 0.347395429849827,
+            "route_prediction_accuracy": 0.5744,
+            "threshold": 0.94,
+            "calibration_n": 944,
+            "calibration_errors": 19,
+            "upper": 0.04263684350112916,
+            "accepted": 991,
+            "n": 5000,
+            "route_errors": 766,
+            "answer_errors": 385,
+            "answer_rule": {
+              "threshold": 0.9,
+              "calibration_n": 3174,
+              "calibration_errors": 104,
+              "upper": 0.04596243938189629,
+              "accepted": 3156,
+              "errors": 1224
+            }
+          }
+        },
+        "epig": {
+          "test": {
+            "route_accuracy": 0.6626,
+            "accuracy": 0.9316,
+            "brier": 0.05254300777111968,
+            "route_prediction_accuracy": 0.9322,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.75,
+              "calibration_n": 4558,
+              "calibration_errors": 165,
+              "upper": 0.047454961124603984,
+              "accepted": 4545,
+              "errors": 180
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.152,
+            "accuracy": 0.6238,
+            "brier": 0.30644775760037185,
+            "route_prediction_accuracy": 0.6222,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.75,
+              "calibration_n": 4558,
+              "calibration_errors": 165,
+              "upper": 0.047454961124603984,
+              "accepted": 4095,
+              "errors": 1447
+            }
+          }
+        },
+        "oracle_rank": {
+          "test": {
+            "route_accuracy": 0.7952,
+            "accuracy": 0.8992,
+            "brier": 0.07898648239856054,
+            "route_prediction_accuracy": 0.8982,
+            "threshold": 0.94,
+            "calibration_n": 943,
+            "calibration_errors": 19,
+            "upper": 0.04268153380042791,
+            "accepted": 938,
+            "n": 5000,
+            "route_errors": 27,
+            "answer_errors": 7,
+            "answer_rule": {
+              "threshold": 0.9,
+              "calibration_n": 3173,
+              "calibration_errors": 105,
+              "upper": 0.04634442842389713,
+              "accepted": 3200,
+              "errors": 116
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.1708,
+            "accuracy": 0.596,
+            "brier": 0.2866078049159264,
+            "route_prediction_accuracy": 0.5848,
+            "threshold": 0.94,
+            "calibration_n": 943,
+            "calibration_errors": 19,
+            "upper": 0.04268153380042791,
+            "accepted": 161,
+            "n": 5000,
+            "route_errors": 109,
+            "answer_errors": 48,
+            "answer_rule": {
+              "threshold": 0.9,
+              "calibration_n": 3173,
+              "calibration_errors": 105,
+              "upper": 0.04634442842389713,
+              "accepted": 1782,
+              "errors": 582
+            }
+          }
+        }
+      },
+      "paired_accuracy_difference_entropy_minus_epig": [
+        -0.0324,
+        0.0037673447648596567
+      ]
+    },
+    {
+      "depth": 9,
+      "budget": 3,
+      "policies": {
+        "passive": {
+          "test": {
+            "route_accuracy": 0.2878,
+            "accuracy": 0.6574,
+            "brier": 0.2125979133193676,
+            "route_prediction_accuracy": 0.6434,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": null,
+              "calibration_n": 0,
+              "calibration_errors": 0,
+              "upper": null,
+              "accepted": 0,
+              "errors": 0
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.0102,
+            "accuracy": 0.5252,
+            "brier": 0.2801878173283795,
+            "route_prediction_accuracy": 0.5156,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": null,
+              "calibration_n": 0,
+              "calibration_errors": 0,
+              "upper": null,
+              "accepted": 0,
+              "errors": 0
+            }
+          }
+        },
+        "random": {
+          "test": {
+            "route_accuracy": 0.438,
+            "accuracy": 0.7338,
+            "brier": 0.17610053592381006,
+            "route_prediction_accuracy": 0.722,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": null,
+              "calibration_n": 0,
+              "calibration_errors": 0,
+              "upper": null,
+              "accepted": 0,
+              "errors": 0
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.0476,
+            "accuracy": 0.5338,
+            "brier": 0.2999667845231393,
+            "route_prediction_accuracy": 0.526,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": null,
+              "calibration_n": 0,
+              "calibration_errors": 0,
+              "upper": null,
+              "accepted": 0,
+              "errors": 0
+            }
+          }
+        },
+        "entropy": {
+          "test": {
+            "route_accuracy": 0.7498,
+            "accuracy": 0.8702,
+            "brier": 0.10279968558874969,
+            "route_prediction_accuracy": 0.8708,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.94,
+              "calibration_n": 1678,
+              "calibration_errors": 52,
+              "upper": 0.049580556887282905,
+              "accepted": 1635,
+              "errors": 50
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.0596,
+            "accuracy": 0.5352,
+            "brier": 0.3664701148460611,
+            "route_prediction_accuracy": 0.536,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.94,
+              "calibration_n": 1678,
+              "calibration_errors": 52,
+              "upper": 0.049580556887282905,
+              "accepted": 1668,
+              "errors": 709
+            }
+          }
+        },
+        "epig": {
+          "test": {
+            "route_accuracy": 0.577,
+            "accuracy": 0.9016,
+            "brier": 0.07518507738606517,
+            "route_prediction_accuracy": 0.9014,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.9,
+              "calibration_n": 3476,
+              "calibration_errors": 126,
+              "upper": 0.04932966428096097,
+              "accepted": 3421,
+              "errors": 111
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.054,
+            "accuracy": 0.5512,
+            "brier": 0.35107526257553934,
+            "route_prediction_accuracy": 0.5474,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.9,
+              "calibration_n": 3476,
+              "calibration_errors": 126,
+              "upper": 0.04932966428096097,
+              "accepted": 2687,
+              "errors": 1135
+            }
+          }
+        },
+        "oracle_rank": {
+          "test": {
+            "route_accuracy": 0.7518,
+            "accuracy": 0.8702,
+            "brier": 0.10251006306282366,
+            "route_prediction_accuracy": 0.8708,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.94,
+              "calibration_n": 1679,
+              "calibration_errors": 50,
+              "upper": 0.04807905547833283,
+              "accepted": 1649,
+              "errors": 51
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.0672,
+            "accuracy": 0.5558,
+            "brier": 0.29051929438314533,
+            "route_prediction_accuracy": 0.549,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.94,
+              "calibration_n": 1679,
+              "calibration_errors": 50,
+              "upper": 0.04807905547833283,
+              "accepted": 572,
+              "errors": 219
+            }
+          }
+        }
+      },
+      "paired_accuracy_difference_entropy_minus_epig": [
+        -0.0314,
+        0.004481832813155017
+      ]
+    },
+    {
+      "depth": 9,
+      "budget": 5,
+      "policies": {
+        "passive": {
+          "test": {
+            "route_accuracy": 0.2912,
+            "accuracy": 0.6634,
+            "brier": 0.2085408038469239,
+            "route_prediction_accuracy": 0.6464,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": null,
+              "calibration_n": 0,
+              "calibration_errors": 0,
+              "upper": null,
+              "accepted": 0,
+              "errors": 0
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.0084,
+            "accuracy": 0.5082,
+            "brier": 0.28469410528042,
+            "route_prediction_accuracy": 0.502,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": null,
+              "calibration_n": 0,
+              "calibration_errors": 0,
+              "upper": null,
+              "accepted": 0,
+              "errors": 0
+            }
+          }
+        },
+        "random": {
+          "test": {
+            "route_accuracy": 0.5718,
+            "accuracy": 0.7992,
+            "brier": 0.13793840901858492,
+            "route_prediction_accuracy": 0.7934,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.92,
+              "calibration_n": 1489,
+              "calibration_errors": 44,
+              "upper": 0.049133307622390265,
+              "accepted": 1534,
+              "errors": 39
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.1318,
+            "accuracy": 0.562,
+            "brier": 0.3068333668559384,
+            "route_prediction_accuracy": 0.553,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.92,
+              "calibration_n": 1489,
+              "calibration_errors": 44,
+              "upper": 0.049133307622390265,
+              "accepted": 1468,
+              "errors": 533
+            }
+          }
+        },
+        "entropy": {
+          "test": {
+            "route_accuracy": 0.923,
+            "accuracy": 0.96,
+            "brier": 0.03504684558279343,
+            "route_prediction_accuracy": 0.96,
+            "threshold": 0.94,
+            "calibration_n": 2662,
+            "calibration_errors": 76,
+            "upper": 0.04232872367584681,
+            "accepted": 2597,
+            "n": 5000,
+            "route_errors": 65,
+            "answer_errors": 27,
+            "answer_rule": {
+              "threshold": 0.75,
+              "calibration_n": 4944,
+              "calibration_errors": 188,
+              "upper": 0.049018990235230736,
+              "accepted": 4951,
+              "errors": 184
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.1972,
+            "accuracy": 0.5984,
+            "brier": 0.36768770084698665,
+            "route_prediction_accuracy": 0.5984,
+            "threshold": 0.94,
+            "calibration_n": 2662,
+            "calibration_errors": 76,
+            "upper": 0.04232872367584681,
+            "accepted": 2652,
+            "n": 5000,
+            "route_errors": 2049,
+            "answer_errors": 1023,
+            "answer_rule": {
+              "threshold": 0.75,
+              "calibration_n": 4944,
+              "calibration_errors": 188,
+              "upper": 0.049018990235230736,
+              "accepted": 4946,
+              "errors": 1981
+            }
+          }
+        },
+        "epig": {
+          "test": {
+            "route_accuracy": 0.679,
+            "accuracy": 0.9734,
+            "brier": 0.020602656886169034,
+            "route_prediction_accuracy": 0.9728,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.0,
+              "calibration_n": 5000,
+              "calibration_errors": 133,
+              "upper": 0.03597833701024359,
+              "accepted": 5000,
+              "errors": 133
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.177,
+            "accuracy": 0.6496,
+            "brier": 0.3074853082052772,
+            "route_prediction_accuracy": 0.6468,
+            "threshold": null,
+            "calibration_n": 0,
+            "calibration_errors": 0,
+            "upper": null,
+            "accepted": 0,
+            "n": 5000,
+            "route_errors": 0,
+            "answer_errors": 0,
+            "answer_rule": {
+              "threshold": 0.0,
+              "calibration_n": 5000,
+              "calibration_errors": 133,
+              "upper": 0.03597833701024359,
+              "accepted": 5000,
+              "errors": 1752
+            }
+          }
+        },
+        "oracle_rank": {
+          "test": {
+            "route_accuracy": 0.923,
+            "accuracy": 0.9604,
+            "brier": 0.034757648857636686,
+            "route_prediction_accuracy": 0.9604,
+            "threshold": 0.94,
+            "calibration_n": 2656,
+            "calibration_errors": 75,
+            "upper": 0.04197311958299337,
+            "accepted": 2593,
+            "n": 5000,
+            "route_errors": 65,
+            "answer_errors": 26,
+            "answer_rule": {
+              "threshold": 0.65,
+              "calibration_n": 4986,
+              "calibration_errors": 193,
+              "upper": 0.049734483069228334,
+              "accepted": 4997,
+              "errors": 195
+            }
+          },
+          "shift": {
+            "route_accuracy": 0.2074,
+            "accuracy": 0.621,
+            "brier": 0.26819452684876977,
+            "route_prediction_accuracy": 0.6116,
+            "threshold": 0.94,
+            "calibration_n": 2656,
+            "calibration_errors": 75,
+            "upper": 0.04197311958299337,
+            "accepted": 231,
+            "n": 5000,
+            "route_errors": 132,
+            "answer_errors": 68,
+            "answer_rule": {
+              "threshold": 0.65,
+              "calibration_n": 4986,
+              "calibration_errors": 193,
+              "upper": 0.049734483069228334,
+              "accepted": 3890,
+              "errors": 1361
+            }
+          }
+        }
+      },
+      "paired_accuracy_difference_entropy_minus_epig": [
+        -0.0134,
+        0.0027578268839476426
+      ]
+    }
+  ]
+}
