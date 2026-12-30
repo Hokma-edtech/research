@@ -2,7 +2,7 @@
 
 **Research programme — Idriss Olivier Bado / HOKMA Research — 2026-12-30.**
 Working title: *Budgeted Predictive Identifiability with Adaptive Evidence Certificates* (BPI).
-Status: mathematical notes and reproducible synthetic studies of evidence acquisition, monitoring and rule discovery. Real LLM validation and novelty review remain open.
+The project contains mathematical notes, reproducible simulations of evidence acquisition, monitoring and representation learning, and an offline test on handwritten digits. Evaluation on real language models and a full novelty review remain open.
 
 ## The challenge
 
@@ -28,6 +28,8 @@ rather than labelling a model as universally intelligent. Learn a proposal mecha
 for such certificates; validate separately against the available evidence.
 
 ## Contents
+
+- [Learning two hidden directions from sparse feedback](representation/README.md) · [Representation and tracking bounds](representation/THEORY.md) · [48-stream replication](representation/replication.json) · [Handwritten digit results](representation/digits.json).
 
 - [Learning new correction rules from sparse audits](discovery/README.md) · [Discovery and tracking theorem](discovery/THEORY.md) · [Example learned rule](discovery/example.json).
 
