@@ -1,9 +1,11 @@
 # Quand une IA peut-elle découvrir sa règle et savoir si elle peut répondre ?
 
-**Idriss Olivier Bado · HOKMA Research · 30 décembre 2026**  
+**Idriss Olivier Bado · Hokma Group · Hokma Africa · 30 décembre 2026**  
 [Projet](README.md) · [Programmes](programs/README.md) · [Graphes de preuves](dag/README.md) · [Modèle de langage](pilot/README.md)
 
 La difficulté visée est celle d’un agent qui doit décider quelles informations vérifier lorsque les réponses de référence sont rares, que les sources peuvent se tromper ensemble et que les règles changent. Le projet propose de mesurer trois capacités séparément. Peut-il apprendre une règle inconnue ? Quelle preuve faut-il acheter ensuite ? Dans quelles conditions peut-il répondre en contrôlant son risque ?
+
+**Architecture inconnue.** La [nouvelle étude](architecture/README.md) reconstruit des arbres de calcul dont la profondeur, les connexions et les opérations sont cachées. Elle donne le nombre exact de questions à poser quand on doit les fixer à l’avance. Le résultat s’applique sous les hypothèses de la section 8.
 
 **Résultat sur des données réelles.** Sur un historique de 5 500 tentatives de résolution de problèmes logiciels, on peut déterminer exactement lesquelles des 44 sélections respectent le seuil de 10 % d’échecs en consultant 1 263 verdicts. La méthode utilise les échecs déjà observés pour décider quel résultat contrôler ensuite. Le [bilan des modèles](#7-comparaison-de-onze-configurations) et la [preuve du coût minimal](audits/TARGETED.md) précisent la portée de ce résultat.
 
@@ -123,11 +125,36 @@ Les [archives de SWE-bench Verified](multimodel/SOURCES.md) fournissent 500 prob
 
 La règle adaptative cherche les échecs en priorité sur les problèmes déjà difficiles pour les autres agents. Pour une sélection de 125 tentatives, treize échecs suffisent à l’exclure et 113 succès à la valider. Dans les deux cas la décision résiste à toute modification des verdicts non consultés. Les [preuves et les résultats](audits/TARGETED.md) donnent aussi le minimum exact de problèmes à ouvrir. Ces calculs sont rétrospectifs. Le minimum est un point de comparaison, accessible avec connaissance des résultats. Aucun taux d’erreur futur ne s’en déduit.
 
-## 8. Ce qui reste à établir
+**Si chaque vérification a son propre prix.** La [nouvelle étude de coût](certificates/README.md) distingue le prix initial d’ouverture d’un problème et le prix de consultation de chaque verdict. Le coût minimal après connaissance des étiquettes est une fonction affine par morceaux à quatorze segments pour la grille de prix étudiée. Lorsque le multiplicateur des coûts d’ouverture vaut huit, tenir compte des prix réduit le coût du contrôle de 9 535 à 8 458 unités, soit 11,30 %. Ce sont des prix simulés. Le problème d’optimisation se résout par couplage en temps polynomial si chaque problème peut fournir au plus deux verdicts utiles. La version décisionnelle est NP-complète dès que cette limite passe à trois.
+
+## 8. Retrouver une architecture à partir des sorties finales
+
+On considère un arbre binaire à $n$ entrées distinctes, chacune utilisée une fois. Les entrées et la sortie ont $q$ valeurs possibles et les messages internes ont au plus $q$ états. Il faut disposer d’un réglage de référence tel que faire varier une seule entrée donne les $q$ réponses possibles, pour chacune des entrées.
+
+Le modèle utilise les réponses individuelles pour donner des noms cohérents aux états cachés. Les réponses par paires révèlent les opérations des ancêtres communs. Les tests par triplets permettent ensuite de retrouver le parenthésage lorsque l’opération est non associative. Si elle est associative, le modèle compte les formes qui restent possibles. Les [preuves](architecture/THEORY.md) donnent le nombre minimal de consultations fixé avant toute observation. En notant $t_2=0$, $t_3=6$ et $t_q=(q-1)^3$ pour $q\ge4$, on obtient
+
+$$
+ Q_{\rm fixe}=1+n(q-2)+\binom n2(q-1)^2+\binom n3t_q .
+$$
+
+Pour $q\ge3$ fixé, choisir les questions selon les réponses précédentes ramène le coût principal à $(q-1)^2 n^2/2$. À 64 entrées et quatre symboles, la méthode a demandé en moyenne 18 727,5 sorties sur quatre arbres, contre un minimum de 1 143 201 pour un plan entièrement fixé à l’avance.
+
+Dans les 32 simulations principales à douze entrées, le modèle reconstitue les 32 arbres. Le contrôle limité aux paires en retrouve zéro et commet 53,08 % d’erreur sur les nouvelles entrées. Avec l’addition modulo quatre, le modèle prédit tout correctement, mais 13 749 310 575 formes d’arbres produisent exactement la même fonction. L’identification de la structure dépend donc de l’algèbre des opérations.
+
+**Coût des observations imposées.** Pour la classe précédente à au moins trois symboles, des entrées tirées uniformément au hasard peuvent coûter beaucoup plus cher. Si chaque étiquette est remplacée par un autre symbole uniforme avec probabilité $\eta<(q-1)/q$, le nombre minimax d’exemples requis pour retrouver toute la fonction avec une probabilité d’échec au plus $\delta\le1/8$ est d’ordre
+$$
+ \frac{q^n[\log(nq)+\log(1/\delta)]}
+ {(\sqrt{1-\eta}-\sqrt{\eta/(q-1)})^2}.
+$$
+Cette borne concerne la restitution exacte sur toutes les entrées, y compris celles qui sont très rares.
+
+**Expérience passive sur des arbres booléens.** Sur des [arbres booléens à portes ET et OU alternées](passive/README.md), un autre algorithme retrouve les signes, les portes et la structure dans 24 mondes sur 24 à 24 entrées et huit sur huit à 48 entrées, avec 5 % de bruit. Sur huit chaînes profondes à seize entrées, la variante spécialisée ne fait que trois erreurs de prédiction sur 65 536 exemples et ne retrouve aucune des huit architectures. Une étude complémentaire à 1 048 576 observations d’entraînement par chaîne retrouve 16 structures sur 16 dans de nouveaux essais. La [borne minimax](passive/THEORY.md) explique la dépendance exponentielle en profondeur dans le cas des chaînes.
+
+## 9. Ce qui reste à établir
 
 Les preuves bornent le coût de la vérification et du changement de règle dans des modèles précis. Les expériences ne démontrent ni une supra-intelligence générale ni une supériorité systématique face aux meilleures méthodes simples. Aucun résultat de priorité n’est revendiqué.
 
-- Apprendre simultanément une architecture inconnue et ses opérations avec des observations passives demeure ouvert.
+- Restent à traiter les architectures à entrées réutilisées, les opérations inconnues avec des données passives dépendantes et la découverte du réglage de référence. Le coût adaptatif exact à taille finie demeure ouvert pour trois symboles ou plus.
 - Le suivi exact de programmes arbitraires avec des milliers de variables reste hors de portée du calcul présenté. La règle rare à six conditions résiste aux méthodes testées.
 - Une dérive qui modifie seulement les réponses cachées est impossible à détecter à partir des seules observations inchangées. Des audits représentatifs ou des hypothèses vérifiables supplémentaires sont nécessaires.
 - Il reste à tester prospectivement la stratégie de contrôle sur de nouveaux problèmes, avec des modèles figés et des coûts de vérification mesurés. La comparaison entre configurations sur une archive unique ne valide pas ce transfert.

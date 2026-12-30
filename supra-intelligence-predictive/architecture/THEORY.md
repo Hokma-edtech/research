@@ -81,3 +81,21 @@ Pair the leaves into $\lfloor n/2\rfloor$ disjoint sibling pairs plus any leftov
 **Independent output errors.** If each answer is wrong with probability at most $\eta<1/2$ independently, use a plurality over an odd number $R$ of repetitions per distinct probe. The chance of any wrong aggregate on a noiseless path of at most $L$ queries is bounded by $L\Pr(\mathrm{Binomial}(R,\eta)>R/2)$, using the first error along the path. Persistent faults can violate this guarantee.
 
 **No unconditional membership test.** Altering a single output at distance four or more from the reference preserves every queried value. The altered map cannot be in the class, by uniqueness of functional reconstruction. A successful internal check cannot validate the modelling assumption on arbitrary black boxes.
+
+### Symmetric noise in the passive experiment
+
+The passive order extends to independent substitutions with probability $\eta<(q-1)/q$, each replacement uniform among the other $q-1$ symbols. Put $h=(\sqrt{1-\eta}-\sqrt{\eta/(q-1)})^2$. With the hypotheses and notation of Theorem 2, the sharp order is now
+
+$$
+ \Theta\!\left(\frac{q^n}{h}[\log(nq)+\log(1/\delta)]\right).
+$$
+
+**Upper bound.** Estimate every fixed-design value by plurality. For a given wrong symbol, a tie or reversal of counts implies a tie or reversal of the corresponding likelihoods. With $k$ observations of this point the event has probability at most $(1-h)^k$, the affinity of the two laws. Indeed on that event the geometric mean of the likelihoods dominates the true likelihood. The empty sample has affinity one. Averaging the binomial count gives $(1-h/D)^N$. Multiply by $(q-1)Q_{\rm fixed}$ to cover all choices.
+
+**Lower bound.** The noiseless lower bound suffices for $h\ge1/2$ by simulation. For $h<1/2$ use the same $M$ independent bits as above. Condition on the sample inputs, and let $k_j$ be the count of the input exposing bit $j$. In equal-prior binary testing the total variation is at most the square root of one minus squared affinity by Cauchy–Schwarz. The minimum bit error $e_j$ is therefore at least $(1-h)^{2k_j}/4\ge\exp(-4hk_j)/4$. The posterior factors into independent components with independent data groups under the prior conditional on the inputs. The best conditional probability of recovering all bits, averaged over the labels, is $\prod_j(1-e_j)$. Markov's inequality gives $\sum_j k_j\le 2NM/D$ with probability at least $1/2$. On this event Jensen's inequality implies $\sum_j e_j\ge(M/4)\exp(-8hN/D)$. Thus
+
+$$
+ \delta\ge\tfrac12\left[1-\exp\left\{-\tfrac M4\exp(-8hN/D)\right\}\right].
+$$
+
+Since $M\ge4$ and $0<\delta\le1/8$, rearrangement proves the lower order. This is a theoretical result for exact passive recovery. The experiments with noisy four-state trees use repeated active probes instead.

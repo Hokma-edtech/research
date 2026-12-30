@@ -1,10 +1,12 @@
 # Supra-Intelligence Prédictive / Predictive Identifiability
 
-**Research programme — Idriss Olivier Bado / HOKMA Research — 2026-12-30.**
+**Research programme — Idriss Olivier Bado / Hokma Group / Hokma Africa — 2026-12-30.**
 Working title: *Budgeted Predictive Identifiability with Adaptive Evidence Certificates* (BPI).
 How much evidence must a predictor buy before it can answer, change a rule or accept a batch of outputs? This project studies those three decisions separately using mathematical bounds, controlled experiments and a replay of public coding-agent records.
 
 **[Bilan scientifique en français](BILAN.md)** · [Current status and research gaps](ROADMAP.md) · [Test the full project](check.sh)
+
+**Unknown architectures.** An [exact query calculation](architecture/THEORY.md) gives a cubic fixed design and a quadratic adaptive design for hidden binary trees over a fixed alphabet of at least three symbols. Each input must occur once and a reference with bijective unary responses must be supplied. The [adaptive method](architecture/README.md) learned 32 out of 32 main simulated hierarchies. [Separate passive experiments](passive/README.md) use independent noisy examples for alternating signed Boolean trees. Very low prediction error can coexist with failed structural recovery.
 
 **Historical result.** Of 5,500 archived attempts covering 11 model configurations on the same 500 issues, an [adaptive audit](audits/TARGETED.md) needed 1,263 verdicts on 372 issues to resolve all 44 fixed decisions at a 10% failure ceiling. Four sets passed. A schedule without feedback needed 1,888 verdicts. A [verified hindsight certificate](audits/certificate.json) uses 1,013 verdicts on 241 issues and proves both numbers minimal for this table. These are costs of retrospective verification. Choosing the least expensive completed attempts [beat our learned selector](multimodel/README.md) at half coverage.
 
@@ -37,6 +39,10 @@ for such certificates; validate separately against the available evidence.
 
 ## Contents
 
+- [Hidden tree reconstruction](architecture/README.md) · [Sharp query costs and ambiguity](architecture/THEORY.md) · [Structural precedents](architecture/RELATED.md).
+- [Passive learning of signed Boolean trees](passive/README.md) · [Exact-recovery sample bounds](passive/THEORY.md).
+- [Unequal prices for inspecting model verdicts](certificates/README.md) · [Complexity threshold and proof of the cost curve](certificates/THEORY.md).
+
 - [Archived model runs](multimodel/README.md) · [Pinned sources](multimodel/SOURCES.md) · [Diagnostic limits across repositories](drift/README.md).
 - [Exact power of a random audit](audits/README.md) · [Targeted verification and optimal witnesses](audits/TARGETED.md).
 - [Inferring unknown finite operations](operations/README.md) · [Symmetries and missing bridge queries](operations/THEORY.md).
@@ -68,7 +74,7 @@ Run the following commands from the project folder with Python 3.12, a C++17 com
     python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
     sh check.sh
 
-The script builds the native tree recursion and runs 114 tests in separate suites. The full run is offline. The new [audit plot](audits/controle.svg) can be regenerated using Matplotlib with python audits/plot.py. Full experiments have their own reproduction commands in each subdirectory. To redraw the [risk figure](risque.svg), install Matplotlib and run the [figure script](figure.py) from the same folder.
+The script builds the native tree recursion and runs 131 tests in separate suites. The full run is offline. The new [audit plot](audits/controle.svg) can be regenerated using Matplotlib with python audits/plot.py. Full experiments have their own reproduction commands in each subdirectory. To redraw the [risk figure](risque.svg), install Matplotlib and run the [figure script](figure.py) from the same folder.
 
 ## Reproducing the initial tree benchmark
 

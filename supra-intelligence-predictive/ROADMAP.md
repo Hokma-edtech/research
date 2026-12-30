@@ -6,6 +6,9 @@ The original plan appears below for comparison with what was actually run. The e
 
 | Question | Resolution in the project | Remaining boundary |
 |---|---|---|
+| Which parts of a hidden architecture are identifiable? | [Pair tables and adaptive triples](architecture/README.md) recover the function and count all consistent tree shapes. Exact nonadaptive complexity with a distinct three-symbol coefficient. | The reference condition can fail. Repeated inputs and arbitrary graphs are excluded. The finite adaptive gap remains open. |
+| Can we infer wiring passively? | [Conditional means and chain peeling](passive/README.md) recover signed alternating trees under a product input law. | Rare bottom gates can require exponentially many observations. General dependent inputs are outside the proof. |
+| What if each inspection has a different price? | [Fourteen exact price intervals](certificates/README.md), polynomial matching up to overlap two and NP-hardness at three. | Prices are hypothetical and ranks are historical. Hindsight optima are distinct from executable online policies. |
 | Which grades must be inspected? | [Targeted audit](audits/TARGETED.md) classifies 44 fixed sets from 1,263 of 5,500 grades. A minimum evidence witness uses 1,013 grades on 241 problems. | These are historical decisions. A prospective study needs fresh tasks and actual costs for opening cases and inspecting grades. |
 | What if the model's noise level and switch cap are unknown? | [Binary adaptive proof](anytime/THEORY.md) retains the leading minimax constant with a comparative release test. | Complete-past margin and independent audits. The corresponding sharp constant for general programs is unresolved. |
 | Can operators be learned? | [Six operations without a catalogue](operations/README.md) and a criterion for transfer between disconnected components. | A two-level architecture and active access to chosen inputs are supplied. |
