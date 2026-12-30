@@ -2,8 +2,7 @@
 
 **Research programme — Idriss Olivier Bado / HOKMA Research — 2026-12-30.**
 Working title: *Budgeted Predictive Identifiability with Adaptive Evidence Certificates* (BPI).
-Status: initial mathematical note and reproducible synthetic benchmark; no claim of AGI,
-novelty priority, or demonstrated improvement on frontier LLMs.
+Status: mathematical notes and reproducible synthetic studies of evidence acquisition, monitoring and rule discovery. Real LLM validation and novelty review remain open.
 
 ## The challenge
 
@@ -30,6 +29,8 @@ for such certificates; validate separately against the available evidence.
 
 ## Contents
 
+- [Learning new correction rules from sparse audits](discovery/README.md) · [Discovery and tracking theorem](discovery/THEORY.md) · [Example learned rule](discovery/example.json).
+
 - [Comparative activation under random audits](relative-gate/README.md) · [Sublinear tracking regret](relative-gate/THEORY.md) · [Sharp minimax waiting cost](relative-gate/MINIMAX.md).
 
 - [Learned address recovery and selective risk](learned/README.md) with a frontier proof, independent synthetic replication and distribution shift test.
@@ -39,7 +40,7 @@ for such certificates; validate separately against the available evidence.
 - [Reproducible benchmark](benchmark.py), [unit tests](test_benchmark.py), [raw results](results.json)
 - [Programme for genuine ML and LLM evaluation](ROADMAP.md)
 
-## Reproduction
+## Reproducing the initial tree benchmark
 
 Python 3.12, NumPy (version in results.json), no network, no paid model or API.
 
