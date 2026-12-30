@@ -1,0 +1,58 @@
+[
+  {
+    "scale": "0",
+    "cost": "1777",
+    "optimum": "1777",
+    "grades": 1013,
+    "ids": 329
+  },
+  {
+    "scale": "1/4",
+    "cost": "3857/2",
+    "optimum": "1925",
+    "grades": 1013,
+    "ids": 291
+  },
+  {
+    "scale": "1/2",
+    "cost": "4141/2",
+    "optimum": "4129/2",
+    "grades": 1013,
+    "ids": 269
+  },
+  {
+    "scale": "1",
+    "cost": "2333",
+    "optimum": "2320",
+    "grades": 1013,
+    "ids": 252
+  },
+  {
+    "scale": "2",
+    "cost": "2820",
+    "optimum": "2808",
+    "grades": 1013,
+    "ids": 247
+  },
+  {
+    "scale": "4",
+    "cost": "3788",
+    "optimum": "3758",
+    "grades": 1013,
+    "ids": 245
+  },
+  {
+    "scale": "8",
+    "cost": "5725",
+    "optimum": "5642",
+    "grades": 1013,
+    "ids": 245
+  },
+  {
+    "scale": "16",
+    "cost": "9572",
+    "optimum": "9394",
+    "grades": 1013,
+    "ids": 245
+  }
+]

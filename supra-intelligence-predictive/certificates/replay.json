@@ -1,0 +1,146 @@
+[
+  {
+    "scale": "0",
+    "minimum": "1777",
+    "shared": {
+      "grades": 1263,
+      "issues": 372,
+      "grade_cost": 2671,
+      "opening_cost": 858,
+      "total": "2671"
+    },
+    "priced": {
+      "grades": 1238,
+      "issues": 424,
+      "grade_cost": 2235,
+      "opening_cost": 975,
+      "total": "2235"
+    }
+  },
+  {
+    "scale": "1/4",
+    "minimum": "1925",
+    "shared": {
+      "grades": 1263,
+      "issues": 372,
+      "grade_cost": 2671,
+      "opening_cost": 858,
+      "total": "5771/2"
+    },
+    "priced": {
+      "grades": 1268,
+      "issues": 372,
+      "grade_cost": 2358,
+      "opening_cost": 811,
+      "total": "10243/4"
+    }
+  },
+  {
+    "scale": "1/2",
+    "minimum": "4129/2",
+    "shared": {
+      "grades": 1263,
+      "issues": 372,
+      "grade_cost": 2671,
+      "opening_cost": 858,
+      "total": "3100"
+    },
+    "priced": {
+      "grades": 1322,
+      "issues": 360,
+      "grade_cost": 2501,
+      "opening_cost": 773,
+      "total": "5775/2"
+    }
+  },
+  {
+    "scale": "1",
+    "minimum": "2320",
+    "shared": {
+      "grades": 1263,
+      "issues": 372,
+      "grade_cost": 2671,
+      "opening_cost": 858,
+      "total": "3529"
+    },
+    "priced": {
+      "grades": 1372,
+      "issues": 333,
+      "grade_cost": 2603,
+      "opening_cost": 689,
+      "total": "3292"
+    }
+  },
+  {
+    "scale": "2",
+    "minimum": "2808",
+    "shared": {
+      "grades": 1263,
+      "issues": 372,
+      "grade_cost": 2671,
+      "opening_cost": 858,
+      "total": "4387"
+    },
+    "priced": {
+      "grades": 1469,
+      "issues": 321,
+      "grade_cost": 2801,
+      "opening_cost": 659,
+      "total": "4119"
+    }
+  },
+  {
+    "scale": "4",
+    "minimum": "3758",
+    "shared": {
+      "grades": 1263,
+      "issues": 372,
+      "grade_cost": 2671,
+      "opening_cost": 858,
+      "total": "6103"
+    },
+    "priced": {
+      "grades": 1628,
+      "issues": 321,
+      "grade_cost": 3131,
+      "opening_cost": 657,
+      "total": "5759"
+    }
+  },
+  {
+    "scale": "8",
+    "minimum": "5642",
+    "shared": {
+      "grades": 1263,
+      "issues": 372,
+      "grade_cost": 2671,
+      "opening_cost": 858,
+      "total": "9535"
+    },
+    "priced": {
+      "grades": 1679,
+      "issues": 320,
+      "grade_cost": 3234,
+      "opening_cost": 653,
+      "total": "8458"
+    }
+  },
+  {
+    "scale": "16",
+    "minimum": "9394",
+    "shared": {
+      "grades": 1263,
+      "issues": 372,
+      "grade_cost": 2671,
+      "opening_cost": 858,
+      "total": "16399"
+    },
+    "priced": {
+      "grades": 1695,
+      "issues": 319,
+      "grade_cost": 3258,
+      "opening_cost": 650,
+      "total": "13658"
+    }
+  }
+]
