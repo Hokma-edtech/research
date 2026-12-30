@@ -11,3 +11,6 @@ Dossiers de recherche et vérifications reproductibles.
   - **Certificat de transfert vérifié** sur 148 176 000 états, avec zéro écart. [Résultats et sortie exacte](goldbach-cm-hecke/RESULTATS.md)
   - [Rédei et sélection du rang zéro](goldbach-cm-hecke/REDEI.md) · 4 359 discriminants contrôlés et couples premiers certifiés pour chaque niveau de 2 à 11.
   - [Troncature et préfiltrage](goldbach-cm-hecke/ROUGH.md) · [Deux plages de diviseurs écartées et estimation ouverte](goldbach-cm-hecke/BILINEAR.md).
+
+- [Supra-Intelligence Prédictive — identifiabilité prédictive sous budget](supra-intelligence-predictive/README.md)
+  - [Fondements mathématiques et garanties](supra-intelligence-predictive/THEORY.md) · [Benchmark reproductible](supra-intelligence-predictive/EXPERIMENTS.md) · [Programme ML/LLM](supra-intelligence-predictive/ROADMAP.md).
