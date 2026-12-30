@@ -1,0 +1,200 @@
+{
+  "exact": 32,
+  "margin_count": 32,
+  "avg_calls": 97290.375,
+  "failure_bound": 0.00032569794156999933,
+  "rows": [
+    {
+      "seed": 770001,
+      "error": 0.0,
+      "labels": 97377,
+      "margin": true
+    },
+    {
+      "seed": 770002,
+      "error": 0.0,
+      "labels": 97300,
+      "margin": true
+    },
+    {
+      "seed": 770003,
+      "error": 0.0,
+      "labels": 97308,
+      "margin": true
+    },
+    {
+      "seed": 770004,
+      "error": 0.0,
+      "labels": 97276,
+      "margin": true
+    },
+    {
+      "seed": 770005,
+      "error": 0.0,
+      "labels": 97393,
+      "margin": true
+    },
+    {
+      "seed": 770006,
+      "error": 0.0,
+      "labels": 97378,
+      "margin": true
+    },
+    {
+      "seed": 770007,
+      "error": 0.0,
+      "labels": 97396,
+      "margin": true
+    },
+    {
+      "seed": 770008,
+      "error": 0.0,
+      "labels": 97254,
+      "margin": true
+    },
+    {
+      "seed": 770009,
+      "error": 0.0,
+      "labels": 97286,
+      "margin": true
+    },
+    {
+      "seed": 770010,
+      "error": 0.0,
+      "labels": 97214,
+      "margin": true
+    },
+    {
+      "seed": 770011,
+      "error": 0.0,
+      "labels": 97305,
+      "margin": true
+    },
+    {
+      "seed": 770012,
+      "error": 0.0,
+      "labels": 97273,
+      "margin": true
+    },
+    {
+      "seed": 770013,
+      "error": 0.0,
+      "labels": 97235,
+      "margin": true
+    },
+    {
+      "seed": 770014,
+      "error": 0.0,
+      "labels": 97358,
+      "margin": true
+    },
+    {
+      "seed": 770015,
+      "error": 0.0,
+      "labels": 97271,
+      "margin": true
+    },
+    {
+      "seed": 770016,
+      "error": 0.0,
+      "labels": 97330,
+      "margin": true
+    },
+    {
+      "seed": 770017,
+      "error": 0.0,
+      "labels": 97276,
+      "margin": true
+    },
+    {
+      "seed": 770018,
+      "error": 0.0,
+      "labels": 97305,
+      "margin": true
+    },
+    {
+      "seed": 770019,
+      "error": 0.0,
+      "labels": 97178,
+      "margin": true
+    },
+    {
+      "seed": 770020,
+      "error": 0.0,
+      "labels": 97405,
+      "margin": true
+    },
+    {
+      "seed": 770021,
+      "error": 0.0,
+      "labels": 97140,
+      "margin": true
+    },
+    {
+      "seed": 770022,
+      "error": 0.0,
+      "labels": 97246,
+      "margin": true
+    },
+    {
+      "seed": 770023,
+      "error": 0.0,
+      "labels": 97268,
+      "margin": true
+    },
+    {
+      "seed": 770024,
+      "error": 0.0,
+      "labels": 97284,
+      "margin": true
+    },
+    {
+      "seed": 770025,
+      "error": 0.0,
+      "labels": 97437,
+      "margin": true
+    },
+    {
+      "seed": 770026,
+      "error": 0.0,
+      "labels": 97282,
+      "margin": true
+    },
+    {
+      "seed": 770027,
+      "error": 0.0,
+      "labels": 97262,
+      "margin": true
+    },
+    {
+      "seed": 770028,
+      "error": 0.0,
+      "labels": 97275,
+      "margin": true
+    },
+    {
+      "seed": 770029,
+      "error": 0.0,
+      "labels": 97187,
+      "margin": true
+    },
+    {
+      "seed": 770030,
+      "error": 0.0,
+      "labels": 97248,
+      "margin": true
+    },
+    {
+      "seed": 770031,
+      "error": 0.0,
+      "labels": 97340,
+      "margin": true
+    },
+    {
+      "seed": 770032,
+      "error": 0.0,
+      "labels": 97205,
+      "margin": true
+    }
+  ]
+}
