@@ -2,6 +2,8 @@
 
 [Parent study](../README.md) · [Simulation](monitor.py) · [Tests](test_monitor.py) · [Both runs](results.json)
 
+[Adaptation after an alarm](adaptation/README.md) studies cumulative loss and regret with randomized audits.
+
 A route is an address of nine bits. The fitted model checks the five least certain bits before predicting, then accepts if the product of the four remaining modal probabilities is at least 0.90. We fix this threshold in both runs. Time counts accepted episodes. An audit reveals extra ground truth **after** the prediction. An alarm can stop subsequent releases. It cannot retract the current one.
 
 ## What a monitor can identify
