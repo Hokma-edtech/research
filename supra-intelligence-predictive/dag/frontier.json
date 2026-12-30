@@ -1,0 +1,427 @@
+{
+  "ordinary": {
+    "true": [
+      {
+        "budget": 0,
+        "delta": 0.1,
+        "lower": 0.14815682223560672,
+        "upper": 0.1481568222356097,
+        "weight_left": 0.9640732461576677,
+        "evaluated_coverage": 0.14815682223560672,
+        "evaluated_risk": 0.1,
+        "evaluated_cost": 0.0
+      },
+      {
+        "budget": 1,
+        "delta": 0.1,
+        "lower": 0.4383119585306142,
+        "upper": 0.4383119585306164,
+        "weight_left": 0.030723321148196443,
+        "evaluated_coverage": 0.4383119585306142,
+        "evaluated_risk": 0.1,
+        "evaluated_cost": 1.0
+      },
+      {
+        "budget": 2,
+        "delta": 0.1,
+        "lower": 0.5611750439622202,
+        "upper": 0.5611750439622231,
+        "weight_left": 0.8945930221234399,
+        "evaluated_coverage": 0.5611750439622202,
+        "evaluated_risk": 0.09999999999999999,
+        "evaluated_cost": 2.0
+      },
+      {
+        "budget": 3,
+        "delta": 0.1,
+        "lower": 0.6472449556722752,
+        "upper": 0.6472449556722756,
+        "weight_left": 0.1596027812724776,
+        "evaluated_coverage": 0.6472449556722752,
+        "evaluated_risk": 0.09999999999999999,
+        "evaluated_cost": 2.9999999999999996
+      },
+      {
+        "budget": 4,
+        "delta": 0.1,
+        "lower": 0.754988463202929,
+        "upper": 0.7549884632029327,
+        "weight_left": 0.7194984108835002,
+        "evaluated_coverage": 0.7549884632029289,
+        "evaluated_risk": 0.10000000000000003,
+        "evaluated_cost": 3.7906911271622103
+      }
+    ],
+    "fitted": [
+      {
+        "budget": 0,
+        "delta": 0.1,
+        "lower": 0.1474445922414523,
+        "upper": 0.14744459224146245,
+        "weight_left": 0.8729078069058902,
+        "evaluated_coverage": 0.1474445922414522,
+        "evaluated_risk": 0.09980551479558167,
+        "evaluated_cost": 0.0
+      },
+      {
+        "budget": 1,
+        "delta": 0.1,
+        "lower": 0.4370702426476991,
+        "upper": 0.4370702426477084,
+        "weight_left": 0.6151998936062684,
+        "evaluated_coverage": 0.4372260149974285,
+        "evaluated_risk": 0.099560295351119,
+        "evaluated_cost": 1.0
+      },
+      {
+        "budget": 2,
+        "delta": 0.1,
+        "lower": 0.5592780976623263,
+        "upper": 0.559278097662339,
+        "weight_left": 0.6261213213149982,
+        "evaluated_coverage": 0.5594521605066451,
+        "evaluated_risk": 0.09932731579711745,
+        "evaluated_cost": 2.0
+      },
+      {
+        "budget": 3,
+        "delta": 0.1,
+        "lower": 0.6444413713814412,
+        "upper": 0.6444413713814433,
+        "weight_left": 0.9485824339698647,
+        "evaluated_coverage": 0.6445880407632939,
+        "evaluated_risk": 0.09918810036280042,
+        "evaluated_cost": 2.9999999999999996
+      },
+      {
+        "budget": 4,
+        "delta": 0.1,
+        "lower": 0.7512699207439378,
+        "upper": 0.751269920743938,
+        "weight_left": 0.0037716782681942794,
+        "evaluated_coverage": 0.7513442378323815,
+        "evaluated_risk": 0.09899309969449167,
+        "evaluated_cost": 3.777555187952362
+      }
+    ]
+  },
+  "shift": {
+    "true": [
+      {
+        "budget": 0,
+        "delta": 0.1,
+        "lower": 0.306729608324106,
+        "upper": 0.30672960832412377,
+        "weight_left": 0.2613898654855715,
+        "evaluated_coverage": 0.306729608324106,
+        "evaluated_risk": 0.10000000000000003,
+        "evaluated_cost": 0.0
+      },
+      {
+        "budget": 1,
+        "delta": 0.1,
+        "lower": 0.4066739993067726,
+        "upper": 0.40667399930677345,
+        "weight_left": 0.15414934063853283,
+        "evaluated_coverage": 0.4066739993067726,
+        "evaluated_risk": 0.1,
+        "evaluated_cost": 1.0
+      },
+      {
+        "budget": 2,
+        "delta": 0.1,
+        "lower": 0.5102878747554662,
+        "upper": 0.5102878747554663,
+        "weight_left": 0.6678036666735452,
+        "evaluated_coverage": 0.5102878747554662,
+        "evaluated_risk": 0.1,
+        "evaluated_cost": 2.0
+      },
+      {
+        "budget": 3,
+        "delta": 0.1,
+        "lower": 0.5811221530603194,
+        "upper": 0.5811221530603219,
+        "weight_left": 0.541576532607854,
+        "evaluated_coverage": 0.5811221530603193,
+        "evaluated_risk": 0.10000000000000002,
+        "evaluated_cost": 3.0
+      },
+      {
+        "budget": 4,
+        "delta": 0.1,
+        "lower": 0.6612999600286545,
+        "upper": 0.6612999600286578,
+        "weight_left": 0.343154691546616,
+        "evaluated_coverage": 0.6612999600286545,
+        "evaluated_risk": 0.1,
+        "evaluated_cost": 3.7439454594011803
+      }
+    ],
+    "fitted": [
+      {
+        "budget": 0,
+        "delta": 0.1,
+        "lower": 0.1474445922414523,
+        "upper": 0.14744459224146245,
+        "weight_left": 0.8729078069058902,
+        "evaluated_coverage": 0.1474445922414523,
+        "evaluated_risk": 0.0861381622049918,
+        "evaluated_cost": 0.0
+      },
+      {
+        "budget": 1,
+        "delta": 0.1,
+        "lower": 0.4370702426476991,
+        "upper": 0.4370702426477084,
+        "weight_left": 0.6151998936062684,
+        "evaluated_coverage": 0.4311899874156976,
+        "evaluated_risk": 0.134733575405092,
+        "evaluated_cost": 1.0
+      },
+      {
+        "budget": 2,
+        "delta": 0.1,
+        "lower": 0.5592780976623263,
+        "upper": 0.559278097662339,
+        "weight_left": 0.6261213213149982,
+        "evaluated_coverage": 0.5519592466598118,
+        "evaluated_risk": 0.1485755310473378,
+        "evaluated_cost": 2.0
+      },
+      {
+        "budget": 3,
+        "delta": 0.1,
+        "lower": 0.6444413713814412,
+        "upper": 0.6444413713814433,
+        "weight_left": 0.9485824339698647,
+        "evaluated_coverage": 0.6403301626016704,
+        "evaluated_risk": 0.14667000553787563,
+        "evaluated_cost": 3.0
+      },
+      {
+        "budget": 4,
+        "delta": 0.1,
+        "lower": 0.7512699207439378,
+        "upper": 0.751269920743938,
+        "weight_left": 0.0037716782681942794,
+        "evaluated_coverage": 0.7549669725834868,
+        "evaluated_risk": 0.15742299305739071,
+        "evaluated_cost": 3.777041566145072
+      }
+    ]
+  },
+  "omitted": {
+    "true": [
+      {
+        "budget": 0,
+        "delta": 0.1,
+        "lower": 0.0,
+        "upper": 0.0,
+        "weight_left": -0.0,
+        "evaluated_coverage": 0.0,
+        "evaluated_risk": null,
+        "evaluated_cost": 0.0
+      },
+      {
+        "budget": 1,
+        "delta": 0.1,
+        "lower": 0.0,
+        "upper": 0.0,
+        "weight_left": -0.0,
+        "evaluated_coverage": 0.0,
+        "evaluated_risk": null,
+        "evaluated_cost": 0.9999999999999999
+      },
+      {
+        "budget": 2,
+        "delta": 0.1,
+        "lower": 0.0,
+        "upper": 0.0,
+        "weight_left": -0.0,
+        "evaluated_coverage": 0.0,
+        "evaluated_risk": null,
+        "evaluated_cost": 1.9999999999999998
+      },
+      {
+        "budget": 3,
+        "delta": 0.1,
+        "lower": 0.0,
+        "upper": 0.0,
+        "weight_left": -0.0,
+        "evaluated_coverage": 0.0,
+        "evaluated_risk": null,
+        "evaluated_cost": 2.9999999999999996
+      },
+      {
+        "budget": 4,
+        "delta": 0.1,
+        "lower": 0.0,
+        "upper": 0.0,
+        "weight_left": -0.0,
+        "evaluated_coverage": 0.0,
+        "evaluated_risk": null,
+        "evaluated_cost": 2.9999999999999996
+      }
+    ],
+    "fitted": [
+      {
+        "budget": 0,
+        "delta": 0.1,
+        "lower": 0.1474445922414523,
+        "upper": 0.14744459224146245,
+        "weight_left": 0.8729078069058902,
+        "evaluated_coverage": 0.1474445922414522,
+        "evaluated_risk": 0.3399222059182327,
+        "evaluated_cost": 0.0
+      },
+      {
+        "budget": 1,
+        "delta": 0.1,
+        "lower": 0.4370702426476991,
+        "upper": 0.4370702426477084,
+        "weight_left": 0.6151998936062684,
+        "evaluated_coverage": 0.4372260149974285,
+        "evaluated_risk": 0.33982411814044755,
+        "evaluated_cost": 0.9999999999999998
+      },
+      {
+        "budget": 2,
+        "delta": 0.1,
+        "lower": 0.5592780976623263,
+        "upper": 0.559278097662339,
+        "weight_left": 0.6261213213149982,
+        "evaluated_coverage": 0.5594521605066451,
+        "evaluated_risk": 0.3397309263188471,
+        "evaluated_cost": 1.9999999999999996
+      },
+      {
+        "budget": 3,
+        "delta": 0.1,
+        "lower": 0.6444413713814412,
+        "upper": 0.6444413713814433,
+        "weight_left": 0.9485824339698647,
+        "evaluated_coverage": 0.6445880407632939,
+        "evaluated_risk": 0.33967524014512024,
+        "evaluated_cost": 2.9999999999999996
+      },
+      {
+        "budget": 4,
+        "delta": 0.1,
+        "lower": 0.7512699207439378,
+        "upper": 0.751269920743938,
+        "weight_left": 0.0037716782681942794,
+        "evaluated_coverage": 0.7513442378323815,
+        "evaluated_risk": 0.3395972398777967,
+        "evaluated_cost": 3.777555187952362
+      }
+    ]
+  },
+  "impossible": {
+    "true": [
+      {
+        "budget": 0,
+        "delta": 0.1,
+        "lower": 0.0,
+        "upper": 0.0,
+        "weight_left": -0.0,
+        "evaluated_coverage": 0.0,
+        "evaluated_risk": null,
+        "evaluated_cost": 0.0
+      },
+      {
+        "budget": 1,
+        "delta": 0.1,
+        "lower": 0.0,
+        "upper": 0.0,
+        "weight_left": -0.0,
+        "evaluated_coverage": 0.0,
+        "evaluated_risk": null,
+        "evaluated_cost": 0.9999999999999999
+      },
+      {
+        "budget": 2,
+        "delta": 0.1,
+        "lower": 0.0,
+        "upper": 0.0,
+        "weight_left": -0.0,
+        "evaluated_coverage": 0.0,
+        "evaluated_risk": null,
+        "evaluated_cost": 1.9999999999999998
+      },
+      {
+        "budget": 3,
+        "delta": 0.1,
+        "lower": 0.0,
+        "upper": 0.0,
+        "weight_left": -0.0,
+        "evaluated_coverage": 0.0,
+        "evaluated_risk": null,
+        "evaluated_cost": 2.9999999999999996
+      },
+      {
+        "budget": 4,
+        "delta": 0.1,
+        "lower": 0.0,
+        "upper": 0.0,
+        "weight_left": -0.0,
+        "evaluated_coverage": 0.0,
+        "evaluated_risk": null,
+        "evaluated_cost": 2.9999999999999996
+      }
+    ],
+    "fitted": [
+      {
+        "budget": 0,
+        "delta": 0.1,
+        "lower": 0.1474445922414523,
+        "upper": 0.14744459224146245,
+        "weight_left": 0.8729078069058902,
+        "evaluated_coverage": 0.1474445922414522,
+        "evaluated_risk": 0.5,
+        "evaluated_cost": 0.0
+      },
+      {
+        "budget": 1,
+        "delta": 0.1,
+        "lower": 0.4370702426476991,
+        "upper": 0.4370702426477084,
+        "weight_left": 0.6151998936062684,
+        "evaluated_coverage": 0.4372260149974285,
+        "evaluated_risk": 0.5,
+        "evaluated_cost": 0.9999999999999998
+      },
+      {
+        "budget": 2,
+        "delta": 0.1,
+        "lower": 0.5592780976623263,
+        "upper": 0.559278097662339,
+        "weight_left": 0.6261213213149982,
+        "evaluated_coverage": 0.5594521605066451,
+        "evaluated_risk": 0.5,
+        "evaluated_cost": 1.9999999999999996
+      },
+      {
+        "budget": 3,
+        "delta": 0.1,
+        "lower": 0.6444413713814412,
+        "upper": 0.6444413713814433,
+        "weight_left": 0.9485824339698647,
+        "evaluated_coverage": 0.6445880407632939,
+        "evaluated_risk": 0.5,
+        "evaluated_cost": 2.9999999999999996
+      },
+      {
+        "budget": 4,
+        "delta": 0.1,
+        "lower": 0.7512699207439378,
+        "upper": 0.751269920743938,
+        "weight_left": 0.0037716782681942794,
+        "evaluated_coverage": 0.7513442378323815,
+        "evaluated_risk": 0.5,
+        "evaluated_cost": 3.777555187952362
+      }
+    ]
+  },
+  "seconds": 5.8887036989999615
+}

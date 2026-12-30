@@ -1,0 +1,44 @@
+{
+  "method_order": [
+    "passive",
+    "random",
+    "epig",
+    "ec2",
+    "forced",
+    "certificate",
+    "rank",
+    "oracle_forced",
+    "oracle_certificate"
+  ],
+  "thresholds": [
+    0.5,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "learned": {
+    "slope": 0.7980928001034474,
+    "intercept": 0.194790720569249,
+    "common": 0.05022780111871977,
+    "local": 0.030876884607213828,
+    "omitted": 0.0
+  },
+  "training_seconds": 0.33756280400001515,
+  "action_labels": 19990,
+  "cutoffs": {
+    "passive": 0.9,
+    "random": 0.8,
+    "epig": 0.7,
+    "ec2": 0.8,
+    "forced": 0.8,
+    "certificate": 0.7,
+    "rank": 0.7,
+    "oracle_forced": 0.8,
+    "oracle_certificate": 0.7
+  },
+  "distinct_truth_tables": 448,
+  "wall_seconds": 2.169746812000028,
+  "cpu_seconds": 2.168968125
+}

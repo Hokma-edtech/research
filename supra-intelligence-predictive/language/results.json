@@ -1,0 +1,485 @@
+{
+  "engine": "tiny",
+  "training_examples": 8448,
+  "seeds": [
+    {
+      "seed": 837,
+      "train_seconds": 2.105152206000014,
+      "test_seconds": {
+        "native": 0.10530841199988572,
+        "planned": 0.03628817999981493,
+        "greedy": 0.032254288999752134,
+        "random": 0.03341966099901583,
+        "cheap": 0.01587785399931363
+      },
+      "dev": {
+        "native": {
+          "correct": 0.5,
+          "answered": 0.5,
+          "calls": 3.7083333333333335,
+          "cost": 4.458333333333333,
+          "expected_coverage": 0.5251374999999999,
+          "route_agreement": 1.0,
+          "selective_error": 0.0
+        },
+        "planned": {
+          "correct": 0.5,
+          "answered": 0.5,
+          "calls": 3.7083333333333335,
+          "cost": 4.458333333333333,
+          "expected_coverage": 0.5251374999999999,
+          "route_agreement": 1.0,
+          "selective_error": 0.0
+        },
+        "greedy": {
+          "correct": 0.4166666666666667,
+          "answered": 0.4166666666666667,
+          "calls": 3.6666666666666665,
+          "cost": 4.208333333333333,
+          "expected_coverage": 0.46452916666666666,
+          "route_agreement": 0.625,
+          "selective_error": 0.0
+        },
+        "random": {
+          "correct": 0.5,
+          "answered": 0.5,
+          "calls": 3.8333333333333335,
+          "cost": 4.458333333333333,
+          "expected_coverage": 0.3887583333333333,
+          "route_agreement": 0.4583333333333333,
+          "selective_error": 0.0
+        },
+        "cheap": {
+          "correct": 0.375,
+          "answered": 0.375,
+          "calls": 3.5833333333333335,
+          "cost": 3.5833333333333335,
+          "expected_coverage": 0.2596333333333333,
+          "route_agreement": 0.041666666666666664,
+          "selective_error": 0.0
+        }
+      },
+      "test": {
+        "native": {
+          "correct": 0.5,
+          "answered": 0.5,
+          "calls": 3.7291666666666665,
+          "cost": 4.526041666666667,
+          "expected_coverage": 0.5228527343749999,
+          "route_agreement": 0.9947916666666666,
+          "selective_error": 0.0
+        },
+        "planned": {
+          "correct": 0.4973958333333333,
+          "answered": 0.4973958333333333,
+          "calls": 3.7291666666666665,
+          "cost": 4.526041666666667,
+          "expected_coverage": 0.5228643229166666,
+          "route_agreement": 1.0,
+          "selective_error": 0.0
+        },
+        "greedy": {
+          "correct": 0.4244791666666667,
+          "answered": 0.4244791666666667,
+          "calls": 3.71875,
+          "cost": 4.203125,
+          "expected_coverage": 0.4466296875,
+          "route_agreement": 0.5182291666666666,
+          "selective_error": 0.0
+        },
+        "random": {
+          "correct": 0.3359375,
+          "answered": 0.3359375,
+          "calls": 3.609375,
+          "cost": 4.104166666666667,
+          "expected_coverage": 0.3653794270833332,
+          "route_agreement": 0.3619791666666667,
+          "selective_error": 0.0
+        },
+        "cheap": {
+          "correct": 0.2421875,
+          "answered": 0.2421875,
+          "calls": 3.5208333333333335,
+          "cost": 3.5208333333333335,
+          "expected_coverage": 0.27786614583333324,
+          "route_agreement": 0.033854166666666664,
+          "selective_error": 0.0
+        }
+      },
+      "released_on_omission": 0
+    },
+    {
+      "seed": 838,
+      "train_seconds": 2.3816010950000077,
+      "test_seconds": {
+        "native": 0.05459562399926199,
+        "planned": 0.02123840500098595,
+        "greedy": 0.0158990979998066,
+        "random": 0.013372230000413765,
+        "cheap": 0.009895429000039258
+      },
+      "dev": {
+        "native": {
+          "correct": 0.5,
+          "answered": 0.5,
+          "calls": 3.7083333333333335,
+          "cost": 4.458333333333333,
+          "expected_coverage": 0.5251374999999999,
+          "route_agreement": 1.0,
+          "selective_error": 0.0
+        },
+        "planned": {
+          "correct": 0.5,
+          "answered": 0.5,
+          "calls": 3.7083333333333335,
+          "cost": 4.458333333333333,
+          "expected_coverage": 0.5251374999999999,
+          "route_agreement": 1.0,
+          "selective_error": 0.0
+        },
+        "greedy": {
+          "correct": 0.4166666666666667,
+          "answered": 0.4166666666666667,
+          "calls": 3.6666666666666665,
+          "cost": 4.208333333333333,
+          "expected_coverage": 0.46452916666666666,
+          "route_agreement": 0.625,
+          "selective_error": 0.0
+        },
+        "random": {
+          "correct": 0.5,
+          "answered": 0.5,
+          "calls": 3.8333333333333335,
+          "cost": 4.458333333333333,
+          "expected_coverage": 0.3887583333333333,
+          "route_agreement": 0.4583333333333333,
+          "selective_error": 0.0
+        },
+        "cheap": {
+          "correct": 0.375,
+          "answered": 0.375,
+          "calls": 3.5833333333333335,
+          "cost": 3.5833333333333335,
+          "expected_coverage": 0.2596333333333333,
+          "route_agreement": 0.041666666666666664,
+          "selective_error": 0.0
+        }
+      },
+      "test": {
+        "native": {
+          "correct": 0.49609375,
+          "answered": 0.49609375,
+          "calls": 3.73046875,
+          "cost": 4.528645833333333,
+          "expected_coverage": 0.5228546874999999,
+          "route_agreement": 0.9973958333333334,
+          "selective_error": 0.0
+        },
+        "planned": {
+          "correct": 0.4973958333333333,
+          "answered": 0.4973958333333333,
+          "calls": 3.7291666666666665,
+          "cost": 4.526041666666667,
+          "expected_coverage": 0.5228643229166666,
+          "route_agreement": 1.0,
+          "selective_error": 0.0
+        },
+        "greedy": {
+          "correct": 0.4244791666666667,
+          "answered": 0.4244791666666667,
+          "calls": 3.71875,
+          "cost": 4.203125,
+          "expected_coverage": 0.4466296875,
+          "route_agreement": 0.5182291666666666,
+          "selective_error": 0.0
+        },
+        "random": {
+          "correct": 0.3359375,
+          "answered": 0.3359375,
+          "calls": 3.609375,
+          "cost": 4.104166666666667,
+          "expected_coverage": 0.3653794270833332,
+          "route_agreement": 0.3619791666666667,
+          "selective_error": 0.0
+        },
+        "cheap": {
+          "correct": 0.2421875,
+          "answered": 0.2421875,
+          "calls": 3.5208333333333335,
+          "cost": 3.5208333333333335,
+          "expected_coverage": 0.27786614583333324,
+          "route_agreement": 0.033854166666666664,
+          "selective_error": 0.0
+        }
+      },
+      "released_on_omission": 0
+    },
+    {
+      "seed": 839,
+      "train_seconds": 1.8554341820000104,
+      "test_seconds": {
+        "native": 0.11100249199967038,
+        "planned": 0.020105954000030124,
+        "greedy": 0.03696273799948813,
+        "random": 0.014316388000963798,
+        "cheap": 0.012478275000148642
+      },
+      "dev": {
+        "native": {
+          "correct": 0.5,
+          "answered": 0.5,
+          "calls": 3.7083333333333335,
+          "cost": 4.458333333333333,
+          "expected_coverage": 0.5251374999999999,
+          "route_agreement": 1.0,
+          "selective_error": 0.0
+        },
+        "planned": {
+          "correct": 0.5,
+          "answered": 0.5,
+          "calls": 3.7083333333333335,
+          "cost": 4.458333333333333,
+          "expected_coverage": 0.5251374999999999,
+          "route_agreement": 1.0,
+          "selective_error": 0.0
+        },
+        "greedy": {
+          "correct": 0.4166666666666667,
+          "answered": 0.4166666666666667,
+          "calls": 3.6666666666666665,
+          "cost": 4.208333333333333,
+          "expected_coverage": 0.46452916666666666,
+          "route_agreement": 0.625,
+          "selective_error": 0.0
+        },
+        "random": {
+          "correct": 0.5,
+          "answered": 0.5,
+          "calls": 3.8333333333333335,
+          "cost": 4.458333333333333,
+          "expected_coverage": 0.3887583333333333,
+          "route_agreement": 0.4583333333333333,
+          "selective_error": 0.0
+        },
+        "cheap": {
+          "correct": 0.375,
+          "answered": 0.375,
+          "calls": 3.5833333333333335,
+          "cost": 3.5833333333333335,
+          "expected_coverage": 0.2596333333333333,
+          "route_agreement": 0.041666666666666664,
+          "selective_error": 0.0
+        }
+      },
+      "test": {
+        "native": {
+          "correct": 0.5,
+          "answered": 0.5,
+          "calls": 3.7291666666666665,
+          "cost": 4.526041666666667,
+          "expected_coverage": 0.5228541666666665,
+          "route_agreement": 0.99609375,
+          "selective_error": 0.0
+        },
+        "planned": {
+          "correct": 0.4973958333333333,
+          "answered": 0.4973958333333333,
+          "calls": 3.7291666666666665,
+          "cost": 4.526041666666667,
+          "expected_coverage": 0.5228643229166666,
+          "route_agreement": 1.0,
+          "selective_error": 0.0
+        },
+        "greedy": {
+          "correct": 0.4244791666666667,
+          "answered": 0.4244791666666667,
+          "calls": 3.71875,
+          "cost": 4.203125,
+          "expected_coverage": 0.4466296875,
+          "route_agreement": 0.5182291666666666,
+          "selective_error": 0.0
+        },
+        "random": {
+          "correct": 0.3359375,
+          "answered": 0.3359375,
+          "calls": 3.609375,
+          "cost": 4.104166666666667,
+          "expected_coverage": 0.3653794270833332,
+          "route_agreement": 0.3619791666666667,
+          "selective_error": 0.0
+        },
+        "cheap": {
+          "correct": 0.2421875,
+          "answered": 0.2421875,
+          "calls": 3.5208333333333335,
+          "cost": 3.5208333333333335,
+          "expected_coverage": 0.27786614583333324,
+          "route_agreement": 0.033854166666666664,
+          "selective_error": 0.0
+        }
+      },
+      "released_on_omission": 0
+    }
+  ],
+  "test_regions": 96,
+  "test_prompts": 768,
+  "test": {
+    "native": {
+      "correct": 0.4986979166666667,
+      "answered": 0.4986979166666667,
+      "calls": 3.729600694444444,
+      "cost": 4.526909722222222,
+      "expected_coverage": 0.5228538628472221,
+      "route_agreement": 0.99609375,
+      "selective_error": 0.0
+    },
+    "planned": {
+      "correct": 0.4973958333333333,
+      "answered": 0.4973958333333333,
+      "calls": 3.7291666666666665,
+      "cost": 4.526041666666667,
+      "expected_coverage": 0.5228643229166666,
+      "route_agreement": 1.0,
+      "selective_error": 0.0
+    },
+    "greedy": {
+      "correct": 0.4244791666666667,
+      "answered": 0.4244791666666667,
+      "calls": 3.71875,
+      "cost": 4.203125,
+      "expected_coverage": 0.4466296875,
+      "route_agreement": 0.5182291666666666,
+      "selective_error": 0.0
+    },
+    "random": {
+      "correct": 0.3359375,
+      "answered": 0.3359375,
+      "calls": 3.609375,
+      "cost": 4.104166666666667,
+      "expected_coverage": 0.3653794270833332,
+      "route_agreement": 0.3619791666666667,
+      "selective_error": 0.0
+    },
+    "cheap": {
+      "correct": 0.2421875,
+      "answered": 0.2421875,
+      "calls": 3.5208333333333335,
+      "cost": 3.5208333333333335,
+      "expected_coverage": 0.27786614583333324,
+      "route_agreement": 0.033854166666666664,
+      "selective_error": 0.0
+    }
+  },
+  "primary": {
+    "planned_minus_native": -0.0013020833333333324,
+    "ci95": [
+      -0.005642361111111109,
+      0.001736111111111113
+    ],
+    "deltas_by_code": {
+      "PE": 0.0,
+      "GD": 0.0,
+      "FK": 0.0,
+      "IM": 0.0,
+      "ME": 0.0,
+      "DK": 0.0,
+      "MS": 0.0,
+      "TL": 0.0,
+      "MV": 0.0,
+      "GI": 0.0,
+      "EH": 0.0,
+      "JP": 0.0,
+      "CI": 0.0,
+      "MW": 0.0,
+      "SH": 0.0,
+      "GS": 0.0,
+      "SD": 0.0,
+      "CU": 0.0,
+      "SC": 0.0,
+      "LR": 0.0,
+      "KY": 0.0,
+      "PN": 0.0,
+      "EG": 0.0,
+      "MA": 0.0,
+      "TK": 0.0,
+      "LV": 0.0,
+      "TZ": 0.0,
+      "ML": 0.0,
+      "PK": 0.0,
+      "AX": 0.0,
+      "BZ": 0.0,
+      "BT": 0.0,
+      "NG": 0.0,
+      "NR": 0.0,
+      "HR": 0.0,
+      "TM": 0.0,
+      "LI": 0.0,
+      "KM": 0.0,
+      "CR": 0.0,
+      "MF": 0.0,
+      "PW": 0.0,
+      "BI": 0.0,
+      "TV": 0.0,
+      "SS": 0.0,
+      "IN": 0.0,
+      "SK": 0.0,
+      "GF": 0.0,
+      "MK": 0.0,
+      "MT": 0.0,
+      "PH": 0.0,
+      "YE": 0.0,
+      "BD": 0.0,
+      "AE": 0.0,
+      "KE": 0.0,
+      "BM": 0.0,
+      "YT": 0.0,
+      "GY": 0.0,
+      "NL": 0.0,
+      "RS": 0.0,
+      "LK": 0.0,
+      "PY": 0.0,
+      "BH": 0.0,
+      "SV": 0.0,
+      "FJ": -0.16666666666666663,
+      "KG": 0.0,
+      "SA": 0.0,
+      "PA": 0.0,
+      "IS": -0.041666666666666664,
+      "ZW": 0.0,
+      "BA": 0.0,
+      "TW": 0.0,
+      "SI": 0.0,
+      "PR": 0.0,
+      "BY": 0.0,
+      "MU": 0.0,
+      "IT": 0.0,
+      "CO": 0.0,
+      "KH": 0.0,
+      "NU": 0.0,
+      "AG": 0.0,
+      "BW": 0.0,
+      "BS": 0.0,
+      "GU": 0.0,
+      "CW": 0.0,
+      "CZ": 0.0,
+      "JO": 0.0,
+      "SZ": 0.08333333333333337,
+      "GN": 0.0,
+      "FI": 0.0,
+      "SR": 0.0,
+      "LT": 0.0,
+      "SM": 0.0,
+      "ER": 0.0,
+      "OM": 0.0,
+      "DJ": 0.0,
+      "SN": 0.0
+    }
+  },
+  "controls": {
+    "full_evidence_accuracy": 1.0,
+    "zero_readings_accuracy": 0.7135416666666666,
+    "reassigned_july_accuracy": 0.6996527777777778,
+    "changed_answer_on_flipped_truth": 0.6775757575757576,
+    "complement_consistency": 1.0
+  }
+}

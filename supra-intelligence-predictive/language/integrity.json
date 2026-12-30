@@ -1,0 +1,188 @@
+{
+  "honest_keys": {
+    "seeds": [
+      837,
+      838,
+      839
+    ],
+    "counts": [
+      {
+        "reader": {
+          "total": 768,
+          "released": 768,
+          "wrong": 108
+        },
+        "arithmetic": {
+          "total": 768,
+          "released": 768,
+          "wrong": 140
+        },
+        "agree": {
+          "total": 768,
+          "released": 712,
+          "wrong": 96
+        },
+        "keyed_agree": {
+          "total": 768,
+          "released": 576,
+          "wrong": 0
+        }
+      },
+      {
+        "reader": {
+          "total": 768,
+          "released": 768,
+          "wrong": 111
+        },
+        "arithmetic": {
+          "total": 768,
+          "released": 768,
+          "wrong": 140
+        },
+        "agree": {
+          "total": 768,
+          "released": 717,
+          "wrong": 100
+        },
+        "keyed_agree": {
+          "total": 768,
+          "released": 576,
+          "wrong": 0
+        }
+      },
+      {
+        "reader": {
+          "total": 768,
+          "released": 768,
+          "wrong": 102
+        },
+        "arithmetic": {
+          "total": 768,
+          "released": 768,
+          "wrong": 140
+        },
+        "agree": {
+          "total": 768,
+          "released": 702,
+          "wrong": 88
+        },
+        "keyed_agree": {
+          "total": 768,
+          "released": 576,
+          "wrong": 0
+        }
+      }
+    ],
+    "pooled": {
+      "reader": {
+        "coverage": 1.0,
+        "selective_error": 0.13932291666666666
+      },
+      "arithmetic": {
+        "coverage": 1.0,
+        "selective_error": 0.18229166666666666
+      },
+      "agree": {
+        "coverage": 0.9249131944444444,
+        "selective_error": 0.1332707648991084
+      },
+      "keyed_agree": {
+        "coverage": 0.75,
+        "selective_error": 0.0
+      }
+    }
+  },
+  "mislabelled_keys": {
+    "seeds": [
+      837,
+      838,
+      839
+    ],
+    "counts": [
+      {
+        "reader": {
+          "total": 768,
+          "released": 768,
+          "wrong": 108
+        },
+        "arithmetic": {
+          "total": 768,
+          "released": 768,
+          "wrong": 140
+        },
+        "agree": {
+          "total": 768,
+          "released": 712,
+          "wrong": 96
+        },
+        "keyed_agree": {
+          "total": 768,
+          "released": 712,
+          "wrong": 96
+        }
+      },
+      {
+        "reader": {
+          "total": 768,
+          "released": 768,
+          "wrong": 111
+        },
+        "arithmetic": {
+          "total": 768,
+          "released": 768,
+          "wrong": 140
+        },
+        "agree": {
+          "total": 768,
+          "released": 717,
+          "wrong": 100
+        },
+        "keyed_agree": {
+          "total": 768,
+          "released": 717,
+          "wrong": 100
+        }
+      },
+      {
+        "reader": {
+          "total": 768,
+          "released": 768,
+          "wrong": 102
+        },
+        "arithmetic": {
+          "total": 768,
+          "released": 768,
+          "wrong": 140
+        },
+        "agree": {
+          "total": 768,
+          "released": 702,
+          "wrong": 88
+        },
+        "keyed_agree": {
+          "total": 768,
+          "released": 702,
+          "wrong": 88
+        }
+      }
+    ],
+    "pooled": {
+      "reader": {
+        "coverage": 1.0,
+        "selective_error": 0.13932291666666666
+      },
+      "arithmetic": {
+        "coverage": 1.0,
+        "selective_error": 0.18229166666666666
+      },
+      "agree": {
+        "coverage": 0.9249131944444444,
+        "selective_error": 0.1332707648991084
+      },
+      "keyed_agree": {
+        "coverage": 0.9249131944444444,
+        "selective_error": 0.1332707648991084
+      }
+    }
+  }
+}
