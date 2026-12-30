@@ -1,0 +1,942 @@
+[
+  {
+    "case": "subthreshold",
+    "T": 200,
+    "n": 64,
+    "seed": 77000,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.01,
+    "eta": 1.6310221388578336,
+    "D": 16.62645760902739,
+    "best_mean": 0.0,
+    "mean_audits": 51.546875,
+    "frozen": {
+      "mean_regret_rate": 0.028828125000000003,
+      "mc_se": 0.0014688911511877584,
+      "mean_loss": 5.765625
+    },
+    "background": {
+      "mean_regret_rate": 0.017077690714570062,
+      "mc_se": 0.0005473163821335974,
+      "mean_loss": 3.415538142914013
+    },
+    "absolute": {
+      "mean_regret_rate": 0.02823990202924368,
+      "mc_se": 0.0014203977039988487,
+      "mean_loss": 5.647980405848736,
+      "alarms": 2,
+      "mean_frozen_rounds": 195.078125,
+      "mean_excess_over_background": 2.2324422629347236
+    },
+    "relative": {
+      "mean_regret_rate": 0.028828125000000003,
+      "mc_se": 0.0014688911511877584,
+      "mean_loss": 5.765625,
+      "alarms": 0,
+      "mean_frozen_rounds": 200.0,
+      "mean_excess_over_background": 2.350086857085987
+    },
+    "dual": {
+      "mean_regret_rate": 0.028514850474540707,
+      "mc_se": 0.0014213937054579286,
+      "mean_loss": 5.7029700949081406,
+      "alarms": 1,
+      "mean_frozen_rounds": 197.375,
+      "mean_excess_over_background": 2.287431951994128
+    }
+  },
+  {
+    "case": "stable",
+    "T": 200,
+    "n": 64,
+    "seed": 77001,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.01,
+    "eta": 1.6310221388578336,
+    "D": 16.62645760902739,
+    "best_mean": 4.984375,
+    "mean_audits": 50.25,
+    "frozen": {
+      "mean_regret_rate": 0.002578125,
+      "mc_se": 0.0004487939567607835,
+      "mean_loss": 5.5
+    },
+    "background": {
+      "mean_regret_rate": 0.01941820291171803,
+      "mc_se": 0.0009938468828583032,
+      "mean_loss": 8.868015582343606
+    },
+    "absolute": {
+      "mean_regret_rate": 0.0026531593728857748,
+      "mc_se": 0.0004528506723378007,
+      "mean_loss": 5.515006874577155,
+      "alarms": 2,
+      "mean_frozen_rounds": 196.828125,
+      "mean_excess_over_background": -3.3530087077664517
+    },
+    "relative": {
+      "mean_regret_rate": 0.002578125,
+      "mc_se": 0.0004487939567607835,
+      "mean_loss": 5.5,
+      "alarms": 0,
+      "mean_frozen_rounds": 200.0,
+      "mean_excess_over_background": -3.368015582343607
+    },
+    "dual": {
+      "mean_regret_rate": 0.0026531593728857748,
+      "mc_se": 0.0004528506723378007,
+      "mean_loss": 5.515006874577155,
+      "alarms": 2,
+      "mean_frozen_rounds": 196.828125,
+      "mean_excess_over_background": -3.3530087077664517
+    }
+  },
+  {
+    "case": "global",
+    "T": 200,
+    "n": 64,
+    "seed": 77002,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.01,
+    "eta": 1.6310221388578336,
+    "D": 16.62645760902739,
+    "best_mean": 33.0625,
+    "mean_audits": 49.171875,
+    "frozen": {
+      "mean_regret_rate": 0.2870703125,
+      "mc_se": 0.004298709362237646,
+      "mean_loss": 90.4765625
+    },
+    "background": {
+      "mean_regret_rate": 0.05222561812526968,
+      "mc_se": 0.0019379523197213075,
+      "mean_loss": 43.50762362505394
+    },
+    "absolute": {
+      "mean_regret_rate": 0.04326932617852895,
+      "mc_se": 0.0017525651832100806,
+      "mean_loss": 41.716365235705794,
+      "alarms": 64,
+      "mean_frozen_rounds": 67.46875,
+      "mean_excess_over_background": -1.7912583893481449
+    },
+    "relative": {
+      "mean_regret_rate": 0.19433798764309657,
+      "mc_se": 0.006790013201363899,
+      "mean_loss": 71.93009752861931,
+      "alarms": 56,
+      "mean_frozen_rounds": 153.875,
+      "mean_excess_over_background": 28.422473903565383
+    },
+    "dual": {
+      "mean_regret_rate": 0.0443024552473409,
+      "mc_se": 0.0018632126983814522,
+      "mean_loss": 41.92299104946818,
+      "alarms": 64,
+      "mean_frozen_rounds": 70.0625,
+      "mean_excess_over_background": -1.5846325755857544
+    }
+  },
+  {
+    "case": "single",
+    "T": 200,
+    "n": 64,
+    "seed": 77003,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.01,
+    "eta": 1.6310221388578336,
+    "D": 16.62645760902739,
+    "best_mean": 5.3515625,
+    "mean_audits": 50.234375,
+    "frozen": {
+      "mean_regret_rate": 0.5418359375,
+      "mc_se": 0.0021240384930078997,
+      "mean_loss": 113.71875
+    },
+    "background": {
+      "mean_regret_rate": 0.13228880857093872,
+      "mc_se": 0.004020276495520441,
+      "mean_loss": 31.809324214187747
+    },
+    "absolute": {
+      "mean_regret_rate": 0.12173012077977031,
+      "mc_se": 0.004029470312402112,
+      "mean_loss": 29.697586655954062,
+      "alarms": 64,
+      "mean_frozen_rounds": 63.3125,
+      "mean_excess_over_background": -2.111737558233683
+    },
+    "relative": {
+      "mean_regret_rate": 0.26545095462531465,
+      "mc_se": 0.007368732992007599,
+      "mean_loss": 58.44175342506293,
+      "alarms": 64,
+      "mean_frozen_rounds": 118.765625,
+      "mean_excess_over_background": 26.632429210875177
+    },
+    "dual": {
+      "mean_regret_rate": 0.12232825653211507,
+      "mc_se": 0.0041491517531498275,
+      "mean_loss": 29.817213806423013,
+      "alarms": 64,
+      "mean_frozen_rounds": 65.03125,
+      "mean_excess_over_background": -1.992110407764734
+    }
+  },
+  {
+    "case": "return",
+    "T": 200,
+    "n": 64,
+    "seed": 77004,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.01,
+    "eta": 1.6310221388578336,
+    "D": 16.62645760902739,
+    "best_mean": 28.375,
+    "mean_audits": 49.421875,
+    "frozen": {
+      "mean_regret_rate": 0.101171875,
+      "mc_se": 0.003385917430912682,
+      "mean_loss": 48.609375
+    },
+    "background": {
+      "mean_regret_rate": 0.05146354561998921,
+      "mc_se": 0.0022003087798531866,
+      "mean_loss": 38.66770912399784
+    },
+    "absolute": {
+      "mean_regret_rate": 0.043915370720533475,
+      "mc_se": 0.0025038292089332344,
+      "mean_loss": 37.15807414410669,
+      "alarms": 64,
+      "mean_frozen_rounds": 68.171875,
+      "mean_excess_over_background": -1.509634979891147
+    },
+    "relative": {
+      "mean_regret_rate": 0.10358753219603181,
+      "mc_se": 0.0038089910259525408,
+      "mean_loss": 49.09250643920637,
+      "alarms": 7,
+      "mean_frozen_rounds": 190.890625,
+      "mean_excess_over_background": 10.424797315208522
+    },
+    "dual": {
+      "mean_regret_rate": 0.045290931314063684,
+      "mc_se": 0.00258416397110018,
+      "mean_loss": 37.43318626281274,
+      "alarms": 64,
+      "mean_frozen_rounds": 70.34375,
+      "mean_excess_over_background": -1.2345228611851042
+    }
+  },
+  {
+    "case": "subthreshold",
+    "T": 800,
+    "n": 64,
+    "seed": 77010,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.0025,
+    "eta": 0.8488282789723066,
+    "D": 18.0127361795772,
+    "best_mean": 0.0,
+    "mean_audits": 199.28125,
+    "frozen": {
+      "mean_regret_rate": 0.029892578125,
+      "mc_se": 0.000723505163855339,
+      "mean_loss": 23.9140625
+    },
+    "background": {
+      "mean_regret_rate": 0.00982612482782759,
+      "mc_se": 0.00023018695656576966,
+      "mean_loss": 7.860899862262072
+    },
+    "absolute": {
+      "mean_regret_rate": 0.02939153380364113,
+      "mc_se": 0.0008069363811923792,
+      "mean_loss": 23.513227042912902,
+      "alarms": 2,
+      "mean_frozen_rounds": 780.84375,
+      "mean_excess_over_background": 15.652327180650829
+    },
+    "relative": {
+      "mean_regret_rate": 0.02882396437821884,
+      "mc_se": 0.0006555394692090014,
+      "mean_loss": 23.05917150257507,
+      "alarms": 15,
+      "mean_frozen_rounds": 759.234375,
+      "mean_excess_over_background": 15.198271640313
+    },
+    "dual": {
+      "mean_regret_rate": 0.02934461186266374,
+      "mc_se": 0.0006779516346237074,
+      "mean_loss": 23.47568949013099,
+      "alarms": 8,
+      "mean_frozen_rounds": 778.484375,
+      "mean_excess_over_background": 15.614789627868916
+    }
+  },
+  {
+    "case": "stable",
+    "T": 800,
+    "n": 64,
+    "seed": 77011,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.0025,
+    "eta": 0.8488282789723066,
+    "D": 18.0127361795772,
+    "best_mean": 21.1484375,
+    "mean_audits": 199.84375,
+    "frozen": {
+      "mean_regret_rate": 0.0008203125000000001,
+      "mc_se": 0.00012595354923534375,
+      "mean_loss": 21.8046875
+    },
+    "background": {
+      "mean_regret_rate": 0.008206575554268354,
+      "mc_se": 0.00020555316297652854,
+      "mean_loss": 27.713697943414687
+    },
+    "absolute": {
+      "mean_regret_rate": 0.0008203125000000001,
+      "mc_se": 0.00012595354923534375,
+      "mean_loss": 21.8046875,
+      "alarms": 0,
+      "mean_frozen_rounds": 800.0,
+      "mean_excess_over_background": -5.909010443414684
+    },
+    "relative": {
+      "mean_regret_rate": 0.0008203125000000001,
+      "mc_se": 0.00012595354923534375,
+      "mean_loss": 21.8046875,
+      "alarms": 0,
+      "mean_frozen_rounds": 800.0,
+      "mean_excess_over_background": -5.909010443414684
+    },
+    "dual": {
+      "mean_regret_rate": 0.0008203125000000001,
+      "mc_se": 0.00012595354923534375,
+      "mean_loss": 21.8046875,
+      "alarms": 0,
+      "mean_frozen_rounds": 800.0,
+      "mean_excess_over_background": -5.909010443414684
+    }
+  },
+  {
+    "case": "global",
+    "T": 800,
+    "n": 64,
+    "seed": 77012,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.0025,
+    "eta": 0.8488282789723066,
+    "D": 18.0127361795772,
+    "best_mean": 110.484375,
+    "mean_audits": 202.046875,
+    "frozen": {
+      "mean_regret_rate": 0.315654296875,
+      "mc_se": 0.001788873753619504,
+      "mean_loss": 363.0078125
+    },
+    "background": {
+      "mean_regret_rate": 0.019734305307201175,
+      "mc_se": 0.0005712825629375663,
+      "mean_loss": 126.27181924576095
+    },
+    "absolute": {
+      "mean_regret_rate": 0.016682044862705407,
+      "mc_se": 0.0005238180106865607,
+      "mean_loss": 123.83001089016433,
+      "alarms": 64,
+      "mean_frozen_rounds": 218.265625,
+      "mean_excess_over_background": -2.441808355596616
+    },
+    "relative": {
+      "mean_regret_rate": 0.05869783263323851,
+      "mc_se": 0.0024678158725830166,
+      "mean_loss": 157.44264110659083,
+      "alarms": 64,
+      "mean_frozen_rounds": 317.21875,
+      "mean_excess_over_background": 31.170821860829864
+    },
+    "dual": {
+      "mean_regret_rate": 0.01688452752634299,
+      "mc_se": 0.0005339622958291592,
+      "mean_loss": 123.99199702107438,
+      "alarms": 64,
+      "mean_frozen_rounds": 220.75,
+      "mean_excess_over_background": -2.279822224686553
+    }
+  },
+  {
+    "case": "single",
+    "T": 800,
+    "n": 64,
+    "seed": 77013,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.0025,
+    "eta": 0.8488282789723066,
+    "D": 18.0127361795772,
+    "best_mean": 21.875,
+    "mean_audits": 198.09375,
+    "frozen": {
+      "mean_regret_rate": 0.542099609375,
+      "mc_se": 0.0010982905317228299,
+      "mean_loss": 455.5546875
+    },
+    "background": {
+      "mean_regret_rate": 0.06744019215136447,
+      "mc_se": 0.0013912266721463555,
+      "mean_loss": 75.82715372109158
+    },
+    "absolute": {
+      "mean_regret_rate": 0.0631841219166631,
+      "mc_se": 0.0013889735942808773,
+      "mean_loss": 72.4222975333305,
+      "alarms": 64,
+      "mean_frozen_rounds": 212.21875,
+      "mean_excess_over_background": -3.4048561877610917
+    },
+    "relative": {
+      "mean_regret_rate": 0.10343853280025417,
+      "mc_se": 0.0022872707749954004,
+      "mean_loss": 104.62582624020334,
+      "alarms": 64,
+      "mean_frozen_rounds": 303.53125,
+      "mean_excess_over_background": 28.798672519111747
+    },
+    "dual": {
+      "mean_regret_rate": 0.06322614455258058,
+      "mc_se": 0.0013937871106214166,
+      "mean_loss": 72.45591564206447,
+      "alarms": 64,
+      "mean_frozen_rounds": 214.3125,
+      "mean_excess_over_background": -3.371238079027118
+    }
+  },
+  {
+    "case": "return",
+    "T": 800,
+    "n": 64,
+    "seed": 77014,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.0025,
+    "eta": 0.8488282789723066,
+    "D": 18.0127361795772,
+    "best_mean": 76.2265625,
+    "mean_audits": 202.09375,
+    "frozen": {
+      "mean_regret_rate": 0.140849609375,
+      "mc_se": 0.0015197122103184754,
+      "mean_loss": 188.90625
+    },
+    "background": {
+      "mean_regret_rate": 0.021676933999572726,
+      "mc_se": 0.000659787830846034,
+      "mean_loss": 93.56810969965818
+    },
+    "absolute": {
+      "mean_regret_rate": 0.018444121235481017,
+      "mc_se": 0.0007499893660870957,
+      "mean_loss": 90.98185948838481,
+      "alarms": 64,
+      "mean_frozen_rounds": 219.625,
+      "mean_excess_over_background": -2.5862502112733674
+    },
+    "relative": {
+      "mean_regret_rate": 0.056489912653712664,
+      "mc_se": 0.0016366243817921564,
+      "mean_loss": 121.41849262297012,
+      "alarms": 64,
+      "mean_frozen_rounds": 311.578125,
+      "mean_excess_over_background": 27.85038292331195
+    },
+    "dual": {
+      "mean_regret_rate": 0.01870460405041098,
+      "mc_se": 0.0007405214691705159,
+      "mean_loss": 91.19024574032878,
+      "alarms": 64,
+      "mean_frozen_rounds": 221.546875,
+      "mean_excess_over_background": -2.3778639593293973
+    }
+  },
+  {
+    "case": "subthreshold",
+    "T": 3200,
+    "n": 64,
+    "seed": 77020,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.000625,
+    "eta": 0.4404432944382882,
+    "D": 19.399029561565264,
+    "best_mean": 0.0,
+    "mean_audits": 795.0625,
+    "frozen": {
+      "mean_regret_rate": 0.02998291015625,
+      "mc_se": 0.0003169083361471706,
+      "mean_loss": 95.9453125
+    },
+    "background": {
+      "mean_regret_rate": 0.00547562622303331,
+      "mc_se": 9.64113520283903e-05,
+      "mean_loss": 17.52200391370659
+    },
+    "absolute": {
+      "mean_regret_rate": 0.02998291015625,
+      "mc_se": 0.0003169083361471706,
+      "mean_loss": 95.9453125,
+      "alarms": 0,
+      "mean_frozen_rounds": 3200.0,
+      "mean_excess_over_background": 78.4233085862934
+    },
+    "relative": {
+      "mean_regret_rate": 0.013773260676565018,
+      "mc_se": 0.0003684422693060816,
+      "mean_loss": 44.074434165008064,
+      "alarms": 64,
+      "mean_frozen_rounds": 1295.609375,
+      "mean_excess_over_background": 26.55243025130147
+    },
+    "dual": {
+      "mean_regret_rate": 0.014953703902779211,
+      "mc_se": 0.0003730620236560857,
+      "mean_loss": 47.851852488893485,
+      "alarms": 64,
+      "mean_frozen_rounds": 1436.90625,
+      "mean_excess_over_background": 30.329848575186887
+    }
+  },
+  {
+    "case": "stable",
+    "T": 3200,
+    "n": 64,
+    "seed": 77021,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.000625,
+    "eta": 0.4404432944382882,
+    "D": 19.399029561565264,
+    "best_mean": 87.4140625,
+    "mean_audits": 800.28125,
+    "frozen": {
+      "mean_regret_rate": 0.00019775390625,
+      "mc_se": 3.2874553706169474e-05,
+      "mean_loss": 88.046875
+    },
+    "background": {
+      "mean_regret_rate": 0.0042168251582148245,
+      "mc_se": 0.00011242156252323918,
+      "mean_loss": 100.90790300628744
+    },
+    "absolute": {
+      "mean_regret_rate": 0.00019775390625,
+      "mc_se": 3.2874553706169474e-05,
+      "mean_loss": 88.046875,
+      "alarms": 0,
+      "mean_frozen_rounds": 3200.0,
+      "mean_excess_over_background": -12.861028006287437
+    },
+    "relative": {
+      "mean_regret_rate": 0.00019775390625,
+      "mc_se": 3.2874553706169474e-05,
+      "mean_loss": 88.046875,
+      "alarms": 0,
+      "mean_frozen_rounds": 3200.0,
+      "mean_excess_over_background": -12.861028006287437
+    },
+    "dual": {
+      "mean_regret_rate": 0.00019775390625,
+      "mc_se": 3.2874553706169474e-05,
+      "mean_loss": 88.046875,
+      "alarms": 0,
+      "mean_frozen_rounds": 3200.0,
+      "mean_excess_over_background": -12.861028006287437
+    }
+  },
+  {
+    "case": "global",
+    "T": 3200,
+    "n": 64,
+    "seed": 77022,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.000625,
+    "eta": 0.4404432944382882,
+    "D": 19.399029561565264,
+    "best_mean": 405.8828125,
+    "mean_audits": 802.078125,
+    "frozen": {
+      "mean_regret_rate": 0.32387451171875004,
+      "mc_se": 0.0009821897622119546,
+      "mean_loss": 1442.28125
+    },
+    "background": {
+      "mean_regret_rate": 0.009192149651627662,
+      "mc_se": 0.00029129550333351653,
+      "mean_loss": 435.2976913852085
+    },
+    "absolute": {
+      "mean_regret_rate": 0.007484404689162746,
+      "mc_se": 0.0002691558795733473,
+      "mean_loss": 429.8329075053208,
+      "alarms": 64,
+      "mean_frozen_rounds": 820.453125,
+      "mean_excess_over_background": -5.464783879887735
+    },
+    "relative": {
+      "mean_regret_rate": 0.019966830140375525,
+      "mc_se": 0.0007984712723781203,
+      "mean_loss": 469.7766689492017,
+      "alarms": 64,
+      "mean_frozen_rounds": 947.0625,
+      "mean_excess_over_background": 34.478977563993155
+    },
+    "dual": {
+      "mean_regret_rate": 0.00752997714440495,
+      "mc_se": 0.00026607224228421755,
+      "mean_loss": 429.97873936209584,
+      "alarms": 64,
+      "mean_frozen_rounds": 822.03125,
+      "mean_excess_over_background": -5.318952023112685
+    }
+  },
+  {
+    "case": "single",
+    "T": 3200,
+    "n": 64,
+    "seed": 77023,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.000625,
+    "eta": 0.4404432944382882,
+    "D": 19.399029561565264,
+    "best_mean": 89.6171875,
+    "mean_audits": 797.140625,
+    "frozen": {
+      "mean_regret_rate": 0.5403564453125,
+      "mc_se": 0.000627228834751915,
+      "mean_loss": 1818.7578125
+    },
+    "background": {
+      "mean_regret_rate": 0.03293651996378309,
+      "mc_se": 0.0005467081053246505,
+      "mean_loss": 195.0140513841059
+    },
+    "absolute": {
+      "mean_regret_rate": 0.0312244287625166,
+      "mc_se": 0.0005256768393185878,
+      "mean_loss": 189.53535954005312,
+      "alarms": 64,
+      "mean_frozen_rounds": 813.390625,
+      "mean_excess_over_background": -5.478691844052784
+    },
+    "relative": {
+      "mean_regret_rate": 0.041009894933450364,
+      "mc_se": 0.0005906662846681045,
+      "mean_loss": 220.84885128704116,
+      "alarms": 64,
+      "mean_frozen_rounds": 959.984375,
+      "mean_excess_over_background": 25.83479990293526
+    },
+    "dual": {
+      "mean_regret_rate": 0.031228616641053395,
+      "mc_se": 0.0005250962422982616,
+      "mean_loss": 189.54876075137088,
+      "alarms": 64,
+      "mean_frozen_rounds": 815.40625,
+      "mean_excess_over_background": -5.46529063273504
+    }
+  },
+  {
+    "case": "return",
+    "T": 3200,
+    "n": 64,
+    "seed": 77024,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.000625,
+    "eta": 0.4404432944382882,
+    "D": 19.399029561565264,
+    "best_mean": 262.234375,
+    "mean_audits": 798.296875,
+    "frozen": {
+      "mean_regret_rate": 0.15751953125,
+      "mc_se": 0.0006993212741852988,
+      "mean_loss": 766.296875
+    },
+    "background": {
+      "mean_regret_rate": 0.009103608485742772,
+      "mc_se": 0.00022264338785777323,
+      "mean_loss": 291.3659221543769
+    },
+    "absolute": {
+      "mean_regret_rate": 0.007384486001931067,
+      "mc_se": 0.00023448075491084135,
+      "mean_loss": 285.8647302061794,
+      "alarms": 64,
+      "mean_frozen_rounds": 817.90625,
+      "mean_excess_over_background": -5.501191948197452
+    },
+    "relative": {
+      "mean_regret_rate": 0.017882600319700195,
+      "mc_se": 0.0004890974278156058,
+      "mean_loss": 319.4586960230406,
+      "alarms": 64,
+      "mean_frozen_rounds": 924.421875,
+      "mean_excess_over_background": 28.092773868663766
+    },
+    "dual": {
+      "mean_regret_rate": 0.007450490748972821,
+      "mc_se": 0.0002305204073802963,
+      "mean_loss": 286.075945396713,
+      "alarms": 64,
+      "mean_frozen_rounds": 820.59375,
+      "mean_excess_over_background": -5.289976757663839
+    }
+  },
+  {
+    "case": "subthreshold",
+    "T": 12800,
+    "n": 64,
+    "seed": 77030,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.00015625,
+    "eta": 0.22795462191854066,
+    "D": 20.785323861609925,
+    "best_mean": 0.0,
+    "mean_audits": 3196.75,
+    "frozen": {
+      "mean_regret_rate": 0.030091552734375002,
+      "mc_se": 0.00018290559062119035,
+      "mean_loss": 385.171875
+    },
+    "background": {
+      "mean_regret_rate": 0.002671422365538293,
+      "mc_se": 3.4338317282857447e-05,
+      "mean_loss": 34.19420627889015
+    },
+    "absolute": {
+      "mean_regret_rate": 0.02999909801041183,
+      "mc_se": 0.00020698864891521046,
+      "mean_loss": 383.9884545332714,
+      "alarms": 1,
+      "mean_frozen_rounds": 12750.546875,
+      "mean_excess_over_background": 349.7942482543813
+    },
+    "relative": {
+      "mean_regret_rate": 0.004736717951083556,
+      "mc_se": 9.987262912743539e-05,
+      "mean_loss": 60.62998977386952,
+      "alarms": 64,
+      "mean_frozen_rounds": 1354.546875,
+      "mean_excess_over_background": 26.43578349497937
+    },
+    "dual": {
+      "mean_regret_rate": 0.005039528927259357,
+      "mc_se": 0.00010699323750918366,
+      "mean_loss": 64.50597026891977,
+      "alarms": 64,
+      "mean_frozen_rounds": 1512.09375,
+      "mean_excess_over_background": 30.31176399002962
+    }
+  },
+  {
+    "case": "stable",
+    "T": 12800,
+    "n": 64,
+    "seed": 77031,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.00015625,
+    "eta": 0.22795462191854066,
+    "D": 20.785323861609925,
+    "best_mean": 356.921875,
+    "mean_audits": 3196.8125,
+    "frozen": {
+      "mean_regret_rate": 5.6762695312499996e-05,
+      "mc_se": 9.40756364872904e-06,
+      "mean_loss": 357.6484375
+    },
+    "background": {
+      "mean_regret_rate": 0.002350377877597663,
+      "mc_se": 5.3991517161263255e-05,
+      "mean_loss": 387.00671183325005
+    },
+    "absolute": {
+      "mean_regret_rate": 5.6762695312499996e-05,
+      "mc_se": 9.40756364872904e-06,
+      "mean_loss": 357.6484375,
+      "alarms": 0,
+      "mean_frozen_rounds": 12800.0,
+      "mean_excess_over_background": -29.358274333250087
+    },
+    "relative": {
+      "mean_regret_rate": 5.6762695312499996e-05,
+      "mc_se": 9.40756364872904e-06,
+      "mean_loss": 357.6484375,
+      "alarms": 0,
+      "mean_frozen_rounds": 12800.0,
+      "mean_excess_over_background": -29.358274333250087
+    },
+    "dual": {
+      "mean_regret_rate": 5.6762695312499996e-05,
+      "mc_se": 9.40756364872904e-06,
+      "mean_loss": 357.6484375,
+      "alarms": 0,
+      "mean_frozen_rounds": 12800.0,
+      "mean_excess_over_background": -29.358274333250087
+    }
+  },
+  {
+    "case": "global",
+    "T": 12800,
+    "n": 64,
+    "seed": 77032,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.00015625,
+    "eta": 0.22795462191854066,
+    "D": 20.785323861609925,
+    "best_mean": 1615.7734375,
+    "mean_audits": 3204.15625,
+    "frozen": {
+      "mean_regret_rate": 0.32456604003906253,
+      "mc_se": 0.0004381803012774281,
+      "mean_loss": 5770.21875
+    },
+    "background": {
+      "mean_regret_rate": 0.004590352696036665,
+      "mc_se": 9.605520241155556e-05,
+      "mean_loss": 1674.529952009269
+    },
+    "absolute": {
+      "mean_regret_rate": 0.00359918174445425,
+      "mc_se": 9.146810876586621e-05,
+      "mean_loss": 1661.8429638290145,
+      "alarms": 64,
+      "mean_frozen_rounds": 3216.53125,
+      "mean_excess_over_background": -12.686988180254943
+    },
+    "relative": {
+      "mean_regret_rate": 0.007358348006043977,
+      "mc_se": 0.00018205680931515823,
+      "mean_loss": 1709.9602919773629,
+      "alarms": 64,
+      "mean_frozen_rounds": 3394.0625,
+      "mean_excess_over_background": 35.43033996809357
+    },
+    "dual": {
+      "mean_regret_rate": 0.003616887514608467,
+      "mc_se": 9.180641979061424e-05,
+      "mean_loss": 1662.0695976869883,
+      "alarms": 64,
+      "mean_frozen_rounds": 3220.40625,
+      "mean_excess_over_background": -12.460354322280953
+    }
+  },
+  {
+    "case": "single",
+    "T": 12800,
+    "n": 64,
+    "seed": 77033,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.00015625,
+    "eta": 0.22795462191854066,
+    "D": 20.785323861609925,
+    "best_mean": 355.09375,
+    "mean_audits": 3200.625,
+    "frozen": {
+      "mean_regret_rate": 0.540406494140625,
+      "mc_se": 0.0002724526851107674,
+      "mean_loss": 7272.296875
+    },
+    "background": {
+      "mean_regret_rate": 0.016957817055229092,
+      "mc_se": 0.00021382026090020965,
+      "mean_loss": 572.1538083069324
+    },
+    "absolute": {
+      "mean_regret_rate": 0.015909277176748407,
+      "mc_se": 0.00020916776483582495,
+      "mean_loss": 558.7324978623797,
+      "alarms": 64,
+      "mean_frozen_rounds": 3213.53125,
+      "mean_excess_over_background": -13.421310444552798
+    },
+    "relative": {
+      "mean_regret_rate": 0.019386017653789306,
+      "mc_se": 0.0002549678376991953,
+      "mean_loss": 603.2347759685031,
+      "alarms": 64,
+      "mean_frozen_rounds": 3502.953125,
+      "mean_excess_over_background": 31.080967661570735
+    },
+    "dual": {
+      "mean_regret_rate": 0.015909726918595088,
+      "mc_se": 0.00020921784240448218,
+      "mean_loss": 558.7382545580172,
+      "alarms": 64,
+      "mean_frozen_rounds": 3215.015625,
+      "mean_excess_over_background": -13.415553748915269
+    }
+  },
+  {
+    "case": "return",
+    "T": 12800,
+    "n": 64,
+    "seed": 77034,
+    "model_seed": 17,
+    "p": 0.25,
+    "gamma": 0.00015625,
+    "eta": 0.22795462191854066,
+    "D": 20.785323861609925,
+    "best_mean": 1014.0,
+    "mean_audits": 3193.46875,
+    "frozen": {
+      "mean_regret_rate": 0.16071533203125,
+      "mc_se": 0.00033562025014453536,
+      "mean_loss": 3071.15625
+    },
+    "background": {
+      "mean_regret_rate": 0.004583480911753423,
+      "mc_se": 0.00010822062009610717,
+      "mean_loss": 1072.6685556704438
+    },
+    "absolute": {
+      "mean_regret_rate": 0.003647290682675602,
+      "mc_se": 0.00011161345812193621,
+      "mean_loss": 1060.6853207382476,
+      "alarms": 64,
+      "mean_frozen_rounds": 3223.578125,
+      "mean_excess_over_background": -11.983234932196101
+    },
+    "relative": {
+      "mean_regret_rate": 0.007266578485997728,
+      "mc_se": 0.0001826816366426036,
+      "mean_loss": 1107.012204620771,
+      "alarms": 64,
+      "mean_frozen_rounds": 3390.375,
+      "mean_excess_over_background": 34.343648950327115
+    },
+    "dual": {
+      "mean_regret_rate": 0.0036571581993868757,
+      "mc_se": 0.00011164210700741175,
+      "mean_loss": 1060.811624952152,
+      "alarms": 64,
+      "mean_frozen_rounds": 3226.015625,
+      "mean_excess_over_background": -11.856930718291789
+    }
+  }
+]
