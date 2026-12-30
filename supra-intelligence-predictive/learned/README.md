@@ -2,6 +2,8 @@
 
 [Return to the project](../README.md) · [Code](study.py) · [Tests](test_study.py) · [Data](results.json)
 
+[Sequential monitoring under hidden shifts](monitoring/README.md) compares verification policies at equal expected cost.
+
 ## Question
 
 An agent must determine which record supports a binary answer. Many records have the same value. We measure two tasks separately. The first requires the correct record and its value. The second requires only the value. A model can succeed on the second while citing the wrong record.
