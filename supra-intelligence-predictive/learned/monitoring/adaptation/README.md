@@ -2,6 +2,8 @@
 
 [Monitoring study](../README.md) · [Experiment](experiment.py) · [Tests](test_experiment.py) · [Full results](results.json)
 
+**Follow-up.** [Comparative activation and tracking regret](../../../relative-gate/README.md) gives a counterexample for the absolute-only gate below, then proves a sublinear positive-regret guarantee for a modified trigger.
+
 ## Decision and feedback
 
 Keep the previous acceptance rule fixed. Each stream has 200 accepted predictions. Before each prediction a policy can inspect five of nine bits. With independent probability p=1/4, all four remaining bits are revealed **after** the prediction. Each policy therefore pays six bit checks on average. The simulations share the audit draws. No unaudited target is used to update a model. A complete audit permits replay of every expert's five queries on the same example. For a randomized policy, the code integrates over the expert draw exactly, so expected counts can be fractional. It does not require querying the union of experts' chosen bits at deployment.
