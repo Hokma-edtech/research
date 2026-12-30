@@ -2,7 +2,11 @@
 
 **Research programme — Idriss Olivier Bado / HOKMA Research — 2026-12-30.**
 Working title: *Budgeted Predictive Identifiability with Adaptive Evidence Certificates* (BPI).
-The project contains mathematical notes, reproducible simulations of evidence acquisition, monitoring and representation learning, and an offline test on handwritten digits. Evaluation on real language models and a full novelty review remain open.
+The project now includes finite-program learning, planning with noisy dependent sources, separate selective-risk validation and a small language-model routing pilot. Large-scale cross-model testing and a definitive priority assessment remain open.
+
+**[Bilan scientifique en français](BILAN.md)** · [Current status and research gaps](ROADMAP.md) · [Test the full project](check.sh)
+
+In a simulation specified in the repository before evaluation with three changes and 25% audit probability, the program mixture reduced output error from 25.88% for the full table to 14.03%. A random-table control reversed the ranking. In a separate language-model pilot exact planning had no additional benefit. The results apply to different tasks and should be read separately.
 
 ## The challenge
 
@@ -29,6 +33,10 @@ for such certificates; validate separately against the available evidence.
 
 ## Contents
 
+- [Learning and replacing composite rules](programs/README.md) · [Tracking bounds and matching minimax order](programs/THEORY.md) · [Extracted programs](programs/readout.json).
+- [Evidence selection in noisy graphs](dag/README.md) · [Three finite-graph theorems](dag/THEORY.md) · [Independent validation under three laws](dag/VALIDATION.md).
+- [Fact retrieval with a small trained neural model](language/README.md) · [Language-model routing pilot](pilot/README.md).
+
 - [Learning two hidden directions from sparse feedback](representation/README.md) · [Representation and tracking bounds](representation/THEORY.md) · [48-stream replication](representation/replication.json) · [Handwritten digit results](representation/digits.json).
 
 - [Learning new correction rules from sparse audits](discovery/README.md) · [Discovery and tracking theorem](discovery/THEORY.md) · [Example learned rule](discovery/example.json).
@@ -41,6 +49,15 @@ for such certificates; validate separately against the available evidence.
 - [Experimental findings and caveats](EXPERIMENTS.md)
 - [Reproducible benchmark](benchmark.py), [unit tests](test_benchmark.py), [raw results](results.json)
 - [Programme for genuine ML and LLM evaluation](ROADMAP.md)
+
+## Checking the full project
+
+Run the following commands from the project folder with Python 3.12, a C++17 compiler and make on Linux. The plotting dependency is optional. No paid API is required to check the recorded pilot.
+
+    python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
+    sh check.sh
+
+The script builds the native tree recursion and runs each test suite in a separate process. Full experiments have their own reproduction commands in each subdirectory. To redraw the [risk figure](risque.svg), install Matplotlib and run the [figure script](figure.py) from the same folder.
 
 ## Reproducing the initial tree benchmark
 
@@ -71,6 +88,4 @@ separate. It does not compare with a trained neural language model.
 
 The underlying concepts connect with Bayesian decision theory, adaptive query
 complexity, active learning, selective prediction and experiment design. The
-elementary lemmas are not asserted as new to the literature. A publishable contribution
-would require a nontrivial general certificate-search theorem and empirical
-improvement on tasks with learned, imperfect predictive structure. See ROADMAP.md.
+elementary lemmas are not asserted as new to the literature. The newer finite-graph results and tracking bounds are candidates for independent mathematical and bibliographic review. The experiments do not establish general superiority on retrieval or reasoning tasks. See [the evidence map](ROADMAP.md).

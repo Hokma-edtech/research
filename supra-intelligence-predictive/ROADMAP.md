@@ -1,6 +1,30 @@
 # Programme of research
 
-## Technical target: evidence efficiency for reliable reasoning
+## Status on 30 December 2026
+
+The original plan appears below for comparison with what was actually run. The early architecture was a proposal. These are the present outcomes.
+
+| Question | Resolution in the project | Remaining boundary |
+|---|---|---|
+| Can the rule family change? | [All finite programs over six tests](programs/README.md), full table, fresh controls and extracted programs checked on all inputs | The tests and branching operation are supplied. A unique causal graph need not be identifiable. |
+| Can one adapt without knowing change times? | [Description-length and matching minimax bounds](programs/THEORY.md) under independent audits and a strong conditional margin | Exact computation scales exponentially with tests. General adversarial missingness is excluded. |
+| What happens beyond trees? | [Finite DAG theory](dag/THEORY.md) handles overlapping witnesses, latent gates, heterogeneous costs, correlated reports, pair relaxations, truncated planning and mismatched laws | No guaranteed speedup in large graphs. Potential observations must be consistent across query orders. |
+| Which mistakes in the graph matter? | Equality of affordable labelled marginals characterizes performance equivalence under the stated score conditions. A hidden-flip identity gives an impossibility result. | Arbitrary omissions cannot be diagnosed from unlabelled evidence alone. |
+| How do planners compare? | [Independent circuit split](dag/README.md) with disjoint truth tables, changed depth and noise, exact Bellman, information gain, EC², random, learned and oracle controls | One fitted premise model. The learned ranker lost the main comparison to exact planning. No general improvement claim. |
+| Can selective risk be validated after searching policies? | [196,608 fresh episodes](dag/VALIDATION.md) across three laws. Simultaneous risk control for the frozen menu. | Requires new representative labels in each environment and concerns a fixed circuit distribution. |
+| Does this transfer to real observations? | [Digit decoding](programs/digit_probe.json), [real historical offset records](language/README.md) with simulated retrieval failures and a [48-task language-model pilot](pilot/README.md) | The full-pixel SVM wins on digits. Planning did not improve either source-selection pilot. No test on uncontrolled search, multiple pinned checkpoints or actual service costs. |
+
+## Literature and priority check
+
+The individual ingredients have close predecessors. This targeted review covers the following comparisons.
+
+- [Nijssen (2008)](https://icml.cc/Conferences/2008/papers/455.pdf) already treats exact averaging over decision trees. [Adams and MacKay](https://arxiv.org/abs/0710.3742) handle online run lengths. [Koolen and de Rooij](https://arxiv.org/abs/0802.2015) analyze expert sequences. [Mourtada and Maillard](https://proceedings.mlr.press/v76/mourtada17a.html) address growing expert sets.
+- Label budgets have an extensive [prediction literature](https://stoltz.perso.math.cnrs.fr/Publications/CBLS-LabelEff.pdf). Related problems include [noisy filtering in finite Markov chains](https://www.sciencedirect.com/science/article/pii/0304414996000609) and [partition weighting for changing bandits](https://arxiv.org/abs/2502.19325). Compare the proof's observation model, comparator and loss explicitly before asserting priority for the rate.
+- The [graph note](dag/THEORY.md) compares stochastic Boolean evaluation, decision-region cutting, partially observable search, robustness and selective prediction. The [continuous-feature note](representation/README.md) gives precedents for the moment and local-search steps.
+
+The candidate contributions are the joint treatment of run lengths on the random audit clock, comparison with a coded program and a frozen release policy, and the finite graph characterization of discrepancies that can affect decisions at a given budget. Their priority has not been established. A rigorous deployment study would need independent labelled tasks across new domains, real tool failures and costs, a fixed version of each comparator and time-separated train, calibration and test periods.
+
+## Original technical target and evaluation plan
 
 The opportunity is a predictor that changes the evidence it acquires rather
 than simply spending more inference tokens on the same evidence. Start from
@@ -40,14 +64,14 @@ alternative to transformers.
   robust certificate with calibrated noise and transfer under posterior mismatch.
 - [x] Reproduce synthetic tree results with actual exact predictive entropy
   baseline and nonadaptive baselines; verify small worlds exhaustively.
-- [ ] Generalize beyond trees: DAG with overlapping witnesses, latent gates,
+- [x] Addressed in the finite setting. Generalize beyond trees with a DAG containing overlapping witnesses, latent gates,
   costly alternative evidence, and correlated errors. Derive lower and upper
   bounds for the optimal certificate-search policy. Seek conditions enabling
   approximate planning with sublinear search or a provable approximation ratio.
-- [ ] Investigate identifiability of the learned structure (missing nodes,
+- [x] Addressed through performance equivalence and counterexamples. Investigate identifiability of the learned structure (missing nodes,
   sources, wrong causal dependencies). Construct realistic counterexamples and
   a theorem controlling answer risk despite misspecification.
-- [ ] Compare full Bayes planning where feasible and strong decision-region
+- [x] Completed on the finite circuit study. Compare full Bayes planning where feasible and strong decision-region
   or adaptive-submodular acquisition algorithms. EPIG alone is insufficient.
 
 ## Phase II — ML experiment with learned structure
