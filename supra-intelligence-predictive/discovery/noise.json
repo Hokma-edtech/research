@@ -1,0 +1,26 @@
+[
+  {
+    "training_seed": 17,
+    "validation_seed": 999700,
+    "n": 10000,
+    "failures": 365,
+    "upper": 0.041886068364739494,
+    "within_margin": true
+  },
+  {
+    "training_seed": 10017,
+    "validation_seed": 999701,
+    "n": 10000,
+    "failures": 382,
+    "upper": 0.04369752061374802,
+    "within_margin": true
+  },
+  {
+    "training_seed": 20017,
+    "validation_seed": 999702,
+    "n": 10000,
+    "failures": 417,
+    "upper": 0.0474184334860141,
+    "within_margin": true
+  }
+]
