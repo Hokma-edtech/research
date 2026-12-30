@@ -1,0 +1,165 @@
+{
+  "codebook": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  ],
+  "folds": [
+    {
+      "test_size": 360,
+      "encoder_size": 718,
+      "decoder_size": 719,
+      "correct": {
+        "tree_mix": 348,
+        "table": 346,
+        "nearest_word": 341,
+        "cart": 348,
+        "svm_bits": 348,
+        "svm_pixels_A": 353,
+        "svm_pixels_full": 355
+      }
+    },
+    {
+      "test_size": 360,
+      "encoder_size": 718,
+      "decoder_size": 719,
+      "correct": {
+        "tree_mix": 346,
+        "table": 346,
+        "nearest_word": 343,
+        "cart": 346,
+        "svm_bits": 346,
+        "svm_pixels_A": 356,
+        "svm_pixels_full": 357
+      }
+    },
+    {
+      "test_size": 359,
+      "encoder_size": 719,
+      "decoder_size": 719,
+      "correct": {
+        "tree_mix": 349,
+        "table": 348,
+        "nearest_word": 345,
+        "cart": 348,
+        "svm_bits": 350,
+        "svm_pixels_A": 357,
+        "svm_pixels_full": 359
+      }
+    },
+    {
+      "test_size": 359,
+      "encoder_size": 719,
+      "decoder_size": 719,
+      "correct": {
+        "tree_mix": 348,
+        "table": 343,
+        "nearest_word": 339,
+        "cart": 344,
+        "svm_bits": 344,
+        "svm_pixels_A": 354,
+        "svm_pixels_full": 355
+      }
+    },
+    {
+      "test_size": 359,
+      "encoder_size": 719,
+      "decoder_size": 719,
+      "correct": {
+        "tree_mix": 338,
+        "table": 336,
+        "nearest_word": 333,
+        "cart": 336,
+        "svm_bits": 338,
+        "svm_pixels_A": 351,
+        "svm_pixels_full": 355
+      }
+    }
+  ],
+  "accuracy": {
+    "tree_mix": 0.9621591541457986,
+    "table": 0.9565943238731218,
+    "nearest_word": 0.9465776293823038,
+    "cart": 0.9582637729549248,
+    "svm_bits": 0.9604897050639956,
+    "svm_pixels_A": 0.9855314412910406,
+    "svm_pixels_full": 0.9910962715637173
+  }
+}
