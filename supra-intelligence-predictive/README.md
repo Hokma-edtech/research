@@ -30,6 +30,8 @@ for such certificates; validate separately against the available evidence.
 
 ## Contents
 
+- [Learned address recovery and selective risk](learned/README.md) with a frontier proof, independent synthetic replication and distribution shift test.
+
 - [Mathematical foundation and proofs](THEORY.md)
 - [Experimental findings and caveats](EXPERIMENTS.md)
 - [Reproducible benchmark](benchmark.py), [unit tests](test_benchmark.py), [raw results](results.json)
