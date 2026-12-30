@@ -2,9 +2,13 @@
 
 **Research programme — Idriss Olivier Bado / HOKMA Research — 2026-12-30.**
 Working title: *Budgeted Predictive Identifiability with Adaptive Evidence Certificates* (BPI).
-The project now includes finite-program learning, planning with noisy dependent sources, separate selective-risk validation and a small language-model routing pilot. Large-scale cross-model testing and a definitive priority assessment remain open.
+How much evidence must a predictor buy before it can answer, change a rule or accept a batch of outputs? This project studies those three decisions separately using mathematical bounds, controlled experiments and a replay of public coding-agent records.
 
 **[Bilan scientifique en français](BILAN.md)** · [Current status and research gaps](ROADMAP.md) · [Test the full project](check.sh)
+
+**Historical result.** Of 5,500 archived attempts covering 11 model configurations on the same 500 issues, an [adaptive audit](audits/TARGETED.md) needed 1,263 verdicts on 372 issues to resolve all 44 fixed decisions at a 10% failure ceiling. Four sets passed. A schedule without feedback needed 1,888 verdicts. A [verified hindsight certificate](audits/certificate.json) uses 1,013 verdicts on 241 issues and proves both numbers minimal for this table. These are costs of retrospective verification. Choosing the least expensive completed attempts [beat our learned selector](multimodel/README.md) at half coverage.
+
+**Mathematical results.** A [binary tracker](anytime/THEORY.md) attains a sharp minimax equivalent under independent audits and switching noise-bounded targets while learning when to change the published rule. A [diagnostic design theorem](transport/THEORY.md) identifies the minimax information cost for estimating a mixture of two known finite report laws. The [priority review](PRIOR_ART.md) distinguishes the derivations from close predecessors. No priority claim is made.
 
 In a simulation specified in the repository before evaluation with three changes and 25% audit probability, the program mixture reduced output error from 25.88% for the full table to 14.03%. A random-table control reversed the ranking. In a separate language-model pilot exact planning had no additional benefit. The results apply to different tasks and should be read separately.
 
@@ -33,6 +37,13 @@ for such certificates; validate separately against the available evidence.
 
 ## Contents
 
+- [Archived model runs](multimodel/README.md) · [Pinned sources](multimodel/SOURCES.md) · [Diagnostic limits across repositories](drift/README.md).
+- [Exact power of a random audit](audits/README.md) · [Targeted verification and optimal witnesses](audits/TARGETED.md).
+- [Inferring unknown finite operations](operations/README.md) · [Symmetries and missing bridge queries](operations/THEORY.md).
+- [Sparse recovery up to 4,096 features](wide/README.md) · [Conditions for exact recovery](wide/THEORY.md) · [Rare positives](wide/RARE.md).
+- [Calibrated transfer without target labels](transport/README.md) · [Information and risk guarantees](transport/THEORY.md).
+- [Adaptive binary tracking with a release test](anytime/README.md) · [Proof](anytime/THEORY.md) · [Prior work and sharp comparisons](PRIOR_ART.md).
+
 - [Learning and replacing composite rules](programs/README.md) · [Tracking bounds and matching minimax order](programs/THEORY.md) · [Extracted programs](programs/readout.json).
 - [Evidence selection in noisy graphs](dag/README.md) · [Three finite-graph theorems](dag/THEORY.md) · [Independent validation under three laws](dag/VALIDATION.md).
 - [Fact retrieval with a small trained neural model](language/README.md) · [Language-model routing pilot](pilot/README.md).
@@ -57,7 +68,7 @@ Run the following commands from the project folder with Python 3.12, a C++17 com
     python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
     sh check.sh
 
-The script builds the native tree recursion and runs each test suite in a separate process. Full experiments have their own reproduction commands in each subdirectory. To redraw the [risk figure](risque.svg), install Matplotlib and run the [figure script](figure.py) from the same folder.
+The script builds the native tree recursion and runs 114 tests in separate suites. The full run is offline. The new [audit plot](audits/controle.svg) can be regenerated using Matplotlib with python audits/plot.py. Full experiments have their own reproduction commands in each subdirectory. To redraw the [risk figure](risque.svg), install Matplotlib and run the [figure script](figure.py) from the same folder.
 
 ## Reproducing the initial tree benchmark
 

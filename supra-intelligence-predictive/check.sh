@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 make -C programs forest.so
-for folder in . learned learned/monitoring learned/monitoring/adaptation relative-gate discovery representation programs dag language pilot
+for folder in . learned learned/monitoring learned/monitoring/adaptation relative-gate discovery representation programs dag language pilot anytime operations wide transport multimodel drift audits
 do
     printf '\n%s\n' "$folder"
     (cd "$folder" && python -B -W error -m unittest)
