@@ -30,6 +30,8 @@ for such certificates; validate separately against the available evidence.
 
 ## Contents
 
+- [Comparative activation under random audits](relative-gate/README.md) · [Sublinear tracking regret](relative-gate/THEORY.md) · [Sharp minimax waiting cost](relative-gate/MINIMAX.md).
+
 - [Learned address recovery and selective risk](learned/README.md) with a frontier proof, independent synthetic replication and distribution shift test.
 
 - [Mathematical foundation and proofs](THEORY.md)
