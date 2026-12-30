@@ -2,7 +2,15 @@
 
 [Design fixed before the runs](PROTOCOL.md) · [Theorems and proofs](THEORY.md) · [Prior work](RELATED.md) · [Estimator](recover.py) · [Independent evaluator](study.py)
 
-**What can be recovered?** Imagine seeing only the final reading of a circuit with 12 controls, each taking four positions. The wiring, depth and tables inside the circuit are hidden. A reference configuration is supplied. Moving one control at a time around that reference must allow all four readings. Each control occurs once and each intermediate message takes at most four values. Under these assumptions we can learn the complete input-output map and count the possible labelled tree shapes.
+## Replication package
+
+[**Learning read-once computation trees from final outputs**](#reproduce) · [Download the complete replication archive](https://github.com/Hokma-edtech/research/raw/main/supra-intelligence-predictive/architecture/Bado_Replication.zip) · [Checks for the separating designs](check_designs.py) · [Recalculate the tables](tables.py)
+
+The source files and synthetic observations are also available individually in this directory. To reproduce the experiments, run [reproduce.py](reproduce.py) as described [below](#reproduce).
+
+## What can be recovered?
+
+Imagine seeing only the final reading of a circuit with 12 controls, each taking four positions. The wiring, depth and tables inside the circuit are hidden. A reference configuration is supplied. Moving one control at a time around that reference must allow all four readings. Each control occurs once and each intermediate message takes at most four values. Under these assumptions we can learn the complete input-output map and count the possible labelled tree shapes.
 
 With four states and 64 inputs the exact minimum fixed design requires **1,143,201** final readings. An adaptive procedure has a worst-case cap of **19,091** including extra unary checks. The four tested trees used 18,727.5 readings on average. The proof allows any input query, including large simultaneous changes. It does not require a catalogue of permitted operations.
 
@@ -45,7 +53,21 @@ The primary implementation measures all unary entries to check the reference. Th
 
 ## Reproduce
 
-Use the [project dependencies](../README.md). Run here with
+In a Python 3.12 environment, run these commands from this directory or from the extracted archive.
+
+    python -m pip install -r requirements.txt
+    python -B reproduce.py
+
+The driver runs the finite checks and seven tests, regenerates all five JSON files in a temporary directory, verifies that the records agree byte for byte and prints the two result tables. It leaves the archived records untouched. For a quick check using only the Python standard library, run the two scripts separately.
+
+    python -B check_designs.py
+    python -B tables.py
+
+The SHA-256 digest of [Bado_Replication.zip](Bado_Replication.zip) is `e549380fa2f7ac0825bf2094dde3279abb37d9f721ce1be15892bb391e4a3317`.
+
+### Original simulation commands
+
+To run the evaluator directly, use the [project dependencies](../README.md) and run
 
     export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
     python -B -W error -m unittest -v
