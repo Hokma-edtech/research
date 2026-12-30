@@ -1,0 +1,171 @@
+{
+  "registry": "SWE-bench/experiments",
+  "revision": "8a4fb5bde90c1d9ff0be24ad9972de041852179c",
+  "models": [
+    {
+      "label": "claude-4-5-haiku-high",
+      "name": "Claude 4.5 Haiku (high)",
+      "entry": "evaluation/verified/20260217_mini-v2.0.0_claude-4-5-haiku-high",
+      "repository": "SWE-bench-submissions/verified_20260217_mini-v2.0.0_claude-4-5-haiku-high",
+      "commit": "23f10e539468a2d97df4fbb065902f78790adee0",
+      "blobs": {
+        "resolved": "2a3dfc68f9571afdfe2c7e8be568d6ee8416cf3c",
+        "calls": "b0649dbdca2989a22a8cc53f1e45c9c31963f56f",
+        "cost": "4fd4b19381920a0e2ae1850d52f49a839aa89f36"
+      },
+      "resolved_pct": 66.6,
+      "calls": 66.154,
+      "cost": 165.46221805000002
+    },
+    {
+      "label": "claude-4-5-opus-high",
+      "name": "Claude 4.5 Opus (high)",
+      "entry": "evaluation/verified/20260217_mini-v2.0.0_claude-4-5-opus-high",
+      "repository": "SWE-bench-submissions/verified_20260217_mini-v2.0.0_claude-4-5-opus-high",
+      "commit": "91d698864ff763cf59ec0176bf49fceb00f67940",
+      "blobs": {
+        "resolved": "0a1fb1814a9b1002e4ae135b18d0e4d525b7fb50",
+        "calls": "4bdd26f298ad9aa326be3255358ee0d08e48719d",
+        "cost": "2d7e716d3b230c5bb5538cc0ac691a502587b961"
+      },
+      "resolved_pct": 76.8,
+      "calls": 32.896,
+      "cost": 376.9539985
+    },
+    {
+      "label": "claude-4-5-sonnet-high",
+      "name": "Claude 4.5 Sonnet (high)",
+      "entry": "evaluation/verified/20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+      "repository": "SWE-bench-submissions/verified_20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+      "commit": "5d095eb2515954c0ea66c8c542fa459671c32763",
+      "blobs": {
+        "resolved": "9e1e01edf361a2189285e821c1bb22c9492b2072",
+        "calls": "70126d535ced9691535851c2c6b7d55c779f9e6c",
+        "cost": "6a8bceb3ea227979d798febcda2e62959ff0ac53"
+      },
+      "resolved_pct": 71.4,
+      "calls": 48.3,
+      "cost": 328.9482492
+    },
+    {
+      "label": "claude-4-6-opus",
+      "name": "Claude 4.6 Opus",
+      "entry": "evaluation/verified/20260217_mini-v2.0.0_claude-4-6-opus",
+      "repository": "SWE-bench-submissions/verified_20260217_mini-v2.0.0_claude-4-6-opus",
+      "commit": "c59859c3f86293bde4b100864eeef18a20eff344",
+      "blobs": {
+        "resolved": "292ac140881c56ca284048f400505b9fbb378e9c",
+        "calls": "5292dc38fd40acd37ef8c69fc8bee1252f39da26",
+        "cost": "6cf9a5e588ac0229829612abe76091c181cce567"
+      },
+      "resolved_pct": 75.6,
+      "calls": 28.932,
+      "cost": 275.76132225
+    },
+    {
+      "label": "deepseek-3-2-high",
+      "name": "DeepSeek V3.2 (high)",
+      "entry": "evaluation/verified/20260217_mini-v2.0.0_deepseek-3-2-high",
+      "repository": "SWE-bench-submissions/verified_20260217_mini-v2.0.0_deepseek-3-2-high",
+      "commit": "33b79307e9ea919d81038a079ad7aba6dfa3396a",
+      "blobs": {
+        "resolved": "1ddbc6ef7e8ff28096343afd437c540846527870",
+        "calls": "b0a03c0ef6e52a5e8ecbd895d8f953d9ae7e14a7",
+        "cost": "2af4ebc050db5d4fc0c7add806105205b6a75bdb"
+      },
+      "resolved_pct": 70,
+      "calls": 88.506,
+      "cost": 223.92324825
+    },
+    {
+      "label": "gemini-3-flash-high",
+      "name": "Gemini 3 Flash (high)",
+      "entry": "evaluation/verified/20260217_mini-v2.0.0_gemini-3-flash-high",
+      "repository": "SWE-bench-submissions/verified_20260217_mini-v2.0.0_gemini-3-flash-high",
+      "commit": "cae368ccc93f4ca36c364052343e45ee5cc72954",
+      "blobs": {
+        "resolved": "09a214e16354a472060f8349c38d5626fb0551b8",
+        "calls": "8c24895279c0f5ffdfd2be03e347aba395c31c41",
+        "cost": "dd7139e56b50ce3d5273cbbc88bec9d35bfd9398"
+      },
+      "resolved_pct": 75.8,
+      "calls": 56.126,
+      "cost": 177.98206539999998
+    },
+    {
+      "label": "glm-5-high",
+      "name": "GLM 5 (high)",
+      "entry": "evaluation/verified/20260217_mini-v2.0.0_glm-5-high",
+      "repository": "SWE-bench-submissions/verified_20260217_mini-v2.0.0_glm-5-high",
+      "commit": "6866a0569ebb79830703e0a123a4fc186789fab1",
+      "blobs": {
+        "resolved": "d2755c80173efccfa06259d07818670da55cfe0b",
+        "calls": "86e9c675d577ecce9efbc5cc0843f049eee05613",
+        "cost": "2f3fef8490a90d1280cf63224f53d674aac59561"
+      },
+      "resolved_pct": 72.8,
+      "calls": 76.176,
+      "cost": 267.19456811
+    },
+    {
+      "label": "gpt-5-2-high",
+      "name": "GPT 5.2 (high)",
+      "entry": "evaluation/verified/20260217_mini-v2.0.0_gpt-5-2-high",
+      "repository": "SWE-bench-submissions/verified_20260217_mini-v2.0.0_gpt-5-2-high",
+      "commit": "c0a8d71f90bfe72bb7f539b39c127aaf1f7b3fea",
+      "blobs": {
+        "resolved": "6df1c0388d351672b42936f3b7bdc195b78f760a",
+        "calls": "0b2f4a9def02be24e896fddc2a91639171be9e7b",
+        "cost": "2f74535e5a20eef99ce71d5b5f80c5b9a4b7cdf9"
+      },
+      "resolved_pct": 72.8,
+      "calls": 35.046,
+      "cost": 236.78350885
+    },
+    {
+      "label": "gpt-5-mini",
+      "name": "GPT 5 mini",
+      "entry": "evaluation/verified/20260217_mini-v2.0.0_gpt-5-mini",
+      "repository": "SWE-bench-submissions/verified_20260217_mini-v2.0.0_gpt-5-mini",
+      "commit": "65663c7091aa21f9add40410d5d52649abd9f3b4",
+      "blobs": {
+        "resolved": "7897e6bb9769969d5bf326b162862e8ed5bc72ef",
+        "calls": "341af26ee259a1289f9b27748aa5cc8328186ddc",
+        "cost": "7c084a733f8439c5195751afffcec8ec62a5e93c"
+      },
+      "resolved_pct": 56.2,
+      "calls": 20.342,
+      "cost": 23.600609549999998
+    },
+    {
+      "label": "kimi-k2-5-high",
+      "name": "Kimi K2.5 (high)",
+      "entry": "evaluation/verified/20260217_mini-v2.0.0_kimi-k2-5-high",
+      "repository": "SWE-bench-submissions/verified_20260217_mini-v2.0.0_kimi-k2-5-high",
+      "commit": "93fdc80b6e1918e7d85c819da7bebef9a5c29795",
+      "blobs": {
+        "resolved": "b6374ad13d1d75984141236ee8331aa090266a71",
+        "calls": "50448ff8b7a13e369bd4f2fb4c4c5948d9e939cc",
+        "cost": "0be542643574ff416376aa10e6066afc3bc05029"
+      },
+      "resolved_pct": 70.8,
+      "calls": 51.178,
+      "cost": 73.276870372
+    },
+    {
+      "label": "minimax-2-5-high",
+      "name": "MiniMax M2.5 (high)",
+      "entry": "evaluation/verified/20260217_mini-v2.0.0_minimax-2-5-high",
+      "repository": "SWE-bench-submissions/verified_20260217_mini-v2.0.0_minimax-2-5-high",
+      "commit": "c4bdf764df23d132a9a6b9318c6e8ad396defcb1",
+      "blobs": {
+        "resolved": "80da914b8def7ca56a4297647fbe18e5c7d0374d",
+        "calls": "b83e3b1acc61d41e42a5f8f6b5518e398b3c201d",
+        "cost": "29e9f14b6595934962517237f1566567df4c0b48"
+      },
+      "resolved_pct": 75.8,
+      "calls": 60.45,
+      "cost": 36.644993922
+    }
+  ]
+}

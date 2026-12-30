@@ -1,0 +1,21 @@
+# Analysis design · 30 December 2026
+
+This exploratory replay uses pre-existing public results. The plan below was written after inspecting availability, one sample of the raw format and published aggregate scores. It precedes the local policy comparisons. There was no external preregistration or collection of new outputs.
+
+Use the eleven public entries identified in SWE-bench/experiments for Verified dated 20260217 with mini-SWE-agent version 2.0.0. Require one recorded attempt per issue, matching labels, calls and costs on all 500 issue IDs. Do not load patches or trajectories. Interpret the source grading flag only as benchmark resolution.
+
+## Primary comparison
+
+Apply the project's six-bit program mixture with no restart (eta 1.5, label 1 for resolved and 0 otherwise) separately to each model. Hold out one source repository at a time. Define three binary indicators for each of the agent's call count and reported cost, using thresholds at the training 25th, 50th and 75th percentiles, strictly greater than the threshold. Fit on the other repositories and withhold all target-repository labels from the fit. Rank by conditional mass of label 1 among the two used labels. Retain the highest-scoring half of each repository, rounding up separately. Ties are broken in one shared pseudorandom order independent of labels (NumPy default_rng seed 39413 on sorted IDs).
+
+Primary endpoint is mean retained benchmark failure rate across models minus the expected failure rate of equal-size uniform retention within each model and repository. Negative favors the mixture. This is a fixed-data contrast. Do not assign a binomial sample size of 5,500. Report rates at 25%, 50%, 75%, 100% target coverage. Compare fewer calls, lower cost, sum of their percentile ranks, a two-feature logistic regression on log(1+x) trained on the other repositories and an oracle that sees outcomes. Label-free ranking uses within-repository midranks. Abstention happens after a run is finished. It does not save generation costs.
+
+## Independent finite-population audit demonstration
+
+Freeze the label-free two-rank rule, for all eleven model columns. Within each model select the globally lowest mean rank over 500 rows at coverage 25%, 50%, 75% or 100%, breaking ties as above. Simulate a shared uniform sample of 125 distinct issue IDs (seed 39414) revealing the eleven matched grades only on those IDs. Use simultaneous one-sided 95% hypergeometric bounds over all 44 candidates. For a limit of 10% benchmark failures, and separately 20%, choose the highest validated coverage in each model or abstain completely. Report the full-population failure rates as checks only. These are finite-table guarantees under independent random auditing, with no extrapolation to new issues. Cross-fitted selectors do not use this audit guarantee.
+
+## Added paired routing test after the primary replay
+
+The first results showed a useful correlation between cost and observed failure. This suggested a second, exploratory question. If a model A has already answered, which half of its questions should be assigned to a different model B for replacement? Score all 110 ordered pairs, keeping the same leave-one-repository-out splits. B is an independent fresh attempt in the historical records. Always take B's output when assigned. The decision must only use A's observed telemetry and labels from other repositories. Use 252 replacements per 500-row pair, half rounded up by repository. Include the best stand-alone model of each pair in hindsight as an additional control.
+
+Use the same six-bit program predictor for the expected difference in benchmark resolution B minus A. To improve use of the paired information, train it as a single four-way model on labels 2A+B and take conditional mass at label 1 minus that at label 2 after renormalizing on the four valid labels. Compare aggregate success and reported costs with high cost of A, high calls of A, mean ranks, two separate logistic regression forecasts of A and B from A's telemetry, uniform assignment within each repository and an infeasible label oracle. Use the same tie order. Average all ordered pairs including poor or expensive replacements. This estimates the performance of deterministic reassembly of fixed historical attempts, not a causal effect on new model generations.
